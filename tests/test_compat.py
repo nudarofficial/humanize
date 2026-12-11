@@ -118,7 +118,8 @@ class CompatibilityTests(unittest.TestCase):
         plugin = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
         self.assertEqual(plugin['version'], version)
         changelog = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
-        self.assertEqual(re.search(r'^## (\S+)', changelog, re.M).group(1), version)
+        # An optional '## Unreleased' section may sit above the newest released version.
+        self.assertEqual(re.search(r'^## (?!Unreleased\b)(\S+)', changelog, re.M).group(1), version)
         for page in ('docs/index.html', 'docs/es/index.html', 'docs/zh/index.html'):
             html = (ROOT / page).read_text(encoding='utf-8')
             self.assertIn('"version": "' + version + '"', html, page)
