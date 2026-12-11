@@ -22,6 +22,8 @@ npx skills add nudarofficial/humanize
 
 That one command installs it for the agents it finds on your computer. Commands for each agent are under [Works with](#works-with).
 
+Then ask your agent in your own words, for example `Humanize this LinkedIn post. Keep every number.` Humanize is for people who draft with AI and publish under their own name: posts, emails, docs and captions. It improves the writing; it does not promise any AI-detector result (see [Limits](#limits)).
+
 ## At a glance
 
 | Mode | You give it | You get back |
