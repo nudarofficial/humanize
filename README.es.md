@@ -22,6 +22,8 @@ npx skills add nudarofficial/humanize
 
 Ese comando la instala en los agentes que encuentre en tu equipo. Los comandos de cada agente están en [Compatible con](#compatible-con).
 
+Después, pídeselo a tu agente con tus palabras, por ejemplo `Humaniza este post de LinkedIn. Conserva todas las cifras.` Humanize es para quien redacta con IA y publica con su propio nombre: posts, correos, documentos y pies de foto. Mejora la escritura; no promete ningún resultado frente a detectores de IA (ver [Límites](#límites)).
+
 ## De un vistazo
 
 | Modo | Le das | Te devuelve |
