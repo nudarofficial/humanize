@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.1 (14 December 2026)
+
+- SKILL.md: reviews stay plain (no title heading, table or bold, with the strength as the last word of each bullet), even when saved to a Markdown file. Functional tests showed some reviews drifting into formatted documents. The review criteria are unchanged.
+- Checker: `--fix-only` exits with an error only for hits to fix, so review-only hits don't fail scripts or CI. The script now has a shebang, matching its executable bit.
+- Functional tests: Claude Code run 3 called the Skill tool explicitly and showed the skill's full text in the log before each answer; both cases passed (docs/functional-results). The kit now loads Humanize as a session-only plugin in restricted mode, grades facts by meaning (numbers, names and protected strings must stay exact; descriptive phrases may be reworded only if every word that carries the fact survives) and flags invented names. The Windows diagnostic scripts, which ran Claude Code with the user's own settings, were removed.
+- Security: the CI validator installs from a hash-pinned requirements file, Dependabot keeps the SHA-pinned actions current, and the manual directory workflow grants write access to its job only and passes the token through an environment variable. Actions are now checkout v7.0.1 and setup-python v7.1.0 (contributed in #8, SHAs checked against the official tags).
+- Project: issue forms for missed patterns and false positives, a pull request template, CONTRIBUTING.md, and the daily stats job no longer opens public milestone issues.
+- Metadata: the creator is named as Mohammed Hadj (nudarofficial) in the project pages, structured data, llms.txt and plugin manifest.
+- Tests: 90 (1.6.0 had 44), most of them for the functional test kit.
+
 ## 1.6.0 (6 December 2026)
 
 - Languages: Arabic support was removed at the maintainer's request. Humanize now supports English, Spanish and Simplified Chinese. Removed: references/patterns-ar.md, the Arabic checker rules, Arabic examples and test cases, README.ar.md, the Arabic project page and banner, and Arabic entries in hreflang, the sitemap, llms.txt, structured data and manifests. The old /ar/ address now sends visitors to the home page and asks search engines not to index it. Text in other languages, Arabic included, still gets the language-independent checks.

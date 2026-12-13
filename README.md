@@ -146,7 +146,7 @@ To match your own voice, paste two or three paragraphs you wrote yourself. A wri
 
 ### Call it by name
 
-Agents decide for themselves whether a request needs a skill, using its description, so Humanize doesn't always load on its own. In our [Claude Code tests](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code sometimes answered without loading it. Calling Humanize by name asks the agent to load it for that request; it doesn't guarantee that every agent will. None of the commands below has been tested in its agent yet. The syntax differs by agent:
+Agents decide for themselves whether a request needs a skill, using its description, so Humanize doesn't always load on its own. In our [Claude Code tests](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code sometimes answered without loading it. Calling Humanize by name asks the agent to load it for that request; it doesn't guarantee that every agent will. In Claude Code, `/humanize:humanize` was accepted in our 7 December test, and asking it to use the Humanize skill loaded the skill in both cases tried. The commands for the other agents haven't been tested yet. The syntax differs by agent:
 
 | Agent | How to call it |
 | --- | --- |
@@ -295,4 +295,4 @@ Missed patterns, false positives and native-speaker corrections go in [Issues](h
 
 Code (`scripts/`, `tests/`, `tools/`, manifests) is MIT. The skill text, pattern catalogs and documentation are CC BY-SA 4.0, because they adapt CC BY-SA material from Wikipedia. See [LICENSE](LICENSE).
 
-Claude is a trademark of Anthropic. Wikipedia is a trademark of the Wikimedia Foundation. This project is independent and not affiliated with either. Copyright © 2026 nudarofficial.
+Claude is a trademark of Anthropic. Wikipedia is a trademark of the Wikimedia Foundation. This project is independent and not affiliated with either. Copyright © 2026 Mohammed Hadj (nudarofficial).

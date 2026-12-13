@@ -5,7 +5,7 @@ license: Instructions and references CC-BY-SA-4.0; scripts MIT. See LICENSE.
 compatibility: Works in any agent that reads SKILL.md. The optional checker needs Python 3 and makes no network calls.
 metadata:
   author: nudarofficial
-  version: "1.6.0"
+  version: "1.6.1"
   repository: https://github.com/nudarofficial/humanize
 ---
 
@@ -53,7 +53,7 @@ A cluster of different signs is strong evidence; one sign alone is weak, since p
 
 Rewrite and Write: return only the finished text, in the same format as the input (an email stays an email, Markdown stays Markdown). If a fact was missing or a claim needs a source, add one short line after the text that says so. Add no preamble and no list of changes unless the user asks.
 
-Review: list each problem as a bullet in this form: the quoted phrase, then the pattern it matches, then how strong the signal is (strong, medium or weak). After the list, give a one-sentence overall read, for example "Several strong signs; this reads as AI-assisted." If you find nothing, say so plainly.
+Review: list each problem as a bullet in this form: the quoted phrase, then the pattern it matches, then how strong the signal is (strong, medium or weak). After the list, give a one-sentence overall read, for example "Several strong signs; this reads as AI-assisted." If you find nothing, say so plainly. Keep it plain: no title heading, table or bold, with the strength as the last word of each bullet, even when saving to a Markdown file.
 
 ## Default voice
 

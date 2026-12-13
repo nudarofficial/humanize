@@ -1,6 +1,6 @@
 # Proposal: more consistent activation in Claude Code, and plain review output
 
-Status: proposal only, not applied. v1.6.0 is unchanged. Evidence: docs/functional-results/.
+Status: the review-format sentence was applied in 1.6.1. The description change was not adopted: it was never A/B tested, and run 3 showed the skill loads and works when it is called. Evidence: docs/functional-results/.
 
 ## What happened
 

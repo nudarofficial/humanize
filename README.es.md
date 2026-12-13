@@ -142,7 +142,7 @@ Para que suene como tú, pega dos o tres párrafos que hayas escrito tú. Tu mue
 
 ### Llamarla por su nombre
 
-Cada agente decide por su cuenta si una petición necesita una skill, a partir de su descripción, así que Humanize no siempre se carga sola. En nuestras [pruebas](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code a veces respondió sin cargarla. Llamarla por su nombre le pide al agente que la cargue para esa petición, pero no garantiza que todos los agentes lo hagan. Todavía no hemos probado ninguno de los comandos de la tabla en su agente. La forma de hacerlo cambia según el agente:
+Cada agente decide por su cuenta si una petición necesita una skill, a partir de su descripción, así que Humanize no siempre se carga sola. En nuestras [pruebas](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code a veces respondió sin cargarla. Llamarla por su nombre le pide al agente que la cargue para esa petición, pero no garantiza que todos los agentes lo hagan. En Claude Code, `/humanize:humanize` fue aceptado en nuestra prueba del 7 de diciembre, y pedirle que usara la skill Humanize la cargó en los dos casos probados. Los comandos de los demás agentes aún no se han probado. La forma de hacerlo cambia según el agente:
 
 | Agente | Cómo llamarla |
 | --- | --- |
@@ -254,4 +254,4 @@ No. Es texto plano y un script de Python sin dependencias.
 
 El código (`scripts/`, `tests/`, `tools/`, manifiestos) tiene licencia MIT. El texto de la skill, los catálogos y la documentación tienen licencia CC BY-SA 4.0, porque adaptan material de Wikipedia con esa licencia. Consulta [LICENSE](LICENSE).
 
-Claude es una marca de Anthropic. Wikipedia es una marca de la Wikimedia Foundation. Este proyecto es independiente y no está afiliado a ninguna de las dos. Copyright © 2026 nudarofficial.
+Claude es una marca de Anthropic. Wikipedia es una marca de la Wikimedia Foundation. Este proyecto es independiente y no está afiliado a ninguna de las dos. Copyright © 2026 Mohammed Hadj (nudarofficial).

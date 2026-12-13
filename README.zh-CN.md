@@ -142,7 +142,7 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 
 ### 直接点名调用
 
-要不要用某个技能，是智能体根据技能描述自己决定的，所以 Humanize 不一定每次都会自动启用。在我们的 [Claude Code 测试](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md)里，Claude Code 有时没有加载它就直接作答。点名调用是请智能体在这次请求中加载 Humanize，但不能保证每个智能体都会照做。下表的命令都还没有在各自的智能体里实测过。各个智能体的写法不同：
+要不要用某个技能，是智能体根据技能描述自己决定的，所以 Humanize 不一定每次都会自动启用。在我们的 [Claude Code 测试](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md)里，Claude Code 有时没有加载它就直接作答。点名调用是请智能体在这次请求中加载 Humanize，但不能保证每个智能体都会照做。在 Claude Code 中，`/humanize:humanize` 在 12 月 7 日的测试里被正常接受；明确要求它使用 Humanize 技能时，两个测试用例都成功加载了该技能。其他智能体的命令尚未实测。各个智能体的写法不同：
 
 | 智能体 | 调用方式 |
 | --- | --- |
@@ -252,4 +252,4 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 
 代码（`scripts/`、`tests/`、`tools/`、清单文件）采用 MIT 许可。技能文本、模式清单和文档采用 CC BY-SA 4.0，因为其中改编了维基百科的 CC BY-SA 内容。详见 [LICENSE](LICENSE)。
 
-Claude 是 Anthropic 的商标，Wikipedia 是维基媒体基金会的商标。本项目独立运作，与两者均无关联。Copyright © 2026 nudarofficial。
+Claude 是 Anthropic 的商标，Wikipedia 是维基媒体基金会的商标。本项目独立运作，与两者均无关联。Copyright © 2026 Mohammed Hadj (nudarofficial)。

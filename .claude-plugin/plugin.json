@@ -1,9 +1,9 @@
 {
   "name": "humanize",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Agent Skill that rewrites robotic, AI-generated text into natural human writing in English, Spanish and Chinese without changing the facts, based on Wikipedia's Signs of AI writing guide.",
   "author": {
-    "name": "nudarofficial",
+    "name": "Mohammed Hadj",
     "url": "https://github.com/nudarofficial"
   },
   "homepage": "https://github.com/nudarofficial/humanize",

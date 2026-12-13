@@ -1,6 +1,7 @@
+#!/usr/bin/env python3
 # check_patterns.py: flags AI-writing tells listed on Wikipedia's Signs of AI writing page (read 6 December 2026).
 # Part of the humanize skill. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
-# Usage: python3 check_patterns.py draft.txt   (or pipe text in).
+# Usage: python3 check_patterns.py [--fix-only] draft.txt   (or pipe text in).
 # Exit codes: 0 no hits, 1 hits found, 2 the file could not be read.
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
 # English lists follow Wikipedia. The Spanish (ES_PHRASES) and Chinese

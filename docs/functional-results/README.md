@@ -2,6 +2,17 @@
 
 Each run is graded by tests/functional/grade.py and every answer is read by hand. Logs stay on the test machine because they contain local paths; the answers and grades are here.
 
+## Run 3: Claude Code with an explicit Skill tool call, 7 December 2026, 01:18 Dubai time
+
+Claude Code 2.1.336 (model claude-opus-5-5), Windows 11, Humanize 1.6.0 loaded for the session only with `--plugin-dir`, in `--restricted` mode with `dontAsk` permissions: only Read, Glob, Grep, Write, Edit and Skill allowed, writes limited to each case's `output.md`, no shell, web, MCP servers, hooks or saved session. Two cases, run in the kit's `skill-tool` mode: the prompt asks Claude to call the Skill tool for `humanize:humanize` and stop if it fails.
+
+| Case | Humanize loaded? | Grade | Hand review |
+| --- | --- | --- | --- |
+| en-rewrite-formal | Yes: the log shows the Skill call for `humanize:humanize`, a successful result, and the full SKILL.md text from the run's own plugin copy before `output.md` was written | Pass | 828 metres, 2010, Dubai kept; "millions of visitors annually" became "millions of people visiting every year" (same claim; the grader's fact rule accepts reworded phrases only when every word that carries the fact survives in one sentence) |
+| edge-en-email-code | Yes (same evidence) | Pass | Code block byte-for-byte unchanged; dates, "3 of the 5" and names kept; "It's worth noting… robust platform… commitment to excellence" and "I hope this helps!" removed |
+
+Result: 2 of 2 pass. This run proves the loading path, not how often Claude Code loads the skill on its own; runs 1 and 2 cover that.
+
 ## Run 2: Claude Code, 6 December 2026, 16:12 Dubai time
 
 Claude Code 2.1.336 (model claude-opus-5-5), Windows 11, PowerShell 5.1, Python 3.15.2, Humanize 1.6.0 installed by the kit. Ten cases, all finished with exit code 0 and an answer. The run's status column says "limit or sign-in message in log" for every case: that was a false alarm in the script (the word "quotations" in a skill description matched "quota"), fixed afterwards. No case hit a usage limit in this run.

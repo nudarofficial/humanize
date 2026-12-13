@@ -2,7 +2,7 @@
 
 Humanize is a plain [Agent Skills](https://agentskills.io/specification) folder: `SKILL.md` with only the spec's frontmatter fields (`name`, `description`, `license`, `compatibility`, `metadata`), plus `references/`, `examples/` and an optional Python 3 checker with no dependencies. It has no agent-specific fields, hooks or tools, so it runs unchanged in any agent that reads `SKILL.md`.
 
-This page separates what was tested from what was only checked against documentation. Last checked: 6 December 2026, Humanize 1.6.0.
+This page separates what was tested from what was only checked against documentation. Last checked: 14 December 2026, Humanize 1.6.1 (functional runs used 1.6.0; 1.6.1 changes one sentence of review formatting and adds a checker flag).
 
 ## Install and loading tests
 
@@ -25,7 +25,7 @@ The kit in tests/functional runs ten tasks in each agent's own CLI: rewrites in 
 
 | Agent | Version | Machine | Result |
 | --- | --- | --- | --- |
-| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Run 2 (10 cases): 7 pass, 3 fail. Every case where Claude Code loaded Humanize passed (rewrites kept all facts, reviews found the AI phrases, no false positives on plain English or Chinese, code block untouched). In 3 cases Claude Code answered without loading the skill. Details: [functional-results](functional-results/README.md). |
+| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Run 2 (10 cases): 7 pass, 3 fail. Every case where Claude Code loaded Humanize passed (rewrites kept all facts, reviews found the AI phrases, no false positives on plain English or Chinese, code block untouched). In 3 cases Claude Code answered without loading the skill. Run 3 (7 December, 2 cases, explicit Skill tool call): 2 pass, with the skill's full text shown in the log before the answer was written. Details: [functional-results](functional-results/README.md). |
 | OpenAI Codex | not installed on the test PC | | Not functionally tested |
 | GitHub Copilot CLI | not installed on the test PC | | Not functionally tested |
 | Gemini CLI | not installed on the test PC | | Not functionally tested |
