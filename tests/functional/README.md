@@ -4,7 +4,7 @@ The unit tests check the checker and the files. These tests check the skill itse
 
 ## Cases
 
-Ten tasks in `cases/`, each an `input.txt` and a `prompt.txt`. The prompts never mention the skill, so the agent has to pick Humanize by itself.
+Ten tasks in `cases/`, each an `input.txt` and a `prompt.txt`. The prompts never mention the skill; named mode adds the request (see Modes).
 
 | Case | Language | What it tests |
 | --- | --- | --- |
@@ -21,20 +21,45 @@ Ten tasks in `cases/`, each an `input.txt` and a `prompt.txt`. The prompts never
 
 ## Run
 
-1. Build the kit: `python3 tools/build_functional_kit.py`, then copy `dist/functional-kit/` to the test machine (Windows).
-2. Install and sign in to each agent you want to test. The script skips agents that aren't installed and records them as "not installed".
-3. Double-click `run-tests.cmd`. Each run gets its own folder `runs/<date-time>/` and zip `runs/<date-time>.zip`; earlier runs are never deleted. `summary.csv` lists every case with its status, exit code and whether an answer was saved. A case with no answer is reported as "no output", and a usage-limit or sign-in message in the log is flagged.
-4. Grade: `python3 tests/functional/grade.py path/to/runs/<date-time>`. It exits with 1 if any case fails.
-5. Read every answer as well. The grader checks facts, numbers, leftover AI patterns, code blocks and quoted phrases; it can't judge meaning, tone or fluency.
+1. Build the kit: `python3 tools/build_functional_kit.py`, then copy `dist/functional-kit/` to the test machine (Windows; Python 3 needed).
+2. Install and sign in to each agent you want to test. Agents that aren't installed are listed as "not installed" for every case.
+3. Double-click `run-tests.cmd` (automatic mode) or `run-tests-named.cmd` (named mode). Options can be added on a command line: `--agents claude,codex`, `--cases en-review-ai,zh-review-ai`, `--skip-install`, `--timeout 420`, and `--dry-run`, which prints every command it would run and writes nothing.
+4. Each run gets its own folder `runs/<date-time>-<mode>/` and zip `runs/<date-time>-<mode>.zip`. A folder name that already exists gets `-2`, `-3` and so on; earlier runs are never changed. The folder holds:
+   - `run.json`: mode, skill version, Python, Node and npm versions, each agent's version, launch command, how Humanize was asked for, its permissions, and which skills were installed in each skill folder.
+   - `summary.csv`: one row per agent and case with status, blocking error, exit code, seconds, whether an answer was saved, load status and its evidence, the model where the log names one, permission denials seen in the log, whether the installed skill folder changed, and how many secrets were redacted.
+   - one folder per agent and case with `input.txt`, `prompt-sent.txt`, `output.md`, `log.txt`, `status.txt` and `case.json`.
+   - `review-sheet.csv` for reading the answers by hand.
+5. Grade: `python3 tests/functional/grade.py path/to/runs/<run>`. It exits with 1 unless every case passes.
+6. Read every answer and fill in `review-sheet.csv`: facts kept, meaning changed, naturalness from 1 (stiff, still reads as AI) to 5 (reads as a person wrote it), false alarms, missed signs, and whether the format follows the skill.
+
+## Modes
+
+- `auto`: the case prompt is sent as it is. The prompts never mention the skill, so the agent has to pick Humanize by itself.
+- `named`: Humanize is asked for in the prompt, using each agent's documented syntax: `/humanize:humanize` in Claude Code (where the kit loads Humanize as a plugin), `/humanize` in Copilot CLI, `$humanize` in Codex, `@humanize` in OpenCode. Gemini CLI documents no way to call a skill by name, so its prompt starts with the plain request "Use the humanize skill for this task." and its results say so.
+- `skill-tool` (Claude Code only): the prompt asks Claude, in numbered steps, to read `input.txt`, call the Skill tool for exactly `humanize:humanize`, follow the instructions it returns, and save only the result to `output.md`, and to stop without writing anything if the tool fails. Unlike `/humanize:humanize`, a Skill tool call leaves the skill's text in the log, so loading can be proven. There is no double-click launcher for it; run `py run_tests.py --mode skill-tool --agents claude`.
+
+The mode and the exact way Humanize was asked for are recorded in `run.json`, `summary.csv` and each `case.json`.
+
+## Did Humanize load?
+
+Each case gets `loaded`, `not loaded` or `unknown`, from the log only. A good answer is never taken as evidence.
+
+- `loaded`: the skill's own instructions appear in the log (its first sentence, which isn't part of the description agents list), or, in Claude Code, a Skill tool call for humanize.
+- In `skill-tool` mode Claude Code is held to more: `loaded` needs a Skill tool call naming exactly `humanize:humanize`, a successful result for that call, and the skill's instructions in the message that follows. Anything less in a finished log is `not loaded`. Grading then also requires the instructions to come from the run's own plugin copy (the "Base directory for this skill" line) and `output.md` to be written only after they arrived; otherwise the case is `not loaded` or `execution failed`. The details are in each `case.json` under `skill_tool_evidence`.
+- `not loaded`: only for agents whose logs have been checked (Claude Code so far): a finished log with neither.
+- `unknown`: everything else, including an agent asking for the skill when the log doesn't show it arrived, a blocked run, an empty log, and every agent whose detection hasn't been checked against real logs yet (Codex, Copilot CLI, Gemini CLI, OpenCode).
+
+Grading keeps loading, running and quality apart: a case is `not loaded` or `load unknown` whatever its answer, `execution failed` when Humanize loaded but no answer came back, `quality failed` when Humanize loaded and an automatic check failed, and `pass` only when Humanize loaded, the case finished and every check passed. Facts are judged by meaning, not wording: numbers, names, single words and protected strings (commands, paths, identifiers) must appear exactly, while a descriptive English phrase may be reworded if one sentence still carries every word that holds the fact (in any form, such as visitors and visiting), drops no qualifier such as "up to", and adds no negation. Each case's `fact_checks` says which way every fact was kept. New numbers and, in English, new capitalised names also fail a rewrite. Usage limits and sign-in errors are reported as `blocked`; after one, the agent's remaining cases in that run are recorded as not run.
 
 ## What the script changes and allows
 
-- It installs the skill into `~/.agents/skills/humanize`, and into `~/.claude/skills/humanize` when Claude Code is installed. Any older copy there (and in the Gemini, Copilot, OpenCode and Codex skill folders) is moved into `backup/<date-time>/`, not deleted. `-SkipInstall` leaves the installed copy alone.
-- It reads no keys or passwords. Each agent uses its own existing sign-in, and each run counts against that account's usage.
-- Agents run in the case folder with tools allowed so they can read `input.txt`, load the skill, run the checker and write `output.md`:
-  - Claude Code: Skill, Read, Write, Edit, Glob and `python`/`py` commands only.
-  - Codex: its `workspace-write` sandbox.
-  - Copilot CLI: all tools, paths limited to the case folder (its default), with `git push`, `curl` and `Invoke-WebRequest` denied.
-  - Gemini CLI: `--approval-mode yolo`, because it otherwise asks before activating a skill and headless mode can't answer. This is the broadest setting; run it only with the fixed inputs in this kit.
-  - OpenCode: its default permissions.
+- It installs the skill into `~/.agents/skills/humanize` for Codex, Copilot CLI, Gemini CLI and OpenCode. Any older copy in those agents' skill folders is moved into `backup/<run>/`, not deleted. `--skip-install` leaves them alone. `~/.claude` is never touched: Claude Code gets a copy inside the run folder.
+- It reads no keys or passwords. Each agent uses its own existing sign-in, and each run counts against that account's usage. Anything in a log that looks like a key, token or e-mail address is replaced with `[REDACTED]` before it is saved.
+- Each agent runs in its case folder with the narrowest settings its CLI offers (details in `kit.json`; nothing here has been run against a real account yet):
+  - Claude Code: `--restricted` (only managed settings and `--settings` load, so no personal settings, hooks, skills or plugins; command-running tools and WebFetch removed; file tools confined to the working directories), `--strict-mcp-config` (no MCP servers), `--no-session-persistence` (no transcript under `~/.claude`), `dontAsk`, and only Skill, Read, Glob, Grep, Write and Edit. Nothing is pre-approved except Skill and writes to `./output.md`. Humanize is loaded as a plugin from the run's own folder, `runs/<run>/plugin` (`.claude-plugin/plugin.json` and `skills/humanize`, nothing else), with `--plugin-dir`, and called as `/humanize:humanize`; the same folder is added with `--add-dir` so the skill's reference files can be read. If Claude Code's init event doesn't list `humanize:humanize`, the runner stops that case at once and records it as not discovered. `claude-settings.json` also blocks reads and writes outside the working directories, denies Bash, PowerShell, WebFetch and WebSearch, and turns hooks and auto memory off. No shell, so the optional checker doesn't run.
+  - Codex: `workspace-write` sandbox in the case folder, no network, temp folders not writable.
+  - Copilot CLI: shell, URL and memory tools denied; file access limited to the case folder and the installed skill folder; writes only to `output.md` in the case folder.
+  - Gemini CLI: default approval mode plus `gemini-policy.toml` (skills and reading allowed, writing only to `output.md`, shell and web denied).
+  - OpenCode: `OPENCODE_PERMISSION` allows reading and skills, edits only to `output.md`, and denies shell, subagents, web and other folders.
+- After each case the script checks whether the installed skill folder changed and records it.
 - Logs stay on the test machine. They include local paths (and so the Windows user name) and the list of skills and tools each agent has; don't publish them without reading them first.

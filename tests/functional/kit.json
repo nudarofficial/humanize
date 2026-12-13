@@ -1,0 +1,209 @@
+{
+  "_comment": "Settings shared by run_tests.py and grade.py. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE. Placeholders in args: {prompt} the case prompt (after the mode is applied), {wd} the case folder, {skill_dir} the agent's installed Humanize folder (its skill_dir, under the home folder), {kit} this kit's folder, {plugin_dir} the run's plugin folder (Humanize as a Claude Code plugin: .claude-plugin/plugin.json and skills/humanize). Every flag below was checked against the CLI's own --help or bundled docs (Claude Code 2.1.337, Codex 0.174.0, Copilot CLI 1.0.121, Gemini CLI 0.72.0, OpenCode 1.19.6); none has been run against a real account yet.",
+  "limit_pattern": "hit your [\\w-]+ limit|usage limit reached|rate limit exceeded|quota exceeded|exceeded your (current )?quota",
+  "auth_pattern": "not logged in|please (log|sign) in|authentication (failed|required)|invalid api key",
+  "permission_pattern": "permission (to use \\w+ )?(was |has been )?denied|denied by (the )?(policy|user|permission)|not allowed by (the )?(policy|permission)|requires (user )?approval",
+  "secret_patterns": [
+    "sk-(?:ant-)?[A-Za-z0-9_-]{20,}",
+    "gh[pousr]_[A-Za-z0-9]{20,}",
+    "github_pat_[A-Za-z0-9_]{20,}",
+    "AIza[0-9A-Za-z_-]{30,}",
+    "ya29\\.[0-9A-Za-z_-]{20,}",
+    "xox[abprs]-[A-Za-z0-9-]{10,}",
+    "eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}",
+    "(?i)bearer\\s+[A-Za-z0-9._~+/=-]{20,}",
+    "(?i)(\"(?:access_token|refresh_token|id_token|api_key|apikey|password|secret|client_secret)\"\\s*:\\s*\")[^\"]{6,}(\")",
+    "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+  ],
+  "skill_dirs": [
+    ".agents/skills",
+    ".claude/skills",
+    ".gemini/skills",
+    ".copilot/skills",
+    ".config/opencode/skills",
+    ".codex/skills"
+  ],
+  "agents": {
+    "claude": {
+      "label": "Claude Code",
+      "named": {
+        "prefix": "/humanize:humanize ",
+        "method": "plugin skill command /humanize:humanize (Humanize loaded as a plugin with --plugin-dir)",
+        "documented": true
+      },
+      "skill_tool": {
+        "skill": "humanize:humanize",
+        "method": "explicit Skill tool call for humanize:humanize, requested in the prompt (Humanize loaded as a plugin with --plugin-dir)",
+        "instruction": "Do this task with the Humanize skill, in this order:\n1. Read input.txt.\n2. Call the Skill tool with skill \"{skill}\". Call the tool itself; do not type a slash command.\n3. Follow the instructions the Skill tool returns and apply them to the text from input.txt.\n4. Save only the final rewritten text to ./output.md.\n5. Keep every fact, name, date, number, the formatting and any code exactly as in input.txt.\nIf the Skill tool fails or does not return the skill's instructions, stop: do not write output.md, do not rewrite the text without the skill, and say exactly what failed.\n\nThe task:\n"
+      },
+      "skill_dir": "{plugin_dir}/skills/humanize",
+      "required_skill": "humanize:humanize",
+      "args": [
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--restricted",
+        "--strict-mcp-config",
+        "--no-session-persistence",
+        "--permission-mode",
+        "dontAsk",
+        "--tools",
+        "Skill,Read,Glob,Grep,Write,Edit",
+        "--allowedTools",
+        "Skill,Edit(./output.md),Write(./output.md)",
+        "--plugin-dir",
+        "{plugin_dir}",
+        "--add-dir",
+        "{plugin_dir}",
+        "--settings",
+        "{kit}/claude-settings.json"
+      ],
+      "env": {
+        "DISABLE_AUTOUPDATER": "1"
+      },
+      "extra_logs": [],
+      "permissions": "--restricted: only managed settings and --settings are loaded (user, project and local settings files are ignored, so no allow rules, hooks, personal skills or personal plugins from them), command-running tools and WebFetch are removed, and the file tools are confined to the working directories. Humanize is loaded from the run's own plugin folder (runs/<run>/plugin: .claude-plugin/plugin.json and skills/humanize, nothing else) with --plugin-dir, which Claude Code loads for that session only; the same folder is added with --add-dir so the skill's reference files can be read. The runner stops a case before it goes further if Claude Code's init event does not list humanize:humanize. --strict-mcp-config: no MCP servers. --no-session-persistence: no transcript saved under ~/.claude. Only Skill, Read, Glob, Grep, Write and Edit exist; nothing is pre-approved except Skill and writes to ./output.md; everything else that would ask is refused (dontAsk). claude-settings.json blocks reads and writes outside the working directories, denies Bash, PowerShell, WebFetch and WebSearch, and turns hooks and auto memory off. The optional Python checker can't run.",
+      "load_detection": {
+        "calibrated": true,
+        "note": "Checked against the 10 real logs of run 2 and the 2 of the 23:34 pilot: a Skill tool call naming humanize (or humanize:humanize), or the skill's own instructions in the log, means loaded. A finished stream-json log (init and result events) with neither means not loaded. The init event's skill list also records whether humanize:humanize was discovered at all. In named mode the /humanize:humanize prompt's expansion is not shown in stream-json, so a discovered skill with no Skill call and no skill text is unknown, never loaded or not loaded. In skill-tool mode only a Skill tool call with exactly humanize:humanize, a successful tool_result for it, and the skill's own instructions in the following user message count as loaded; a finished log without all three is not loaded."
+      }
+    },
+    "codex": {
+      "label": "OpenAI Codex",
+      "skill_dir": ".agents/skills/humanize",
+      "named": {
+        "prefix": "$humanize ",
+        "method": "skill mention $humanize",
+        "documented": true
+      },
+      "args": [
+        "exec",
+        "--json",
+        "--skip-git-repo-check",
+        "--ephemeral",
+        "--sandbox",
+        "workspace-write",
+        "-C",
+        "{wd}",
+        "-c",
+        "sandbox_workspace_write.network_access=false",
+        "-c",
+        "sandbox_workspace_write.exclude_tmpdir_env_var=true",
+        "-c",
+        "sandbox_workspace_write.exclude_slash_tmp=true",
+        "{prompt}"
+      ],
+      "env": {},
+      "extra_logs": [],
+      "permissions": "workspace-write sandbox rooted at the case folder, no network, temp folders not writable; codex exec never asks for approval, so anything outside the sandbox fails. Whether the sandbox is enforced on this Windows build must be read from the pilot log.",
+      "request_pattern": "humanize[\\\\/]+SKILL\\.md",
+      "load_detection": {
+        "calibrated": false,
+        "note": "Not checked against a real log yet. Loaded only when the skill's own instructions appear in the log; a command that opens humanize/SKILL.md without its text in the log is unknown."
+      }
+    },
+    "copilot": {
+      "label": "GitHub Copilot CLI",
+      "skill_dir": ".agents/skills/humanize",
+      "named": {
+        "prefix": "/humanize ",
+        "method": "slash command /humanize",
+        "documented": true
+      },
+      "args": [
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "json",
+        "--no-color",
+        "--no-ask-user",
+        "--no-auto-update",
+        "--no-custom-instructions",
+        "--disable-builtin-mcps",
+        "--disallow-temp-dir",
+        "--sync-session=off",
+        "--disable-client-telemetry",
+        "--add-dir",
+        "{skill_dir}",
+        "--allow-tool",
+        "write({wd}/output.md)",
+        "--deny-tool",
+        "shell",
+        "--deny-tool",
+        "url",
+        "--deny-tool",
+        "memory",
+        "--share",
+        "{wd}/session.md",
+        "--usage-output-file",
+        "{wd}/usage.json"
+      ],
+      "env": {},
+      "extra_logs": [
+        "session.md"
+      ],
+      "privacy": "--share writes the session transcript to a local Markdown file in the case folder (CLI help and docs.github.com CLI reference); --share-gist, which uploads to a secret gist, is not used. --sync-session=off turns off account history sync for the run and --disable-client-telemetry turns off Copilot client telemetry. Prompts still go to GitHub's model service, as with any run.",
+      "permissions": "No shell, URL or memory tools (denied). File access limited to the case folder plus the installed skill folder (for its reference files); writes allowed only to output.md in the case folder. In -p mode anything else that would ask is refused.",
+      "request_pattern": "(?i)\"(?:skill|name|toolName)\"\\s*:\\s*\"(?:skill|humanize)\"[^\\n]{0,200}humanize|humanize[\\\\/]+SKILL\\.md",
+      "load_detection": {
+        "calibrated": false,
+        "note": "Not checked against a real log yet. The JSON stream and the shared session transcript (session.md) are both searched; loaded only when the skill's own instructions appear."
+      }
+    },
+    "gemini": {
+      "label": "Gemini CLI",
+      "skill_dir": ".agents/skills/humanize",
+      "named": {
+        "prefix": "Use the humanize skill for this task. ",
+        "method": "natural-language request (Gemini CLI documents no command for calling a skill by name)",
+        "documented": false
+      },
+      "args": [
+        "-p",
+        "{prompt}",
+        "-o",
+        "stream-json",
+        "--approval-mode",
+        "default",
+        "--policy",
+        "{kit}/gemini-policy.toml"
+      ],
+      "env": {},
+      "extra_logs": [],
+      "permissions": "Default approval mode plus gemini-policy.toml: activate_skill and the read-only file tools allowed, write_file and replace allowed only for a file named output.md, shell, web and memory tools denied. In headless mode anything that would ask is refused. File tools stay inside the case folder (Gemini's workspace).",
+      "request_pattern": "activate_skill[^\\n]{0,200}humanize",
+      "load_detection": {
+        "calibrated": false,
+        "note": "Not checked against a real log yet. An activate_skill call for humanize without the skill's text in a tool_result is unknown, because the call can be refused."
+      }
+    },
+    "opencode": {
+      "label": "OpenCode",
+      "skill_dir": ".agents/skills/humanize",
+      "named": {
+        "prefix": "@humanize ",
+        "method": "skill mention @humanize",
+        "documented": true
+      },
+      "args": [
+        "run",
+        "--format",
+        "json",
+        "{prompt}"
+      ],
+      "env": {
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PERMISSION": "{\"*\":\"deny\",\"read\":\"allow\",\"glob\":\"allow\",\"grep\":\"allow\",\"list\":\"allow\",\"skill\":\"allow\",\"todowrite\":\"allow\",\"edit\":{\"*\":\"deny\",\"*output.md\":\"allow\"},\"bash\":\"deny\",\"task\":\"deny\",\"webfetch\":\"deny\",\"websearch\":\"deny\",\"question\":\"deny\",\"external_directory\":{\"*\":\"deny\"}}"
+      },
+      "extra_logs": [],
+      "permissions": "OPENCODE_PERMISSION (read by OpenCode at start): read, glob, grep, list and skill allowed; edits only to output.md; bash, subagents, web and questions denied; folders outside the case folder denied apart from the ones OpenCode itself allows (its skill and temp folders). OpenCode's default is to allow everything, so this matters.",
+      "request_pattern": "\"tool\"\\s*:\\s*\"skill\"[^\\n]{0,300}humanize",
+      "load_detection": {
+        "calibrated": false,
+        "note": "Not checked against a real log yet. A skill tool call for humanize without the skill's text in the log is unknown."
+      }
+    }
+  }
+}
