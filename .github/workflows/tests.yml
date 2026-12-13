@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Validate the skill against the Agent Skills spec
         run: |
-          pip install skills-ref==0.1.1
+          pip install --require-hashes -r .github/requirements-ci.txt
           agentskills validate skills/humanize
       - name: Run tests
         run: python -m unittest discover -s tests -v

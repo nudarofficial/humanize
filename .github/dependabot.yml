@@ -1,0 +1,8 @@
+# Weekly pull requests that keep the SHA-pinned GitHub Actions current.
+# The CI validator is pinned by hash in .github/requirements-ci.txt; update it by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

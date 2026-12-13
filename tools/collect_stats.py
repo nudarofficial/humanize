@@ -1,11 +1,10 @@
-# Appends one row of public GitHub stats to stats.csv and prints any newly crossed star milestone.
+# Appends one row of public GitHub stats (and the Agensi use count) to stats.csv.
 # Run by .github/workflows/stats.yml. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 # Usage: python3 tools/collect_stats.py OWNER/REPO path/to/stats.csv
 import csv, datetime, json, os, re, sys, urllib.request
 from pathlib import Path
 
 repo, path = sys.argv[1], Path(sys.argv[2])
-MILESTONES = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
 headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'humanize-stats'}
 if os.environ.get('GITHUB_TOKEN'):
     headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
@@ -39,12 +38,7 @@ except Exception:
 
 fields = ['date', 'stars', 'forks', 'watchers', 'open_issues', 'zip_downloads', 'views_14d', 'clones_14d', 'agensi_uses']
 rows = list(csv.DictReader(path.open())) if path.exists() else []
-previous = int(rows[-1]['stars']) if rows else 0
 rows = [r for r in rows if r['date'] != row['date']] + [row]
 with path.open('w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields, restval=''); w.writeheader(); w.writerows(rows)
-crossed = [m for m in MILESTONES if previous < m <= row['stars']]
 print(json.dumps(row))
-if crossed and os.environ.get('GITHUB_OUTPUT'):
-    with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-        f.write(f'milestone={crossed[-1]}\nstars={row["stars"]}\n')
