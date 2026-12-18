@@ -204,7 +204,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 | 研究、来源和路线图 | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
 | 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
-| 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/) · [English](https://nudarofficial.github.io/humanize/) · [Español](https://nudarofficial.github.io/humanize/es/) |
+| 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) |
 | 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
 | 安全与隐私 | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 
