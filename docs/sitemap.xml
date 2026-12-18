@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nudarofficial.github.io/humanize/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://nudarofficial.github.io/humanize/es/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://nudarofficial.github.io/humanize/zh/</loc><lastmod>2026-12-14</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nudarofficial.github.io/humanize/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nudarofficial.github.io/humanize/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nudarofficial.github.io/humanize/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://nudarofficial.github.io/humanize/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nudarofficial.github.io/humanize/"/>
+  </url>
+  <url>
+    <loc>https://nudarofficial.github.io/humanize/es/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nudarofficial.github.io/humanize/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nudarofficial.github.io/humanize/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://nudarofficial.github.io/humanize/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nudarofficial.github.io/humanize/"/>
+  </url>
+  <url>
+    <loc>https://nudarofficial.github.io/humanize/zh/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nudarofficial.github.io/humanize/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nudarofficial.github.io/humanize/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://nudarofficial.github.io/humanize/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nudarofficial.github.io/humanize/"/>
+  </url>
 </urlset>
