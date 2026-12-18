@@ -26,12 +26,29 @@ h1{font-size:1.9rem;line-height:1.3} h2{margin-top:2.2rem} pre{font:15px/1.5 ui-
 blockquote{margin:0;padding:8px 16px;border-left:4px solid #d0d4dc;color:#3b3f48} a{color:#1a56db} footer{margin-top:3rem;font-size:15px;color:#5b6070}
 .btn{display:inline-block;padding:10px 18px;margin:0 8px 8px 0;border-radius:8px;background:#1d1f24;color:#fff;text-decoration:none;font-weight:600}
 </style>
+<script>
+// Cookie-free page and click counts with GoatCounter; see PRIVACY.md. Nothing loads when the browser
+// sends Global Privacy Control or Do Not Track, or when the page is not on the real site.
+(function () {
+  var n = navigator;
+  if (n.globalPrivacyControl === true || n.doNotTrack === '1' || n.doNotTrack === 'yes' ||
+      window.doNotTrack === '1' || n.msDoNotTrack === '1') return;
+  if (location.hostname !== 'nudarofficial.github.io') return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.v5.js';
+  s.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+  s.crossOrigin = 'anonymous';
+  s.setAttribute('data-goatcounter', 'https://humanize-nudar.goatcounter.com/count');
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <main>
-<p><a href="../" hreflang="en" lang="en">English</a> · <a href="../zh/" hreflang="zh-CN" lang="zh-CN">中文</a></p>
+<p><a data-goatcounter-click="lang-en" data-goatcounter-title="es" href="../" hreflang="en" lang="en">English</a> · <a data-goatcounter-click="lang-zh" data-goatcounter-title="es" href="../zh/" hreflang="zh-CN" lang="zh-CN">中文</a></p>
 <h1>Humanize: herramienta gratuita para que el texto escrito con IA suene natural</h1>
-<p><a class="btn" href="https://github.com/nudarofficial/humanize">Proyecto en GitHub</a> <a class="btn" href="https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs">En Agensi</a></p>
+<p><a data-goatcounter-click="click-github-repo" data-goatcounter-title="es" class="btn" href="https://github.com/nudarofficial/humanize">Proyecto en GitHub</a> <a data-goatcounter-click="click-agensi" data-goatcounter-title="es" class="btn" href="https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs">En Agensi</a></p>
 <p>Humanize es una habilidad (skill) gratuita y de código abierto para Claude y otros agentes de IA. Reescribe el texto generado por IA con un lenguaje natural y conserva todos los datos, cifras y nombres.</p>
 <h2>¿Por qué el texto en español escrito con IA suena artificial?</h2>
 <p>Porque los chatbots repiten las mismas fórmulas. Empiezan con «en el mundo actual», dicen que todo «juega un papel fundamental», atribuyen opiniones a «los expertos» sin nombrarlos y terminan con «en conclusión» o «espero que esto te sea útil». Quien lee en español reconoce el patrón enseguida.</p>
@@ -47,10 +64,10 @@ blockquote{margin:0;padding:8px 16px;border-left:4px solid #d0d4dc;color:#3b3f48
 <p>En Gemini CLI:</p><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre>
 <p>En Claude Code:</p><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize
 /plugin install humanize@humanize</pre>
-<p>En las apps de Claude: descarga humanize.zip de la <a href="https://github.com/nudarofficial/humanize/releases/latest">última versión en GitHub</a> y súbelo en Personalizar, Habilidades.</p>
+<p>En las apps de Claude: descarga humanize.zip de la <a data-goatcounter-click="click-release" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize/releases/latest">última versión en GitHub</a> y súbelo en Personalizar, Habilidades.</p>
 <h2>Cómo pedirlo</h2>
 <p>Escribe en español y pega el texto. Por ejemplo: «Humaniza este post de LinkedIn y conserva todas las cifras», o «¿Este correo suena escrito por IA? Señala las frases, no lo reescribas».</p>
 </main>
-<footer><p>Copyright © 2026 Mohammed Hadj (nudarofficial). El código tiene licencia MIT y el texto de la habilidad, CC BY-SA 4.0. Claude es una marca de Anthropic; este proyecto es independiente y no está afiliado a Anthropic.</p></footer>
+<footer><p>Copyright © 2026 Mohammed Hadj (nudarofficial). El código tiene licencia MIT y el texto de la habilidad, CC BY-SA 4.0. Claude es una marca de Anthropic; este proyecto es independiente y no está afiliado a Anthropic.</p><p><a data-goatcounter-click="doc-privacy" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md">Privacidad</a>: este sitio cuenta visitas y clics en enlaces con GoatCounter, sin cookies, y no cuenta nada si tu navegador envía Do Not Track o Global Privacy Control.</p></footer>
 </body>
 </html>
