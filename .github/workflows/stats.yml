@@ -1,16 +1,21 @@
 # Records daily repository stats on the `stats` branch.
 # Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
+# History is kept: each run adds one commit on top of the branch (no force-push), and the job
+# stops before writing anything if the existing branch cannot be read.
 name: growth-stats
 on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
 permissions: {}
+concurrency:
+  group: growth-stats # one run at a time, so two runs never race to push
+  cancel-in-progress: false
 jobs:
   stats:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # push stats.csv to the stats branch
+      contents: write # push the CSV files to the stats branch
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -18,22 +23,33 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Fetch the stats branch
+      - name: Check out the stats branch
         run: |
-          git fetch origin stats:stats 2>/dev/null && git show stats:stats.csv > "$RUNNER_TEMP/stats.csv" || true
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          rc=0; git ls-remote --exit-code --heads "$url" stats > /dev/null || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            git clone --quiet --single-branch --branch stats "$url" "$RUNNER_TEMP/stats"
+          elif [ "$rc" -eq 2 ]; then
+            echo "No stats branch yet; starting one."
+            git init -q -b stats "$RUNNER_TEMP/stats"
+          else
+            echo "::error::Could not read the stats branch (git exit $rc); stopping so no history is lost."
+            exit 1
+          fi
       - name: Collect
         id: collect
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/collect_stats.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/stats.csv"
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }} # traffic endpoints only; blank if the secret is not set
+        run: python tools/collect_stats.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/stats/stats.csv"
       - name: Save to the stats branch
         env:
           PUSH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
-          git init -q -b stats
+          cd "$RUNNER_TEMP/stats"
           git config user.name "nudarofficial"
           git config user.email "nudarofficial@users.noreply.github.com"
-          cp "$RUNNER_TEMP/stats.csv" stats.csv
-          git add stats.csv && git commit -q -m "Stats for $(date -u +%F)"
-          git push -f "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats
+          git add -- *.csv
+          if git diff --cached --quiet; then echo "No changes to record."; exit 0; fi
+          git commit -q -m "Stats for $(date -u +%F)"
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/stats
