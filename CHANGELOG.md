@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Stats: the daily job records GitHub traffic per day (views, clones and unique visitors, filled back over GitHub's 14-day window), top referring sites (host names only; small unknown sites and IP addresses grouped as "other"; the most viewed pages list is not collected because it shows owner-only pages), downloads per release and the skills.sh install count, on the `stats` branch. Traffic needs a `STATS_TOKEN` secret (fine-grained, Administration: Read-only). Each run adds a commit instead of replacing the branch, reruns on the same day change nothing, a failed source never blanks a recorded value, and a status column says why any value is missing. The skill itself is unchanged and still makes no network calls.
+- Website: the project pages count page views and link clicks with GoatCounter, without cookies. Nothing loads when the browser sends Global Privacy Control or Do Not Track, or on any host but the real site, and the script is pinned with Subresource Integrity. PRIVACY.md now covers the skill (still no data and no network calls), the website, the repository totals published on the `stats` branch, and every service that handles data.
+- Attribution: links from the three READMEs to the project website carry `utm_source=github`, `utm_medium=readme` and a per-language `utm_campaign`.
+
 ## 1.6.1 (14 December 2026)
 
 - SKILL.md: reviews stay plain (no title heading, table or bold, with the strength as the last word of each bullet), even when saved to a Markdown file. Functional tests showed some reviews drifting into formatted documents. The review criteria are unchanged.
