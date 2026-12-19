@@ -189,9 +189,10 @@ def collect(repo, today, http, gh_token=None, stats_token=None):
         stats['zip_downloads'] = sum(r['downloads'] for r in rows)
         releases.extend(rows)  # only after the whole response was read
 
-    # GitHub's window is the 14 complete days ending yesterday (UTC). Inside it, a day that a
-    # successful call does not list had no traffic. Only the 13 most recent days are filled,
-    # so a one-day difference in where GitHub starts the window can never invent a zero.
+    # A day that a successful call does not list had no traffic, but only if it lies between the
+    # oldest and newest day GitHub returned: GitHub can lag by a day (shortly after midnight UTC
+    # the window may still end two days ago), so a day past its newest listed day stays missing
+    # instead of becoming a false zero. Only complete days (before today) are ever filled.
     window = [(today - datetime.timedelta(days=d)).isoformat() for d in range(1, 14)]
 
     def daily(kind, count_field, unique_field):
@@ -199,8 +200,11 @@ def collect(repo, today, http, gh_token=None, stats_token=None):
             data = gh_json(http, f'{API}/repos/{repo}/traffic/{kind}', stats_token)
             days = {d['timestamp'][:10]: {count_field: d.get('count', 0), unique_field: d.get('uniques', 0),
                                           f'{kind}_note': 'api'} for d in data.get(kind, [])}
-            for day in window:
-                days.setdefault(day, {count_field: 0, unique_field: 0, f'{kind}_note': 'zero'})
+            if days:
+                lo, hi = min(days), max(days)
+                for day in window:
+                    if lo <= day <= hi:
+                        days.setdefault(day, {count_field: 0, unique_field: 0, f'{kind}_note': 'zero'})
             total = data.get('count', '')
             for day, values in days.items():  # only after the whole response was read
                 traffic.setdefault(day, {'date': day}).update(values)

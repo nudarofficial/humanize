@@ -225,6 +225,21 @@ class CollectorTests(unittest.TestCase):
         self.assertNotIn(TODAY.isoformat(), t)  # today is incomplete, never filled
         self.assertNotIn((TODAY - datetime.timedelta(days=15)).isoformat(), t)  # outside the window
 
+    def test_lagging_github_window_never_creates_a_false_zero(self):
+        # Shortly after midnight UTC GitHub may still report a window ending two days ago.
+        lagging = TODAY - datetime.timedelta(days=1)
+        Run(self.dir, responses(end=lagging))
+        t = {x['date']: x for x in rows(self.dir, 'traffic.csv')}
+        yesterday = (TODAY - datetime.timedelta(days=1)).isoformat()
+        self.assertNotIn(yesterday, t)  # missing, not zero
+        self.assertTrue(all(x['views_note'] == 'api' for x in t.values()))
+
+    def test_empty_traffic_response_infers_nothing(self):
+        table = responses()
+        table[API + '/traffic/views'] = {'count': 0, 'uniques': 0, 'views': []}
+        Run(self.dir, table)
+        self.assertTrue(all(x['views'] == '' for x in rows(self.dir, 'traffic.csv')))
+
     def test_next_day_extends_history_and_never_lowers_counts(self):
         Run(self.dir, responses())
         before = {x['date']: x for x in rows(self.dir, 'traffic.csv')}
