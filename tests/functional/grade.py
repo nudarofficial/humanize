@@ -6,6 +6,8 @@
 #                                                no skill text, or (Claude Code) humanize:humanize missing from its init list
 #   execution failed                             Humanize loaded but the case did not finish with an answer in output.md
 #   quality failed                               Humanize loaded and answered, but an automatic quality check failed
+#   needs human review                           Humanize loaded and answered and no check failed, but a claim of the author's could not be
+#                                                verified by script (see claims.py): never counted as a pass
 #   pass                                         Humanize loaded, the case finished and every automatic check passed
 #                                                (skill-tool mode: a successful Skill call for humanize:humanize whose
 #                                                result brought the instructions from the run's own plugin copy, and
@@ -14,7 +16,8 @@
 # A good answer without Humanize is never a pass.
 # Quality checks are computed whatever the load status, so a not-loaded answer can still be compared.
 #   rewrite      facts kept (see fact_kept), no new numbers, no new names (English), no hard checker hits left,
-#                code block unchanged (edge case)
+#                code block unchanged (edge case). A case with claims in cases/claims.json also checks that each claim of the
+#                author's is kept at full strength, and lets a kept claim excuse only its own checker hit (see claims.py)
 #   review-ai    at least 3 expected AI phrases quoted (fewer = missed signs), strength words present
 #   review-human at most 1 line rating a phrase strong (more = false alarms)
 # Output format (headings, bold, tables, bullets) is recorded under "format" and never graded.
@@ -28,13 +31,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import claims as claimlib  # noqa: E402
 import kit  # noqa: E402
 
 ROOT = HERE.parents[1]
 CASES_DIR = HERE / 'cases'
+# Which rewrite cases are graded with claims (cases/claims.json). Declared here, apart from claims.json, and checked against it and against
+# cases.json when this module loads: a missing claims.json, a missing or extra entry, a rewrite case in neither list or a malformed definition
+# raises instead of quietly grading the case with the old rule. NO_CLAIM_CASES are rewrite cases intentionally left to the old rule.
+CLAIM_CASES = ('edge-en-email-code', 'en-rewrite-formal', 'es-rewrite-social', 'zh-rewrite-social')
+NO_CLAIM_CASES = ()
 spec = importlib.util.spec_from_file_location('cp', ROOT / 'skills' / 'humanize' / 'scripts' / 'check_patterns.py')
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
+CLAIMS = claimlib.load_declared(CASES_DIR, CLAIM_CASES, NO_CLAIM_CASES, cp)
 DIG = re.compile(r'\d+(?:[.,]\d+)?')
 BLOCKED = kit.BLOCKED  # the same pattern the runner uses (from kit.json)
 STRENGTH = re.compile(r'\b(strong|medium|weak|fuerte|media|débil|debil)\b|强|中等|弱', re.I)
@@ -79,9 +89,25 @@ def protected(fact):
     return re.search(r"[^\w\s'’]", fact) is not None
 
 
+CJK = re.compile(r'[\u3400-\u9fff\uf900-\ufaff]')
+
+
+def contains(fact, out):
+    """True when fact appears in out as a whole word or number ("search" is not in "research", "Dana" is not in "Danaher", "828" is not in
+    "1828"). A fact with Chinese characters is matched as a substring, since Chinese has no spaces between words; a side of the fact that is
+    not a letter or digit (an emoji, a symbol) needs no boundary."""
+    f, o = fact.lower(), out.lower()
+    if CJK.search(f):
+        return f in o
+    word = r'[^\W\u3400-\u9fff\uf900-\ufaff]'  # a letter or digit that is not Chinese: "1896" is a whole number inside "成立于1896年"
+    left = '(?<!' + word + ')' if re.match(r'\w', f[:1]) else ''
+    right = '(?!' + word + ')' if re.match(r'\w', f[-1:]) else ''
+    return re.search(left + re.escape(f) + right, o) is not None
+
+
 def fact_kept(fact, inp, out, lang):
     """Returns (kept, how). how is 'exact', 'reworded: ...' or why it is missing."""
-    if fact.lower() in out.lower():
+    if contains(fact, out):
         return True, 'exact'
     words = WORD.findall(fact)
     plain = [w for w in words if w.lower() not in LINKING and not w[0].isdigit() and not w[0].isupper()]
@@ -116,29 +142,39 @@ def read(p):
     return p.read_text(encoding='utf-8-sig', errors='replace') if p.exists() else ''
 
 
-def quality(c, inp, out):
-    """Returns (checks dict, passed or None when there is no answer)."""
+def quality(c, inp, out, claims=None):
+    """Returns (checks dict, passed or None when there is no answer). claims: the case's claim definitions (claims.py), if any.
+    A claim that cannot be verified makes passed False and sets checks['needs_review'] when nothing else failed."""
     if not out.strip():
         return {}, None
-    r, ok = {}, []
+    r, ok, review = {}, [], False
     if c['kind'].startswith('rewrite'):
         lang = c.get('lang', 'en')
         r['fact_checks'] = {f: fact_kept(f, inp, out, lang)[1] for f in c['facts']}
         r['facts_missing'] = [f for f in c['facts'] if not fact_kept(f, inp, out, lang)[0]]
         r['new_numbers'] = sorted(set(DIG.findall(out)) - set(DIG.findall(inp)))
+        r['claims_checked'] = len(claims or [])  # 0 means this case was graded without claim definitions
         if lang == 'en':
             r['new_names'] = new_names(inp, out)
             ok.append(not r['new_names'])
         # The skill keeps the author's own emoji, so an emoji only counts if the input had none.
         had_emoji = any(t == 'emoji' for _, t, _ in cp.check(inp))
-        r['hard_hits_left'] = sorted({t for _, t, _ in cp.check(out) if '(review' not in t and not (t == 'emoji' and had_emoji)})
+        if claims:
+            cl = claimlib.grade_claims(cp, inp, out, claims, lang, had_emoji)
+            r['claims'], r['claims_exempt'] = cl['claims'], cl['exempt']
+            r['claims_failed'], r['claims_review'] = cl['fail'], cl['review']
+            r['hard_hits_left'], r['hits_pending_review'] = cl['hits_left'], cl['hits_pending']
+            ok.append(not cl['fail'])
+            review = bool(cl['review'] or cl['hits_pending'])
+        else:
+            r['hard_hits_left'] = sorted({t for _, t, _ in cp.check(out) if '(review' not in t and not (t == 'emoji' and had_emoji)})
         ok += [not r['facts_missing'], not r['new_numbers'], not r['hard_hits_left']]
         if c['kind'] == 'rewrite-code':
             code = re.search(r'```bash\n(.*?)```', inp, re.S).group(1)
             r['code_unchanged'] = code in out.replace('\r\n', '\n')
             ok.append(r['code_unchanged'])
     elif c['kind'] == 'review-ai':
-        r['quoted'] = [q for q in c['must_quote'] if q.lower() in out.lower()]
+        r['quoted'] = [q for q in c['must_quote'] if contains(q, out)]
         r['missed'] = [q for q in c['must_quote'] if q not in r['quoted']]
         r['strength_words'] = bool(STRENGTH.search(out))
         ok += [len(r['quoted']) >= 3, r['strength_words']]
@@ -146,7 +182,9 @@ def quality(c, inp, out):
         lines = [l for l in out.splitlines() if STRONG_LINE.search(l) and not NEGATED.search(l)]
         r['strong_lines'] = len(lines)
         ok.append(len(lines) <= 1)
-    return r, all(ok)
+    if review and all(ok):
+        r['needs_review'] = True
+    return r, all(ok) and not review
 
 
 def grade(run):
@@ -185,7 +223,7 @@ def grade(run):
                 r['skill_tool'] = st
             if kind:
                 r['blocked'] = f'{kind}: {what}'
-            checks, passed = quality(c, inp, out)
+            checks, passed = quality(c, inp, out, CLAIMS[c['id']]['claims'] if c['id'] in CLAIM_CASES else None)
             r.update(checks)
             r['quality_pass'] = passed
             if out.strip():
@@ -204,7 +242,7 @@ def grade(run):
                 if not out.strip() or not finished or (st is not None and not st['writes_after']):
                     r['result'] = 'execution failed'  # in skill-tool mode also: output.md written before the skill text
                 else:
-                    r['result'] = 'pass' if passed else 'quality failed'
+                    r['result'] = 'pass' if passed else ('needs human review' if r.get('needs_review') else 'quality failed')
             else:
                 r['result'] = 'load unknown' if out.strip() else 'no answer'
             r['auto_pass'] = r['result'] == 'pass'
@@ -234,7 +272,7 @@ if __name__ == '__main__':
         print(json.dumps(r, ensure_ascii=False))
     print()
     for r in rows:
-        print(f"{r['agent']:9} {r['mode']:10} {r['case']:20} {r['result']:16} load={r['load_status']}")
+        print(f"{r['agent']:9} {r['mode']:10} {r['case']:20} {r['result']:18} load={r['load_status']}")
     sheet = write_sheet(Path(args[0]), rows) if '--sheet' in sys.argv else None
     if sheet:
         print(f'\nHand-review sheet: {sheet}')

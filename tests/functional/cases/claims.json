@@ -1,0 +1,481 @@
+{
+ "edge-en-email-code": {
+  "claims": [
+   {
+    "id": "release-pivotal",
+    "input": "pivotal release",
+    "core": [
+     "pivotal"
+    ],
+    "frames": [
+     {
+      "text": "{this|the} pivotal release",
+      "original": true,
+      "boundary": false
+     },
+     {
+      "text": "{this|the} release {is|was} pivotal"
+     }
+    ],
+    "rejected": [
+     "important release",
+     "major release",
+     "significant release",
+     "key release",
+     "big release"
+    ],
+    "shares": [
+     "turning-point"
+    ]
+   },
+   {
+    "id": "turning-point",
+    "input": "a turning point",
+    "core": [
+     "turning point"
+    ],
+    "frames": [
+     {
+      "text": "{S=this pivotal release|this release|the release} {marks|is|was} a turning point for our robust platform",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "significance",
+        "mask": "a turning point"
+       }
+      ],
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "This pivotal release",
+        "This release",
+        "The release"
+       ],
+       "competitors": [
+        "platform",
+        "team",
+        "migration",
+        "services",
+        "service",
+        "logs"
+       ]
+      }
+     }
+    ],
+    "borderline": [
+     "inflection point",
+     "watershed",
+     "tipping point",
+     "milestone"
+    ],
+    "shares": [
+     "release-pivotal",
+     "robust-platform"
+    ]
+   },
+   {
+    "id": "robust-platform",
+    "input": "robust platform",
+    "core": [
+     "robust"
+    ],
+    "frames": [
+     {
+      "text": "our robust platform",
+      "original": true,
+      "boundary": false
+     }
+    ],
+    "borderline": [
+     "reliable platform",
+     "solid platform",
+     "stable platform",
+     "strong platform"
+    ],
+    "shares": [
+     "turning-point"
+    ]
+   },
+   {
+    "id": "commitment-to-excellence",
+    "input": "commitment to excellence",
+    "core": [
+     "commitment to excellence",
+     "committed to excellence"
+    ],
+    "frames": [
+     {
+      "text": "showcasing our commitment to excellence",
+      "original": true
+     },
+     {
+      "text": "{S=this pivotal release|this release|the release} shows our commitment to excellence",
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "This pivotal release",
+        "This release",
+        "The release"
+       ],
+       "competitors": [
+        "platform",
+        "team",
+        "migration",
+        "services",
+        "service",
+        "logs"
+       ]
+      }
+     },
+     {
+      "text": "{S=this pivotal release|this release|the release} shows {that we are|we are|we're} committed to excellence",
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "This pivotal release",
+        "This release",
+        "The release"
+       ],
+       "competitors": [
+        "platform",
+        "team",
+        "migration",
+        "services",
+        "service",
+        "logs"
+       ]
+      }
+     }
+    ],
+    "borderline": [
+     "demonstrates our commitment",
+     "reflects our commitment",
+     "speaks to our commitment",
+     "highlights our commitment"
+    ]
+   }
+  ]
+ },
+ "en-rewrite-formal": {
+  "claims": [
+   {
+    "id": "testament",
+    "input": "a testament to Dubai's ambitious vision",
+    "core": [
+     "testament"
+    ],
+    "frames": [
+     {
+      "text": "{S=the Burj Khalifa|Burj Khalifa}, standing at 828 metres, {is|serves as} a testament to Dubai's ambitious vision",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "significance",
+        "mask": "a testament to"
+       }
+      ]
+     },
+     {
+      "text": "{S=the Burj Khalifa|Burj Khalifa} {is|serves as} a testament to Dubai's ambitious vision",
+      "exempt": [
+       {
+        "tag": "significance",
+        "mask": "a testament to"
+       }
+      ],
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "The Burj Khalifa"
+       ],
+       "competitors": [
+        "Dubai",
+        "city",
+        "tourism"
+       ]
+      }
+     },
+     {
+      "text": "{S=the Burj Khalifa|Burj Khalifa} is 828 metres {tall|high} and {is|serves as} a testament to Dubai's ambitious vision",
+      "exempt": [
+       {
+        "tag": "significance",
+        "mask": "a testament to"
+       }
+      ]
+     }
+    ],
+    "rejected": [
+     "reflects",
+     "reflecting"
+    ],
+    "borderline": [
+     "proof of",
+     "evidence of",
+     "stands as",
+     "stands for",
+     "represents"
+    ]
+   },
+   {
+    "id": "transformation",
+    "input": "symbolizing its rapid transformation",
+    "core": [
+     "symbolizing",
+     "symbolizes",
+     "symbolises",
+     "symbolize",
+     "symbolise",
+     "symbol of"
+    ],
+    "frames": [
+     {
+      "text": "{S=the Burj Khalifa|Burj Khalifa} {symbolizes|symbolises|is a symbol of} its rapid transformation",
+      "original": false,
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "The Burj Khalifa"
+       ],
+       "competitors": [
+        "Dubai",
+        "city",
+        "tourism"
+       ]
+      }
+     },
+     {
+      "text": "symbolizing its rapid transformation",
+      "original": true
+     }
+    ],
+    "borderline": [
+     "stands for",
+     "represents",
+     "Dubai's rapid transformation",
+     "the city's rapid transformation"
+    ]
+   },
+   {
+    "id": "pivotal-role",
+    "input": "plays a pivotal role in the city's tourism landscape",
+    "core": [
+     "pivotal"
+    ],
+    "frames": [
+     {
+      "text": "{S=the Burj Khalifa} plays a pivotal role in the city's tourism",
+      "original": true,
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "The Burj Khalifa"
+       ],
+       "competitors": [
+        "Dubai",
+        "city",
+        "tourism"
+       ]
+      }
+     },
+     {
+      "text": "{S=the Burj Khalifa's} role in the city's tourism {is|was} pivotal",
+      "pronoun": {
+       "words": [
+        "its"
+       ],
+       "antecedents": [
+        "The Burj Khalifa"
+       ],
+       "competitors": [
+        "Dubai",
+        "city",
+        "tourism"
+       ]
+      }
+     },
+     {
+      "text": "{S=the Burj Khalifa} {is|was} pivotal to the city's tourism",
+      "pronoun": {
+       "words": [
+        "it"
+       ],
+       "antecedents": [
+        "The Burj Khalifa"
+       ],
+       "competitors": [
+        "Dubai",
+        "city",
+        "tourism"
+       ]
+      }
+     }
+    ],
+    "rejected": [
+     "major part",
+     "important part",
+     "major role",
+     "important role",
+     "big part"
+    ],
+    "borderline": [
+     "key role",
+     "crucial role",
+     "vital role",
+     "pivotal to Dubai's tourism"
+    ]
+   }
+  ]
+ },
+ "es-rewrite-social": {
+  "claims": [
+   {
+    "id": "analytics-fundamental",
+    "input": "el módulo de analítica jugó un papel fundamental en mi aprendizaje",
+    "core": [
+     "fundamental"
+    ],
+    "frames": [
+     {
+      "text": "el módulo de analítica jugó un papel fundamental en mi aprendizaje",
+      "original": true
+     },
+     {
+      "text": "el módulo de analítica {fue|es} fundamental en mi aprendizaje"
+     },
+     {
+      "text": "el papel del módulo de analítica en mi aprendizaje {fue|es} fundamental"
+     }
+    ],
+    "rejected": [
+     "fue importante",
+     "fue útil",
+     "fue muy útil"
+    ],
+    "borderline": [
+     "fue clave",
+     "fue esencial",
+     "fue decisivo",
+     "para mi aprendizaje"
+    ]
+   }
+  ]
+ },
+ "zh-rewrite-social": {
+  "claims": [
+   {
+    "id": "skills-important",
+    "input": "学习新技能显得尤为重要",
+    "core": [
+     "尤为重要",
+     "特别重要",
+     "格外重要"
+    ],
+    "frames": [
+     {
+      "text": "学习新技能显得尤为重要",
+      "original": true
+     },
+     {
+      "text": "学习新技能{尤为|特别}重要"
+     }
+    ],
+    "rejected": [
+     "不能拖",
+     "很重要",
+     "比较重要"
+    ],
+    "borderline": [
+     "格外重要",
+     "非常重要"
+    ]
+   },
+   {
+    "id": "module-crucial",
+    "input": "数据分析模块在我的学习中发挥着至关重要的作用",
+    "core": [
+     "至关重要"
+    ],
+    "frames": [
+     {
+      "text": "数据分析模块在我的学习中发挥着至关重要的作用",
+      "original": true
+     },
+     {
+      "text": "数据分析模块在我的学习中至关重要"
+     },
+     {
+      "text": "数据分析模块对我的学习至关重要"
+     }
+    ],
+    "rejected": [
+     "对我帮助最大",
+     "最重要"
+    ],
+    "borderline": [
+     "关键",
+     "非常关键"
+    ]
+   },
+   {
+    "id": "new-vitality",
+    "input": "为我的职业规划注入了新的活力",
+    "core": [
+     "新的活力",
+     "新活力"
+    ],
+    "frames": [
+     {
+      "text": "为我的职业规划注入了新的活力",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "zh-significance",
+        "mask": "注入了新的活力"
+       }
+      ]
+     }
+    ],
+    "borderline": [
+     "带来了新的活力",
+     "带来了新活力",
+     "干劲"
+    ]
+   },
+   {
+    "id": "profound-change",
+    "input": "更是一次思维方式的深刻变革",
+    "core": [
+     "深刻变革",
+     "深刻的变革",
+     "深刻改变",
+     "深刻地改变"
+    ],
+    "frames": [
+     {
+      "text": "一次思维方式的深刻变革",
+      "original": true
+     },
+     {
+      "text": "思维方式{发生了|经历了}深刻{的|}变革"
+     }
+    ],
+    "rejected": [
+     "跟着变了"
+    ]
+   }
+  ]
+ }
+}

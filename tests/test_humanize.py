@@ -4,6 +4,7 @@ import importlib.util
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,6 +14,12 @@ FIXTURES = Path(__file__).resolve().parent / 'fixtures'
 spec = importlib.util.spec_from_file_location('check_patterns', SKILL / 'scripts' / 'check_patterns.py')
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
+
+# The example outputs are judged with the same claim logic as the functional grader (tests/functional/claims.py): a claim the author
+# wrote may carry its own checker hit, nothing else may. An example without a "claims" list is judged exactly as before.
+spec = importlib.util.spec_from_file_location('claims', Path(__file__).resolve().parent / 'functional' / 'claims.py')
+claimlib = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(claimlib)
 
 CASES = json.loads((Path(__file__).resolve().parent / 'cases.json').read_text(encoding='utf-8'))
 BY_ID = {c['id']: c for c in CASES}
@@ -26,6 +33,65 @@ def tags(text):
 def hard(text):
     # Hits that are not marked (review): these must be fixed in finished output.
     return [t for t in tags(text) if '(review' not in t]
+
+
+_EMOJI_CACHE = {}
+ZWJ = '\u200d'
+VARIATION = ('\ufe0e', '\ufe0f')
+KEYCAP = '\u20e3'
+
+
+def is_emoji(ch):
+    # Ask the checker itself, one character at a time, so its emoji rule is never copied here.
+    if ch not in _EMOJI_CACHE:
+        _EMOJI_CACHE[ch] = 'emoji' in tags(ch)
+    return _EMOJI_CACHE[ch]
+
+
+def _regional(ch):
+    return 0x1F1E6 <= ord(ch) <= 0x1F1FF
+
+
+def _joins(ch):
+    # Characters that continue the emoji before them: variation selectors, skin tones, tag characters, keycap.
+    return ch in VARIATION or ch == KEYCAP or 0x1F3FB <= ord(ch) <= 0x1F3FF or 0xE0020 <= ord(ch) <= 0xE007F
+
+
+def emoji_sequences(text):
+    # Whole emoji, not code points: a skin tone, a ZWJ family, a flag or a keycap is one emoji.
+    # The checker does not tag flags or keycaps, so this also finds them; the test must catch an added flag.
+    found, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if _regional(c):
+            j = i + 2 if i + 1 < n and _regional(text[i + 1]) else i + 1
+        elif c in '0123456789#*' and text[i + 1:i + 3] == '\ufe0f' + KEYCAP:
+            j = i + 3
+        elif is_emoji(c):
+            j = i + 1
+            while True:
+                while j < n and _joins(text[j]):
+                    j += 1
+                if j + 1 < n and text[j] == ZWJ and (is_emoji(text[j + 1]) or _regional(text[j + 1])):
+                    j += 2
+                    continue
+                break
+        else:
+            i += 1
+            continue
+        found.append(text[i:j])
+        i = j
+    return found
+
+
+def emoji_added(source, out):
+    # Emoji in out beyond the ones the author wrote in source, compared as whole emoji with counts.
+    return list((Counter(emoji_sequences(out)) - Counter(emoji_sequences(source))).elements())
+
+
+def emoji_dropped(source, out):
+    # Emoji the author wrote in source that no longer appear in out, compared as whole emoji with counts.
+    return list((Counter(emoji_sequences(source)) - Counter(emoji_sequences(out))).elements())
 
 
 class CheckerTests(unittest.TestCase):
@@ -96,9 +162,117 @@ class ModeTests(unittest.TestCase):
                 # No invented numbers: every number in the output must appear in the input.
                 for num in DIGITS.findall(out):
                     self.assertIn(num.rstrip('.,'), case['input'], 'number not in input: ' + num)
-                self.assertEqual(hard(out), [], 'unfixed patterns in output')
+                # The skill keeps emoji the author wrote and adds none, so emoji are judged against the input
+                # below instead of through hard().
+                verdict = claimlib.grade_claims(cp, case['input'], out, case.get('claims'), case['language'], ignore_tags=('emoji',))
+                self.assertEqual(verdict['hits_left'], [], 'unfixed patterns in output')
+                self.assertEqual(verdict['fail'] + verdict['review'], [], 'claims of the author lost or unverified')
+                self.assertEqual(verdict['hits_pending'], [], 'a hit waits on a claim nobody verified')
+                self.assertEqual(emoji_added(case['input'], out), [], 'emoji the author did not write')
+                self.assertEqual(emoji_dropped(case['input'], out), [], 'emoji the author wrote were dropped')
                 if case['mode'] == 'rewrite':
                     self.assertTrue(hard(case['input']), 'input should contain AI patterns')
+
+    def test_example_logic_matches_the_old_rule_when_no_claims_are_listed(self):
+        # The examples are judged with the claim logic, but with no "claims" list it must be exactly the old rule: every fix-level
+        # hit (except the emoji, judged separately) fails.
+        for case in CASES:
+            if case['mode'] not in ('rewrite', 'write'):
+                continue
+            if 'claims' in case:
+                continue  # judged with its claims by test_example_claims_are_valid_and_kept
+            with self.subTest(case['id']):
+                for text in (case['input'], case['output']):
+                    old = sorted({t for t in hard(text) if t != 'emoji'})
+                    verdict = claimlib.grade_claims(cp, case['input'], text, None, case['language'], ignore_tags=('emoji',))
+                    self.assertEqual((verdict['hits_left'], verdict['fail'], verdict['review'], verdict['exempt']), (old, [], [], []))
+
+    def test_example_claims_would_excuse_only_their_own_hit(self):
+        # With a claim list, an example may keep a claim in the wording the checker flags, and only that wording.
+        text = 'The tower is a turning point for the city. We moved on \u2014 quickly.'
+        defs = [{'id': 'tp', 'input': 'a turning point', 'core': ['turning point'], 'frames': [
+            {'text': '{S=the tower} is a turning point for the city', 'original': True,
+             'exempt': [{'tag': 'significance', 'mask': 'a turning point'}]}]}]
+        without = claimlib.grade_claims(cp, text, text, None)
+        self.assertEqual(without['hits_left'], ['em-dash', 'significance'])
+        with_claim = claimlib.grade_claims(cp, text, text, defs)
+        self.assertEqual(with_claim['hits_left'], ['em-dash'])  # the claim excuses its own hit, never the em dash on the same line
+        self.assertEqual(with_claim['exempt'], [{'line': 1, 'tag': 'significance', 'claims': ['tp']}])
+        self.assertEqual(claimlib.validate(defs, text), [])
+
+    # The three formal examples keep the author's claims at full strength. Their outputs keep some wording the checker flags
+    # ("a testament to", 里程碑意义, 彰显) because it IS the claim, and the claims excuse exactly that wording.
+    FORMAL = ('en-rewrite-formal-paragraph', 'es-rewrite-formal', 'zh-rewrite-formal')
+    WEAKENED = {  # the earlier outputs: each reworded a claim to something weaker or dropped it
+        'en-rewrite-formal-paragraph': "The Burj Khalifa is 828 metres tall and was completed in 2010. It reflects Dubai's ambitious vision and rapid transformation. It is a major part of Dubai's tourism and draws millions of visitors each year.",
+        'es-rewrite-formal': "La Universidad de Sharjah se fundó en 1997, refleja la visión educativa del emirato y tiene un peso importante en la vida académica de la región.",
+        'zh-rewrite-formal': "上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位，也体现了这所百年名校的深厚底蕴。",
+    }
+
+    def test_example_claims_are_valid_and_kept(self):
+        by_id = {c['id']: c for c in CASES}
+        self.assertEqual(sorted(c['id'] for c in CASES if 'claims' in c), sorted(self.FORMAL + self.INFORMAL))
+        for cid in self.FORMAL:
+            case = by_id[cid]
+            with self.subTest(cid):
+                self.assertEqual(claimlib.validate(case['claims'], case['input'], case['language']), [])
+                v = claimlib.grade_claims(cp, case['input'], case['output'], case['claims'], case['language'], ignore_tags=('emoji',))
+                self.assertEqual({c['status'] for c in v['claims'].values()}, {'pass'}, v['claims'])
+                self.assertEqual((v['hits_left'], v['hits_pending'], v['fail'], v['review']), ([], [], [], []))
+                # the output keeps only the wording its claims are entitled to: take the claims away and the checker still flags it
+                bare = claimlib.grade_claims(cp, case['input'], case['output'], None, case['language'], ignore_tags=('emoji',))
+                self.assertEqual(bare['hits_left'], {'en-rewrite-formal-paragraph': ['significance'], 'es-rewrite-formal': [],
+                                                     'zh-rewrite-formal': ['zh-significance']}[cid])
+                self.assertEqual(sorted({e['tag'] for e in v['exempt']}), bare['hits_left'])  # nothing excused beyond those hits
+                # the earlier output is exactly what the claims are there to catch
+                old = claimlib.grade_claims(cp, case['input'], self.WEAKENED[cid], case['claims'], case['language'], ignore_tags=('emoji',))
+                self.assertTrue(old['fail'], old)
+
+    # The informal examples keep the author's claims too (the review of v1.6.0 found three of them weakened). Claims live in cases.json
+    # next to each output; the Spanish and Chinese ones are the functional kit's own definitions, and a drift test below keeps them equal.
+    INFORMAL = ('en-rewrite-casual-post', 'en-rewrite-marketing-copy', 'es-rewrite-social-post', 'zh-rewrite-social-post')
+    WEAKENED_INFORMAL = {  # the earlier outputs: each weakened a claim of the input (the Spanish one kept its claim, only adding "muy")
+        'en-rewrite-casual-post': "I'm thrilled to have finished the Adobe Digital Marketing certificate, an important milestone in my journey. \U0001F680\n\nThe program was as much about mindset as it was about tools. It showed me why data-driven storytelling matters and how brands can build real connections. I also gained useful insights into SEO, social media and analytics.\n\n- Strategy: Learning to align content with audience needs.\n- Analytics: Turning data into decisions.\n\nIt had its challenges, but it changed me. Marketing is no longer about reach. Resonance matters more than raw numbers.\n\nIf you're considering the course, I hope this is useful to you. Let me know if you'd like a fuller breakdown.",
+        'en-rewrite-marketing-copy': 'Introducing AstroLens, an app that changes how you stargaze. It opens up the night sky with ease, and with more than 10,000 stars in its catalog and an offline mode, it makes stargazing better.',
+        'zh-rewrite-social-post': '\U0001F680 在这个变化很快的时代，学习新技能很重要。我终于学完了 Adobe 数字营销课程。数据分析模块在我的学习中起了关键作用，也给我的职业规划带来了新的活力。这门课也深刻改变了我想问题的方式。希望对你有用。',
+    }
+
+    def test_informal_example_claims_are_valid_and_kept(self):
+        for cid in self.INFORMAL:
+            case = BY_ID[cid]
+            with self.subTest(cid):
+                self.assertEqual(claimlib.validate(case['claims'], case['input'], case['language']), [])
+                v = claimlib.grade_claims(cp, case['input'], case['output'], case['claims'], case['language'], ignore_tags=('emoji',))
+                self.assertEqual({c['status'] for c in v['claims'].values()}, {'pass'}, v['claims'])
+                self.assertEqual((v['hits_left'], v['hits_pending'], v['fail'], v['review']), ([], [], [], []))
+                if cid in self.WEAKENED_INFORMAL:
+                    old = claimlib.grade_claims(cp, case['input'], self.WEAKENED_INFORMAL[cid], case['claims'], case['language'], ignore_tags=('emoji',))
+                    self.assertTrue(old['fail'] or old['review'], 'the earlier output must not pass: ' + str(old['claims']))
+
+    def test_spanish_and_chinese_example_claims_equal_the_functional_kit(self):
+        kit = json.loads((Path(__file__).resolve().parent / 'functional' / 'cases' / 'claims.json').read_text(encoding='utf-8'))
+        self.assertEqual(BY_ID['es-rewrite-social-post']['claims'], kit['es-rewrite-social']['claims'])
+        self.assertEqual(BY_ID['zh-rewrite-social-post']['claims'], kit['zh-rewrite-social']['claims'])
+
+    def test_the_email_keeps_the_authors_opening(self):
+        # "I hope this email finds you well" is the author's own line. The checker only asks for judgement on it (review level, not fix level),
+        # so the rewrite keeps it; dropping it would delete author content.
+        case = BY_ID['en-rewrite-email']
+        self.assertIn('I hope this email finds you well.', case['input'])
+        self.assertIn('I hope this email finds you well.', case['output'])
+        self.assertEqual(hard(case['output']), [])
+
+    def test_formal_examples_are_the_same_everywhere(self):
+        by_id = {c['id']: c for c in CASES}
+        pages = {'en-rewrite-formal-paragraph': ['README.md', 'README.es.md', 'README.zh-CN.md', 'docs/index.html'],
+                 'es-rewrite-formal': ['README.md', 'README.es.md', 'README.zh-CN.md', 'docs/es/index.html'],
+                 'zh-rewrite-formal': ['README.md', 'README.es.md', 'README.zh-CN.md', 'docs/zh/index.html']}
+        for cid, files in pages.items():
+            for f in files + ['skills/humanize/examples/examples.md']:
+                with self.subTest(cid + ' in ' + f):
+                    text = (ROOT / f).read_text(encoding='utf-8')
+                    self.assertEqual(text.count(by_id[cid]['output']), 1)
+                    self.assertNotIn(self.WEAKENED[cid], text)
 
     def test_review_cases(self):
         for case in CASES:
@@ -114,6 +288,93 @@ class ModeTests(unittest.TestCase):
                     self.assertTrue(any(t.startswith(expected) for t in found), 'missing ' + expected)
                 if not case['expected_tags']:
                     self.assertEqual(found, [])
+
+
+class EmojiPreservationTests(unittest.TestCase):
+    def test_checker_still_flags_emoji(self):
+        self.assertIn('emoji', hard('Done. \U0001F680'))
+
+    def test_author_emoji_kept_is_accepted(self):
+        src, out = 'Done! \U0001F680 Thanks.', 'Done. \U0001F680 Thanks.'
+        self.assertEqual(emoji_added(src, out), [])
+        self.assertEqual(emoji_dropped(src, out), [])
+
+    def test_new_emoji_is_detected(self):
+        self.assertEqual(emoji_added('Done! \U0001F680', 'Done. \U0001F680 \U0001F389'), ['\U0001F389'])
+
+    def test_extra_copy_of_the_authors_emoji_is_detected(self):
+        self.assertEqual(emoji_added('Done! \U0001F680', 'Done. \U0001F680 \U0001F680'), ['\U0001F680'])
+
+    def test_emoji_added_to_text_with_none_is_detected(self):
+        self.assertEqual(emoji_added('Done!', 'Done. \U0001F680'), ['\U0001F680'])
+
+    def test_dropped_author_emoji_is_detected(self):
+        self.assertEqual(emoji_dropped('Done! \U0001F680', 'Done.'), ['\U0001F680'])
+
+    def test_swapped_emoji_is_both_added_and_dropped(self):
+        self.assertEqual(emoji_added('Done! \U0001F680', 'Done. \U0001F389'), ['\U0001F389'])
+        self.assertEqual(emoji_dropped('Done! \U0001F680', 'Done. \U0001F389'), ['\U0001F680'])
+
+
+class CompositeEmojiTests(unittest.TestCase):
+    TONE = '\U0001F44D\U0001F3FD'                       # thumbs up, medium skin tone
+    FAMILY = '\U0001F468\u200d\U0001F469\u200d\U0001F467'  # man, woman, girl joined with ZWJ
+    RAINBOW = '\U0001F3F3\ufe0f\u200d\U0001F308'            # white flag + VS16 + ZWJ + rainbow
+    UAE = '\U0001F1E6\U0001F1EA'
+    USA = '\U0001F1FA\U0001F1F8'
+    HEART = '\u2764\ufe0f'
+    KEYCAP = '1\ufe0f\u20e3'
+    ENGLAND = '\U0001F3F4' + ''.join(chr(c) for c in (0xE0067, 0xE0062, 0xE0065, 0xE006E, 0xE0067, 0xE007F))
+
+    def test_each_composite_is_one_emoji(self):
+        for name in ('TONE', 'FAMILY', 'RAINBOW', 'UAE', 'HEART', 'KEYCAP', 'ENGLAND'):
+            with self.subTest(name):
+                self.assertEqual(emoji_sequences('a ' + getattr(self, name) + ' b'), [getattr(self, name)])
+
+    def test_composites_kept_exactly_are_accepted(self):
+        for name in ('TONE', 'FAMILY', 'RAINBOW', 'UAE', 'HEART', 'KEYCAP', 'ENGLAND'):
+            with self.subTest(name):
+                e = getattr(self, name)
+                self.assertEqual(emoji_added('x ' + e, 'y ' + e), [])
+                self.assertEqual(emoji_dropped('x ' + e, 'y ' + e), [])
+
+    def test_duplicated_composite_is_detected(self):
+        for name in ('TONE', 'FAMILY', 'UAE', 'KEYCAP'):
+            with self.subTest(name):
+                e = getattr(self, name)
+                self.assertEqual(emoji_added(e, e + ' ' + e), [e])
+
+    def test_new_composite_is_detected(self):
+        self.assertEqual(emoji_added('x', self.FAMILY), [self.FAMILY])
+        self.assertEqual(emoji_added('x', self.TONE), [self.TONE])
+
+    def test_added_flag_is_detected_although_the_checker_ignores_flags(self):
+        self.assertEqual(emoji_added('x', self.UAE), [self.UAE])
+        self.assertEqual(emoji_added(self.UAE, self.UAE + self.USA), [self.USA])
+
+    def test_two_adjacent_flags_are_two_emoji(self):
+        self.assertEqual(emoji_sequences(self.UAE + self.USA), [self.UAE, self.USA])
+        self.assertEqual(emoji_added(self.UAE + self.USA, self.USA + self.UAE), [])
+
+    def test_changed_skin_tone_is_one_swap_not_a_stray_modifier(self):
+        plain = '\U0001F44D'
+        self.assertEqual(emoji_added(plain, self.TONE), [self.TONE])
+        self.assertEqual(emoji_dropped(plain, self.TONE), [plain])
+
+    def test_partial_zwj_sequence_is_not_the_authors_emoji(self):
+        self.assertEqual(emoji_dropped(self.FAMILY, '\U0001F468'), [self.FAMILY])
+        self.assertEqual(emoji_added(self.FAMILY, '\U0001F468'), ['\U0001F468'])
+
+    def test_variation_selector_is_part_of_the_emoji(self):
+        # Losing the selector changes the emoji, so it counts as a change; it is never a separate emoji.
+        self.assertEqual(emoji_added(self.HEART, '\u2764'), ['\u2764'])
+        self.assertEqual(emoji_dropped(self.HEART, '\u2764'), [self.HEART])
+
+    def test_mixed_text_counts_whole_emoji_only(self):
+        src = 'Done \U0001F680 with ' + self.FAMILY + ' and ' + self.UAE
+        out = self.UAE + ' ' + self.FAMILY + ' \U0001F680 ok'
+        self.assertEqual(emoji_added(src, out), [])
+        self.assertEqual(emoji_dropped(src, out), [])
 
 
 class SkillFileTests(unittest.TestCase):
@@ -254,8 +515,68 @@ class SkillFileTests(unittest.TestCase):
                     self.assertNotIn(ch, text, str(path))
 
 
-if __name__ == '__main__':
-    unittest.main()
+class SkillRuleTests(unittest.TestCase):
+    """Drift guards for the rules that protect the author's headings, claims and facts.
+
+    These read SKILL.md as text. They stop the rules being edited away by accident; they cannot show that an
+    agent follows them (that is what the functional kit and the real-agent runs are for)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (SKILL / 'SKILL.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+        cls.step4 = next(l for l in cls.text.split('\n') if l.startswith('4. Check.'))
+        cls.output_format = next(l for l in cls.text.split('\n') if l.startswith('Rewrite and Write: return only'))
+
+    def test_existing_headings_keep_wording_and_capitalization(self):
+        self.assertIn('including heading wording and capitalization', self.step4)
+        self.assertIn("with the author's wording, capitalization and formatting", self.output_format)
+        self.assertIn('is not a reason to change an existing heading', self.output_format)
+
+    def test_sentence_case_is_for_new_headings_only(self):
+        self.assertIn('- In new text, use sentence case for headings', self.text)
+        self.assertIn("Existing headings keep the author's wording and capitalization.", self.text)
+        self.assertNotIn('- Use sentence case for headings', self.text)
+
+    def test_the_bold_label_exception_stays_narrow(self):
+        self.assertIn('remove the bold and keep the label and the list', self.output_format)
+        self.assertEqual(self.output_format.count('There is one narrow exception'), 1)
+
+    def test_a_claim_keeps_its_full_strength(self):
+        self.assertIn('never a missing one and never a weaker one', self.text)
+        self.assertIn("keep the author's wording even if the checker still flags it", self.text)
+        self.assertIn('an author\'s claim stays at full strength', self.step4)
+        self.assertIn('never the substance or the strength', self.text)
+        self.assertIn('at their full strength', self.text)
+
+    def test_no_hedges_the_author_did_not_write(self):
+        self.assertIn('"we think" or "I believe"', self.text)
+        self.assertIn("that the author didn't write", self.text)
+
+    def test_weakened_examples_in_the_rule_are_named(self):
+        self.assertIn('"game-changer" into "a step forward"', self.text)
+        self.assertIn('"cornerstone" into "a basic part"', self.text)
+
+    def test_write_mode_uses_only_supplied_material(self):
+        write = next(l for l in self.text.split('\n') if l.startswith('Write (new text)'))
+        for word in ('scene or sensory details', 'feelings', 'conclusions', 'closing lines', 'calls to action', 'questions'):
+            self.assertIn(word, write)
+        self.assertIn('use only the facts and details in the request or the material supplied', write)
+        self.assertIn('prefer a shorter text to an invented specific', write)
+        self.assertIn('using only the ones you were given', self.text)
+
+    def test_source_gap_note_is_conditional_and_names_the_claim(self):
+        self.assertIn('only when the input has a claim with a vague or missing source', self.output_format)
+        self.assertIn('and name that claim', self.output_format)
+        self.assertIn('Add no generic note about missing detail', self.output_format)
+        self.assertIn('flag the gap in one line after the text, naming the claim', self.text)
+
+    def test_no_generic_gap_note_instruction_is_left(self):
+        for old in ('or a claim needs a source', 'mention the gap in one line after the text, or ask',
+                    'If a fact was missing'):
+            self.assertNotIn(old, self.text)
+
+    def test_the_author_claims_never_get_an_invented_source(self):
+        self.assertIn('Never invent a source, quote, statistic or trend', self.text)
 
 
 class LanguageScopeTests(unittest.TestCase):
@@ -266,3 +587,7 @@ class LanguageScopeTests(unittest.TestCase):
     def test_skill_lists_three_languages(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('English, Spanish, Chinese.', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

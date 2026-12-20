@@ -1,6 +1,6 @@
 # Examples
 
-Finished results that follow this skill, in English, Spanish and Chinese. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
+Finished results that follow this skill, in English, Spanish and Chinese. Each rewrite keeps the facts and claims of its input, along with the author's emoji and structure, and changes the stock wording around them. Where a claim is worded the way the checker flags ("a testament to", "a turning point", "具有里程碑意义", "彰显"), the rewrite keeps the author's words and the checker still flags them; that is deliberate. The repository's test suite checks each pair against a list of the input's claims, but it can't show that an agent will produce the same result. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
 ## Rewrite: formal paragraph (English)
 
@@ -10,7 +10,7 @@ Input:
 
 Output:
 
-> The Burj Khalifa is 828 metres tall and was completed in 2010. It is a major part of Dubai's tourism and draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 ## Rewrite: social post (English)
 
@@ -29,13 +29,16 @@ Input:
 
 Output:
 
-> I finished the Adobe Digital Marketing certificate.
+> I'm thrilled to have finished the Adobe Digital Marketing certificate, a pivotal milestone in my journey. 🚀
 >
-> It covered SEO, social media and analytics. The part that stuck with me is using data to decide which story to tell, and how brands build real connections with people. It wasn't easy in places.
+> The program was about more than tools: it was about mindset. It showed me how much data-driven storytelling matters and how brands can build meaningful connections. I also gained valuable insights into SEO, social media and analytics.
 >
-> The biggest shift in how I think is about reach. It's the first number everyone checks, and on its own it says very little about whether anyone cared. Resonance is what I'm trying to measure now.
+> - Strategy: Learning to align content with audience needs.
+> - Analytics: Turning data into decisions.
 >
-> If you're thinking about taking it, message me and I'll tell you more.
+> It had its challenges, and this journey has transformed me. Marketing is no longer about reach. It's about resonance rather than raw numbers.
+>
+> If you're considering the course, I hope this is useful to you. Let me know if you'd like a fuller breakdown.
 
 ## Rewrite: marketing copy (English)
 
@@ -45,7 +48,7 @@ Input:
 
 Output:
 
-> More than 10,000 stars, no signal needed. AstroLens is a stargazing app with a star catalog that works offline.
+> Introducing AstroLens, a game-changing app that opens up the wonders of the night sky with ease. With more than 10,000 stars in its catalog and an offline mode, AstroLens takes your stargazing experience to a higher level.
 
 ## Rewrite: email (English)
 
@@ -55,9 +58,7 @@ Input:
 
 Output:
 
-> Hi,
->
-> I'd like to talk about working together on the Ramadan campaign. Can we find a time this week or next? I can send a fuller plan before we speak, and I'm glad to answer questions in the meantime.
+> I hope this email finds you well. I'd like to talk about the possibility of working together on the Ramadan campaign. Let me know if you'd like a fuller breakdown. I'm glad to answer any questions.
 
 ## Write: caption from given facts (English)
 
@@ -68,8 +69,6 @@ Input:
 Output:
 
 > Saturn from Al Qudra on 20 November, through my 8-inch Dobsonian.
->
-> Which planet should I point it at next?
 
 ## Rewrite: social post (Spanish)
 
@@ -79,7 +78,7 @@ Input:
 
 Output:
 
-> Terminé el curso de Marketing Digital de Adobe. Aprendí las herramientas y también una forma distinta de pensar el trabajo. El módulo de analítica fue el que más me enseñó. Si estás pensando en hacer el curso, ojalá esto te sirva.
+> Terminé el curso de Marketing Digital de Adobe y estoy emocionado. 🚀 Este programa me enseñó herramientas y también una nueva forma de pensar. El módulo de analítica fue fundamental en mi aprendizaje. Si estás pensando en hacer el curso, ojalá esto te sea útil.
 
 ## Rewrite: formal sentence (Spanish)
 
@@ -89,7 +88,7 @@ Input:
 
 Output:
 
-> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+> La Universidad de Sharjah, fundada en 1997, es un verdadero testimonio de la visión educativa del emirato. El papel de la universidad en el panorama académico de la región es crucial.
 
 ## Review: social post (Spanish)
 
@@ -97,13 +96,14 @@ Input: the Spanish social post above.
 
 Output:
 
-- "Cabe destacar que": filler that announces a point instead of making it. Strong.
-- "jugó un papel fundamental": inflated importance. Strong.
-- "no solo me enseñó herramientas, sino también": the "not only X but also Y" frame. Medium.
-- "En conclusión, espero que esto te sea útil": wrap-up ending plus a chatbot sign-off. Strong.
-- Rocket emoji and the excited opener "¡Estoy emocionado de compartir": social-post habits. Weak on their own.
+- "Cabe destacar que": filler that announces a point instead of making it, medium.
+- "jugó un papel fundamental": inflated importance, medium.
+- "no solo me enseñó herramientas, sino también": the "not only X but also Y" frame, medium.
+- "¡Estoy emocionado de compartir": excited template opener, medium.
+- "En conclusión, espero que esto te sea útil": chatbot sign-off after a wrap-up opener, strong.
+- The rocket emoji: a social-post habit, weak.
 
-Several strong signs together; this reads as AI-written.
+One strong sign and several medium ones together; this reads as AI-written.
 
 ## Rewrite: social post (Chinese)
 
@@ -113,7 +113,7 @@ Input:
 
 Output:
 
-> 我学完了 Adobe 数字营销课程。收获最大的是数据分析模块，学完以后，我对自己的职业方向想得更清楚了。这门课也改变了我想问题的方式。如果你也在考虑报这门课，希望这篇能帮上一点忙。
+> 🚀 在这个变化很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。希望对你有用。
 
 ## Rewrite: formal sentence (Chinese)
 
@@ -123,7 +123,7 @@ Input:
 
 Output:
 
-> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。
 
 ## Review: social post (Chinese)
 
@@ -131,13 +131,14 @@ Input: the Chinese social post above.
 
 Output:
 
-- "值得注意的是": filler that announces a point instead of making it. Strong.
-- "发挥着至关重要的作用", "注入了新的活力": inflated significance. Strong together.
-- "这不仅仅是一门课程，更是一次思维方式的深刻变革": the "不仅仅是……更是" frame. Medium.
-- "总而言之，希望以上内容对你有所帮助": wrap-up plus a chatbot sign-off. Strong.
-- "在当今这个快速发展的时代" and the rocket emoji: template opener and social-post habit. Weak on their own.
+- "值得注意的是": filler that announces a point instead of making it, medium.
+- "发挥着至关重要的作用", "注入了新的活力": inflated significance, medium.
+- "这不仅仅是一门课程，更是一次思维方式的深刻变革": the "不仅仅是……更是" frame, medium.
+- "在当今这个快速发展的时代": template opener, medium.
+- "总而言之，希望以上内容对你有所帮助": chatbot sign-off after a wrap-up opener, strong.
+- The rocket emoji: a social-post habit, weak.
 
-Several strong signs together; this reads as AI-written.
+One strong sign and several medium ones together; this reads as AI-written.
 
 ## Review: social post (English)
 
@@ -145,13 +146,13 @@ Input: the social post from the second example above.
 
 Output:
 
-- "a pivotal milestone in my journey": inflated importance and AI vocabulary. Strong.
-- "wasn't just about tools; it was about mindset": negative parallelism. Strong.
-- "highlighting how brands can foster meaningful connections": shallow "-ing" tail with stock vocabulary. Strong.
-- "Here's the thing:": stock social-media hook. Medium.
-- "rather than raw numbers": the reversed "Y rather than X" frame. Medium.
-- "**Strategy:**" and "**Analytics:**": bullets that open with a bold label. Medium.
-- "In conclusion, I hope this helps": wrap-up ending plus a chatbot sign-off. Strong.
-- Em dash, curly apostrophes and a rocket emoji: formatting habits. Weak on their own.
+- "a pivotal milestone in my journey": inflated importance and AI vocabulary, medium.
+- "wasn't just about tools; it was about mindset": negative parallelism, medium.
+- "highlighting how brands can foster meaningful connections": shallow "-ing" tail with stock vocabulary, medium.
+- "Here's the thing:": stock social-media hook, medium.
+- "rather than raw numbers": the reversed "Y rather than X" frame, medium.
+- "**Strategy:**" and "**Analytics:**": bullets that open with a bold label, medium.
+- "In conclusion, I hope this helps": chatbot sign-off after a wrap-up opener, strong.
+- The em dash, the curly apostrophes and the rocket emoji: formatting habits, weak.
 
-Several strong signs together; this reads as AI-written.
+One strong sign and several medium ones together; this reads as AI-written.

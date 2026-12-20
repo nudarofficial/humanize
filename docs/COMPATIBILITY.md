@@ -1,6 +1,6 @@
 # Compatibility
 
-Humanize is a plain [Agent Skills](https://agentskills.io/specification) folder: `SKILL.md` with only the spec's frontmatter fields (`name`, `description`, `license`, `compatibility`, `metadata`), plus `references/`, `examples/` and an optional Python 3 checker with no dependencies. It has no agent-specific fields, hooks or tools, so it runs unchanged in any agent that reads `SKILL.md`.
+Humanize is a plain [Agent Skills](https://agentskills.io/specification) folder: `SKILL.md` with only the spec's frontmatter fields (`name`, `description`, `license`, `compatibility`, `metadata`), plus `references/`, `examples/` and an optional Python 3 checker with no dependencies. It has no agent-specific fields, hooks or tools, so it should run unchanged in any agent that reads `SKILL.md`. That is an expectation from the format, not a result: only Claude Code has been run with a live model (see below).
 
 This page separates what was tested from what was only checked against documentation. Last checked: 14 December 2026, Humanize 1.6.1 (functional runs used 1.6.0; 1.6.1 changes one sentence of review formatting and adds a checker flag).
 
@@ -21,7 +21,7 @@ The checker was also run from a copy of the skill in each documented folder, and
 
 ## Functional tests (real tasks)
 
-The kit in tests/functional runs ten tasks in each agent's own CLI: rewrites in English, Spanish and Chinese, reviews of AI-written text (false negatives) and of plain text (false positives) in each language, and an email with a code block. tests/functional/grade.py checks facts kept, invented numbers, AI patterns left, code left untouched and quoted phrases; every answer is also read by hand.
+The kit in tests/functional runs ten tasks in each agent's own CLI: rewrites in English, Spanish and Chinese, reviews of AI-written text (false negatives) and of plain text (false positives) in each language, and an email with a code block. tests/functional/grade.py checks facts kept, invented numbers, AI patterns left, code left untouched and quoted phrases; every answer is also read by hand. The hand reading found answers that departed from the skill's review format (a heading, bold labels, a table), and the grader does not check that format.
 
 | Agent | Version | Machine | Result |
 | --- | --- | --- | --- |
@@ -51,6 +51,7 @@ An agent counts as functionally tested only when its own CLI completed the tasks
 - GitHub Copilot agent skills: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
 - VS Code skill locations: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
 - Grok Build skills: https://docs.grok.com/build/agents-window/skills
+- Cursor is now Grok Build (announcement, 30 November 2026): https://forum.cursor.com/t/cursor-is-now-grok-build/179623
 - Gemini CLI skills: https://geminicli.com/docs/cli/using-agent-skills/
 - OpenCode skills: https://opencode.ai/docs/skills
 

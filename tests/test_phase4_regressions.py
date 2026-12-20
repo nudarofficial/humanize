@@ -1,0 +1,170 @@
+# Regression tests for the failures found by the Phase 4 real-agent validation (December 2026). Copyright (c) 2026 nudarofficial. MIT License.
+# Each Phase 4 output below is the agent's real output, kept verbatim. Part 1 checks that the claim grader keeps rejecting those outputs
+# (they weakened or dropped the author's claims). Part 2 guards the SKILL.md rules written to prevent each failure; it reads the text
+# only, and cannot show that an agent follows the rules (the focused real-agent run is for that).
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / 'skills' / 'humanize'
+FUNC = Path(__file__).resolve().parent / 'functional'
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+cp = load('check_patterns_p4', SKILL / 'scripts' / 'check_patterns.py')
+claimlib = load('claims_p4', FUNC / 'claims.py')
+CASES = {c['id']: c for c in json.loads((Path(__file__).resolve().parent / 'cases.json').read_text(encoding='utf-8')) if 'input' in c}
+KIT = json.loads((FUNC / 'cases' / 'claims.json').read_text(encoding='utf-8'))
+
+ZH_SOCIAL_P4 = '🚀 学新技能真的很重要。我终于完成了 Adobe 数字营销课程。数据分析模块对我的学习起了关键作用，也让我对职业规划有了新的干劲。这门课彻底改变了我的思维方式。希望对你有帮助。'
+ZH_FORMAL_P4 = '上海交通大学成立于1896年，在中国现代高等教育的发展中举足轻重，是一所底蕴深厚的百年名校。'
+MARKETING_P4 = 'AstroLens is a game-changing app that opens up the night sky. It has over 10,000 stars in its catalog and an offline mode, so your stargazing gets better.'
+EMAIL_P4 = ("Hi team,\n\nHere's a quick update on the migration. This release is a turning point for our robust platform, and it shows we're committed to excellence.\n\n"
+            "We moved 3 of the 5 services on 2 December. The last two (billing and search) move on 9 December. Please run this before Friday:\n\n```bash\n"
+            "# delve into the logs and leverage the seamless tapestry of metrics\n./migrate.sh --service billing --dry-run\n```\n\nHope this helps! Let me know if you have any questions.\n\nBest,\nDana")
+
+
+def grade(cid, out, kit=False):
+    if kit:
+        inp = (FUNC / 'cases' / cid / 'input.txt').read_text(encoding='utf-8-sig')
+        lang = 'zh' if cid.startswith('zh') else 'en'
+        return claimlib.grade_claims(cp, inp, out, KIT[cid]['claims'], lang, True)
+    c = CASES[cid]
+    return claimlib.grade_claims(cp, c['input'], out, c['claims'], c['language'], ignore_tags=('emoji',))
+
+
+class Phase4OutputsStayRejected(unittest.TestCase):
+    def test_zh_social_weakened_claims_are_rejected(self):
+        v = grade('zh-rewrite-social-post', ZH_SOCIAL_P4)
+        self.assertEqual(v['claims']['skills-important']['status'], 'fail')   # 尤为重要 became 很重要
+        self.assertEqual(v['claims']['profound-change']['status'], 'fail')    # the contrast/significance claim is gone
+        self.assertNotEqual(v['claims']['module-crucial']['status'], 'pass')  # 至关重要 became 关键
+        self.assertNotEqual(v['claims']['new-vitality']['status'], 'pass')    # 注入了新的活力 became 新的干劲
+
+    def test_zh_formal_dropped_milestone_and_weakened_showcase_are_rejected(self):
+        v = grade('zh-rewrite-formal', ZH_FORMAL_P4)
+        self.assertEqual(v['claims']['milestone']['status'], 'fail')
+        self.assertEqual(v['claims']['showcase']['status'], 'fail')
+
+    def test_zh_formal_milestone_opener_is_a_claim_not_a_connector(self):
+        # Phase 4 and Phase 5 (one of two runs each): the cleft opener 具有里程碑意义的是 was treated as filler and dropped. The grader must keep
+        # rejecting that output, and must not reject a rewrite that keeps the claim in plain words.
+        dropped = ZH_FORMAL_P4
+        self.assertEqual(grade('zh-rewrite-formal', dropped)['claims']['milestone']['status'], 'fail')
+        kept = '上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。'
+        v = grade('zh-rewrite-formal', kept)
+        self.assertEqual((v['fail'], v['review'], v['hits_left']), ([], [], []))
+
+    def test_zh_formal_heritage_claim_flattened_is_rejected(self):
+        # Phase 5/6: 彰显了…底蕴 was turned into a plain description in every run, even when 具有里程碑意义 was kept. Verbatim Phase 6 outputs.
+        for out in ('上海交通大学成立于1896年，在中国现代高等教育的发展中占有里程碑式的地位，作用举足轻重。一百多年的办学历程，也让它有了深厚的底蕴。',
+                    '上海交通大学成立于1896年，是中国现代高等教育发展中的一座里程碑，地位举足轻重。百年名校，底蕴深厚。',
+                    ZH_FORMAL_P4):
+            self.assertEqual(grade('zh-rewrite-formal', out)['claims']['showcase']['status'], 'fail', out)
+
+    def test_zh_formal_synonym_verb_is_not_accepted(self):
+        # Phase 7 run 2: 彰显 replaced by 足见; the grader must keep reporting the heritage claim as missing
+        out = '上海交通大学成立于1896年，在中国现代高等教育的发展进程中具有里程碑意义，作用举足轻重，足见这所百年名校的深厚底蕴。'
+        self.assertEqual(grade('zh-rewrite-formal', out)['claims']['showcase']['status'], 'fail')
+
+    def test_zh_formal_both_claims_kept_is_accepted(self):
+        both = '上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。'
+        v = grade('zh-rewrite-formal', both)
+        self.assertEqual({k: c['status'] for k, c in v['claims'].items()}, {'milestone': 'pass', 'pivotal': 'pass', 'showcase': 'pass'})
+
+    def test_marketing_weakened_claims_are_rejected(self):
+        v = grade('en-rewrite-marketing-copy', MARKETING_P4)
+        self.assertEqual(v['claims']['unlocks-wonders']['status'], 'fail')
+        self.assertEqual(v['claims']['elevates-experience']['status'], 'fail')
+
+    def test_email_that_drops_pivotal_is_rejected(self):
+        v = grade('edge-en-email-code', EMAIL_P4, kit=True)
+        self.assertEqual(v['claims']['release-pivotal']['status'], 'fail')
+
+    def test_the_example_outputs_still_pass_their_claims(self):
+        for cid in ('zh-rewrite-social-post', 'zh-rewrite-formal', 'en-rewrite-marketing-copy'):
+            with self.subTest(cid):
+                c = CASES[cid]
+                v = grade(cid, c['output'])
+                self.assertEqual((v['fail'], v['review'], v['hits_left'], v['hits_pending']), ([], [], [], []))
+
+
+class SkillRulesAgainstPhase4Failures(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (SKILL / 'SKILL.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+        lines = cls.text.split('\n')
+        cls.step3 = next(l for l in lines if l.startswith('3. Rewrite in plain'))
+        cls.step4 = next(l for l in lines if l.startswith('4. Check.'))
+        cls.write = next(l for l in lines if l.startswith('Write (new text)'))
+        cls.review = next(l for l in lines if l.startswith('Review ("does this sound like AI?")'))
+        cls.review_format = next(l for l in lines if l.startswith('Review: list each problem'))
+
+    def test_strength_words_are_part_of_the_claim(self):
+        # zh social, zh formal, marketing copy, email: intensifiers and the whole claim were dropped or swapped for weaker words
+        self.assertIn('The strength words are part of the claim', self.step3)
+        for word in ('especially', 'seamlessly', 'pivotal', '尤为', '至关重要'):
+            self.assertIn(word, self.step3)
+        self.assertIn('Before you deliver, check each claim against the original', self.step3)
+
+    def test_a_significance_lead_in_or_tail_is_a_claim_not_a_connector(self):
+        # Phase 4/5: 具有里程碑意义的是 (a lead-in) and 彰显了…底蕴 (a tail) were dropped or flattened as if they were filler connectors
+        self.assertIn('is still a claim, not a connector or filler', self.step3)
+        for phrase in ('具有里程碑意义的是', '彰显了', 'a testament to'):
+            self.assertIn(phrase, self.step3)
+
+    def test_heritage_claim_keeps_its_verb_and_the_catalog_does_not_override_it(self):
+        # the Chinese catalog said "replace with what the thing actually did" for 彰显了, which agents applied to the author's own claim
+        self.assertIn('底蕴深厚', self.step3)
+        self.assertIn('keep the author\'s verb 彰显, not a synonym', self.step3)
+        self.assertIn('a plain description', self.step3)
+        self.assertIn('The catalog\'s "replace with what the thing did" is for text with no claim behind it', self.step3)
+        zh = (SKILL / 'references' / 'patterns-zh.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+        sec = zh.split('## Inflated significance')[1].split('## Vague sources')[0]
+        self.assertIn('In a rewrite the author\'s claim stays', sec)
+        self.assertIn('彰显了…底蕴', sec)
+        self.assertIn('具有里程碑意义', sec)
+        # Phase 7: suggesting 足见 / 充分体现 made an agent swap the verb. The author's 彰显 must be kept, not replaced by a synonym.
+        self.assertNotIn('足见', sec)
+        self.assertNotIn('充分体现', sec)
+        self.assertIn('keep the author\'s verb 彰显', sec)
+        self.assertNotIn('足见', self.step3)
+
+    def test_a_claim_is_never_replaced_by_a_vaguer_description(self):
+        self.assertIn('a plain description of what the thing is is not a restatement of a claim', self.step3)
+
+    def test_meaning_outranks_a_clean_checker_result(self):
+        self.assertIn('Meaning and claim strength outrank a clean checker result', self.step4)
+        self.assertIn('Never weaken, drop or blur a claim to clear a hit', self.step4)
+
+    def test_write_mode_sentences_must_restate_the_brief(self):
+        self.assertIn('Every sentence must restate something in the brief', self.write)
+        self.assertIn("A request for a longer or more engaging text doesn't authorize new content", self.write)
+        for word in ('who made it or how', 'availability', 'how the thing is built or structured'):
+            self.assertIn(word, self.write)
+        self.assertIn('deliver the short text and say in one line what is missing', self.write)
+
+    def test_ambiguous_closing_lines_are_kept(self):
+        self.assertIn('Never cut a closing line only because it resembles an assistant sign-off', self.step3)
+        self.assertIn('"I can revise this if you want"', self.step3)
+        self.assertIn("If you can't tell, keep it", self.step3)
+
+    def test_review_labels_chatbot_phrases_strong_every_time(self):
+        self.assertIn('Label every chatbot phrase strong', self.review)
+        self.assertIn('even when it may be the author\'s own sign-off', self.review)
+
+    def test_review_format_is_short_in_every_language(self):
+        self.assertIn('the same format in every language', self.review_format)
+        self.assertIn('If you find nothing, write one or two plain sentences, not a checklist', self.review_format)
+
+
+if __name__ == '__main__':
+    unittest.main()

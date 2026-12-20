@@ -14,7 +14,7 @@
 
 </div>
 
-Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta funciona en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`.
+Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta está pensada para funcionar en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`. Solo se ha ejecutado con un modelo real en Claude Code; en los demás agentes solo se comprobaron la instalación y la carga (consulta [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), en inglés).
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -46,7 +46,7 @@ Lo que lo distingue:
 
 > La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
 
-> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+> La Universidad de Sharjah, fundada en 1997, es un verdadero testimonio de la visión educativa del emirato. El papel de la universidad en el panorama académico de la región es crucial.
 
 </details>
 
@@ -55,7 +55,7 @@ Lo que lo distingue:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and was completed in 2010. It is a major part of Dubai's tourism and draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -64,7 +64,7 @@ Lo que lo distingue:
 
 > 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
 
-> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。
 
 </details>
 
@@ -142,7 +142,7 @@ Para que suene como tú, pega dos o tres párrafos que hayas escrito tú. Tu mue
 
 ### Llamarla por su nombre
 
-Cada agente decide por su cuenta si una petición necesita una skill, a partir de su descripción, así que Humanize no siempre se carga sola. En nuestras [pruebas](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code a veces respondió sin cargarla. Llamarla por su nombre le pide al agente que la cargue para esa petición, pero no garantiza que todos los agentes lo hagan. En Claude Code, `/humanize:humanize` fue aceptado en nuestra prueba del 7 de diciembre, y pedirle que usara la skill Humanize la cargó en los dos casos probados. Los comandos de los demás agentes aún no se han probado. La forma de hacerlo cambia según el agente:
+Cada agente decide por su cuenta si una petición necesita una skill, a partir de su descripción, así que Humanize no siempre se carga sola. En nuestras [pruebas](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code a veces respondió sin cargarla. Llamarla por su nombre le pide al agente que la cargue para esa petición, pero no garantiza que todos los agentes lo hagan. En nuestra prueba del 7 de diciembre en Claude Code, una petición que pedía explícitamente la herramienta Skill cargó la skill (como `humanize:humanize`) en los dos casos probados; no se probó escribir el comando con barra. Los comandos de la tabla salen de la documentación de cada agente y no se han probado aquí. La forma de hacerlo cambia según el agente:
 
 | Agente | Cómo llamarla |
 | --- | --- |
@@ -175,7 +175,7 @@ di qué patrón sigue y si la señal es fuerte, media o débil. No lo reescribas
 Los editores de Wikipedia insisten en que su lista "describe, no prescribe": cualquier persona escribe alguno de estos patrones de vez en cuando, y tanto las personas como los detectores se equivocan. Por eso Humanize pondera las señales en lugar de prohibir palabras.
 
 - Fuertes por sí solas: restos de chatbot ("espero que esto te sea útil"), código de citas filtrado, marcadores sin rellenar, fuentes inventadas.
-- Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar.
+- Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar; tres o más palabras distintas de vocabulario de IA en un mismo texto cuentan como un grupo, y ese grupo sí hay que corregir.
 - No son señales: una gramática perfecta, un registro formal, un conector aislado, la raya en un diálogo.
 
 El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" recibe notas para revisar, no correcciones.
@@ -189,6 +189,8 @@ Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve tambi�
 ```bash
 python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
 ```
+
+`borrador.txt` es cualquier archivo de texto que hayas guardado; guárdalo fuera de la carpeta de la skill. También puedes pasar el texto por entrada estándar con `cat borrador.txt | python3 skills/humanize/scripts/check_patterns.py`. Solo hace falta Python 3 (en Windows, `py` o `python`). Cuando un agente usa Humanize, ejecuta el verificador solo si puede ejecutar código y hay Python; si no, revisa a ojo. En el modo Revisar, el verificador es un primer paso opcional y sus avisos son pistas, no veredictos.
 
 ## Límites
 

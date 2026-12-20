@@ -1,6 +1,6 @@
 # humanize
 
-An Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts. It follows the open Agent Skills format, so the same folder works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md files.
+An Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts. It follows the open Agent Skills format, so the same folder is meant to work in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md files. Only Claude Code has been run with a live model; for the others, installing and loading were checked (see docs/COMPATIBILITY.md in the repository).
 
 What it does:
 
@@ -17,7 +17,7 @@ Files:
 - examples/examples.md: finished rewrites and reviews, in English, Spanish and Chinese.
 - scripts/check_patterns.py: an optional checker that flags AI writing patterns in a draft. Python 3, no dependencies, no network access. Run: python3 scripts/check_patterns.py draft.txt
 
-Languages: English gets the full Wikipedia-based catalog. Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and counts AI vocabulary only in clusters. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
+Languages: English gets the full Wikipedia-based catalog. Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and marks a single AI-vocabulary word for review too; three or more different ones in a text count as a cluster, which is a hit to fix. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
 
 Source code, tests and issues: https://github.com/nudarofficial/humanize
 Also listed on Agensi: https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs

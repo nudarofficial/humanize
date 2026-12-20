@@ -14,7 +14,7 @@ Every source below has the date I read it. Each claim is marked "measured" (a nu
 | --- | --- | --- |
 | Caveats: detectors and human judgement | SKILL.md (Review), patterns.md intro | Added the 2025 findings the page cites |
 | Content: significance and legacy, "shaped discussions", notability, identification by sources, online presence, superficial "-ing" analysis, vague connection, weasel attribution, challenges formula, "Awards and recognition" | patterns.md Content; checker tags significance, notability, identifies-as, online-presence, ing-tail, vague-link, weasel, challenges-formula | None needed |
-| Language: AI vocabulary by era, copula avoidance, negative parallelisms (three forms), lists as proper nouns, rule of three | patterns.md Language; checker | Vocabulary now counted in clusters only, as the page advises |
+| Language: AI vocabulary by era, copula avoidance, negative parallelisms (three forms), lists as proper nouns, rule of three | patterns.md Language; checker | A single vocabulary word is marked for review; three or more different ones count as a cluster, which is a hit to fix, as the page advises |
 | Style: title case, bold, inline-header lists, heading levels, emoji, curly quotes | patterns.md Style; checker | None needed |
 | Communication for the user: collaborative replies, source hedges (three eras), placeholders, date and URL placeholders | patterns.md; checker chatbot, source-hedge, placeholder | Added hidden notes left in drafts and "before publishing" |
 | Markup and citations: Markdown, chatbot citation code, broken links, invalid DOIs and ISBNs, page-less book citations, utm_source, unused references | patterns.md Sources; checker chatbot-markup | Added fenced "wikitext" blocks |

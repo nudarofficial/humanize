@@ -14,7 +14,7 @@
 
 </div>
 
-Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。
+Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹按设计可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。目前只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载（见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)，英文）。
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -46,7 +46,7 @@ npx skills add nudarofficial/humanize
 
 > 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
 
-> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。
 
 </details>
 
@@ -55,7 +55,7 @@ npx skills add nudarofficial/humanize
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and was completed in 2010. It is a major part of Dubai's tourism and draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -64,7 +64,7 @@ npx skills add nudarofficial/humanize
 
 > La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
 
-> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+> La Universidad de Sharjah, fundada en 1997, es un verdadero testimonio de la visión educativa del emirato. El papel de la universidad en el panorama académico de la región es crucial.
 
 </details>
 
@@ -142,7 +142,7 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 
 ### 直接点名调用
 
-要不要用某个技能，是智能体根据技能描述自己决定的，所以 Humanize 不一定每次都会自动启用。在我们的 [Claude Code 测试](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md)里，Claude Code 有时没有加载它就直接作答。点名调用是请智能体在这次请求中加载 Humanize，但不能保证每个智能体都会照做。在 Claude Code 中，`/humanize:humanize` 在 12 月 7 日的测试里被正常接受；明确要求它使用 Humanize 技能时，两个测试用例都成功加载了该技能。其他智能体的命令尚未实测。各个智能体的写法不同：
+要不要用某个技能，是智能体根据技能描述自己决定的，所以 Humanize 不一定每次都会自动启用。在我们的 [Claude Code 测试](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md)里，Claude Code 有时没有加载它就直接作答。点名调用是请智能体在这次请求中加载 Humanize，但不能保证每个智能体都会照做。在 12 月 7 日的 Claude Code 测试里，明确要求调用 Skill 工具的提示在两个测试用例中都成功加载了该技能（名称为 `humanize:humanize`）；直接输入斜杠命令没有测试过。表中的命令来自各智能体的文档，这里没有实测。各个智能体的写法不同：
 
 | 智能体 | 调用方式 |
 | --- | --- |
@@ -173,7 +173,7 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 维基百科的编辑们反复强调，这份清单是“描述性的，不是规定性的”：每种模式人都会偶尔写到，人和检测工具也都会看错。所以 Humanize 是在掂量信号的轻重，而不是禁用词语。
 
 - 单独出现就很能说明问题：聊天机器人残留（“希望对您有所帮助”）、泄露的引用代码、没填的占位符、编造的来源。
-- 成堆出现才算数：AI 词汇、夸大意义、含糊归因、模板式开头和结尾。单独一个“至关重要”只会被标为“结合语境判断”，而不是直接删掉。
+- 成堆出现才算数：AI 词汇、夸大意义、含糊归因、模板式开头和结尾。单独一个“至关重要”只会被标为“结合语境判断”，而不是直接删掉；同一段文字里出现三个或更多不同的 AI 词汇才算成堆，需要改。
 - 根本不算信号：语法完美、正式文体、单个连接词、中文破折号。公文本来就该正式，问题在于空话和套话。
 
 检查脚本把结果分成“需要改”和“结合语境判断”两类，所以一段普通的“以下是需要带的材料”不会被当成 AI 文本。
@@ -187,6 +187,8 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 ```bash
 python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 ```
+
+`draft.txt` 指你保存的任意文本文件，请放在技能文件夹之外。也可以通过标准输入传入文本：`cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`。只需要 Python 3（Windows 上用 `py` 或 `python`）。智能体使用 Humanize 时，只有能运行代码且装有 Python 才会运行检查脚本，否则靠人工检查。在“审阅”模式下，脚本是可选的初筛，它的提示只是线索，不是结论。
 
 ## 局限
 

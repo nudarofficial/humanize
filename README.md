@@ -14,7 +14,7 @@
 
 </div>
 
-Humanize is an open [Agent Skill](https://agentskills.io/specification) that rewrites AI-generated text so it reads like a person wrote it, and keeps every fact, number and name. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (read in full on 6 December 2026) and on published research into AI writing in English, Spanish and Chinese. The same folder works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build and other agents that read `SKILL.md`.
+Humanize is an open [Agent Skill](https://agentskills.io/specification) that rewrites AI-generated text so it reads like a person wrote it, and keeps every fact, number and name. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (read in full on 6 December 2026) and on published research into AI writing in English, Spanish and Chinese. The same folder is meant to work in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build and other agents that read `SKILL.md`. Only Claude Code has been run with a live model; for the other agents, installing and loading were checked and nothing more (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)).
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -46,7 +46,7 @@ What sets it apart:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and was completed in 2010. It is a major part of Dubai's tourism and draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -55,7 +55,7 @@ What sets it apart:
 
 > La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
 
-> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+> La Universidad de Sharjah, fundada en 1997, es un verdadero testimonio de la visión educativa del emirato. El papel de la universidad en el panorama académico de la región es crucial.
 
 </details>
 
@@ -64,7 +64,7 @@ What sets it apart:
 
 > 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
 
-> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。
 
 </details>
 
@@ -146,7 +146,7 @@ To match your own voice, paste two or three paragraphs you wrote yourself. A wri
 
 ### Call it by name
 
-Agents decide for themselves whether a request needs a skill, using its description, so Humanize doesn't always load on its own. In our [Claude Code tests](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code sometimes answered without loading it. Calling Humanize by name asks the agent to load it for that request; it doesn't guarantee that every agent will. In Claude Code, `/humanize:humanize` was accepted in our 7 December test, and asking it to use the Humanize skill loaded the skill in both cases tried. The commands for the other agents haven't been tested yet. The syntax differs by agent:
+Agents decide for themselves whether a request needs a skill, using its description, so Humanize doesn't always load on its own. In our [Claude Code tests](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code sometimes answered without loading it. Calling Humanize by name asks the agent to load it for that request; it doesn't guarantee that every agent will. In our 7 December Claude Code test, a prompt that explicitly asked for the Skill tool loaded the skill (as `humanize:humanize`) in both cases tried; typing the slash command itself was not tested. The commands in the table come from each agent's documentation and haven't been tested here. The syntax differs by agent:
 
 | Agent | How to call it |
 | --- | --- |
@@ -179,7 +179,7 @@ name the pattern and rate it strong, medium or weak. Don't rewrite it.
 Wikipedia's editors stress that their list is "descriptive, not prescriptive": people write every one of these patterns sometimes, and humans and detectors both make mistakes. So Humanize weighs signs instead of banning words.
 
 - Strong on their own: chatbot leftovers ("I hope this helps", "希望对您有所帮助"), leaked citation code, unfilled placeholders, invented sources.
-- Strong only in clusters: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion.
+- Strong only in clusters, so each one alone is rated medium and several together make a text read as strongly AI-written: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion; three or more different AI-vocabulary words in one text count as a cluster, which is a hit to fix.
 - Not signs at all: perfect grammar, formal register, a single transition word, the Chinese dash, the Spanish raya.
 
 The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" gets review notes, not fixes.
@@ -210,6 +210,8 @@ Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts an
 ```bash
 python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 ```
+
+`draft.txt` is any text file you saved; keep it outside the skill folder. You can also pipe text in with `cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`. Python 3 is the only requirement (on Windows use `py` or `python`). When an agent uses Humanize it runs the checker only if it can run code and Python is available; otherwise it checks by eye. In Review mode the checker is an optional first pass, and its hits are pointers, not verdicts.
 
 ## Limits
 

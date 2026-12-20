@@ -13,7 +13,7 @@ The checker runs these rules on lines that are mostly Han characters, after conv
 
 ## Inflated significance
 
-Replace with what the thing actually did, with the date, number or name the author gave.
+Replace with what the thing actually did, using only what the text says, with the date, number or name the author gave. In a rewrite the author's claim stays: 具有里程碑意义 and 彰显了…底蕴 are the claim itself, so keep it at full strength, and keep the author's verb 彰显, not a synonym; change only the stock framing around it; don't flatten it into a description such as 底蕴深厚.
 
 - 起着/发挥着至关重要的作用, 举足轻重的作用, 扮演着重要的角色 ("plays a role" is translationese)
 - 具有里程碑意义, 有力见证, 不可磨灭的印记, 浓墨重彩的一笔, 彰显了, 深刻诠释了
@@ -24,7 +24,7 @@ Replace with what the thing actually did, with the date, number or name the auth
 
 - 有专家指出, 业内人士认为, 有研究表明, 不少专家认为
 
-Name the expert or the study, or drop the claim. "研究表明" followed by a real citation is fine.
+In new text, name the expert or the study, or drop the claim. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides). "研究表明" followed by a real citation is fine.
 
 ## Filler and false logic
 

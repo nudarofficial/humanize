@@ -6,7 +6,7 @@ The checker runs these rules only when a text looks Spanish, matches them with o
 
 ## Inflated importance
 
-The Spanish version of "plays a pivotal role" and "stands as a testament". Replace it with what the thing did, with a date, number or name if the author gave one.
+The Spanish version of "plays a pivotal role" and "stands as a testament". Replace it with what the thing did, using only what the text says, with a date, number or name if the author gave one.
 
 - juega un papel crucial / fundamental / clave / vital; desempeña un papel crucial / fundamental
 - piedra angular, marca un antes y un después
@@ -25,7 +25,7 @@ The Spanish version of "plays a pivotal role" and "stands as a testament". Repla
 - los expertos señalan / coinciden / afirman, según los expertos, muchos expertos, algunos expertos
 - diversos estudios, numerosos estudios, según algunas fuentes, muchos consideran, algunos críticos
 
-Name the expert or the study, or drop the claim.
+In new text, name the expert or the study, or drop the claim. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides).
 
 ## Filler and certainty markers
 
@@ -45,8 +45,8 @@ Normal in a long report or an essay with a real conclusion. In a short post or e
 ## Chatbot leftovers
 
 - espero que esto te sea útil, espero haberte ayudado, excelente pregunta, buena pregunta
-- como modelo de lenguaje, como inteligencia artificial,
-- Review-level, because people write them in normal emails and support replies: aquí tienes, claro, aquí tienes, no dudes en..., si tienes alguna pregunta, ¿quieres que...? They point to a chatbot when they close a text that was not a reply to anyone.
+- como modelo de lenguaje, como inteligencia artificial, (the checker matches this one with its trailing comma)
+- Review-level, because people write them in normal emails and support replies: aquí tienes (also as "claro, aquí tienes"), no dudes en..., si tienes alguna pregunta, ¿quieres que...? They point to a chatbot when they close a text that was not a reply to anyone.
 
 ## Contrast framing (review)
 

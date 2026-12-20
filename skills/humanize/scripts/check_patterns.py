@@ -4,9 +4,12 @@
 # Usage: python3 check_patterns.py [--fix-only] draft.txt   (or pipe text in).
 # Exit codes: 0 no hits, 1 hits found, 2 the file could not be read.
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
-# English lists follow Wikipedia. The Spanish (ES_PHRASES) and Chinese
+# English lists follow Wikipedia, plus some words that are not in its word lists (checked against the page
+# on 19 December 2026; a few appear there only inside example sentences or prose): seamless, transformative,
+# game-changer, synergy, unlock, elevate, realm, myriad, plethora, ever-evolving and embark (with their
+# inflected forms) in WORDS, and notably, moreover and furthermore in SOFT. The Spanish (ES_PHRASES) and Chinese
 # (ZH_PHRASES) lists are nudarofficial's editorial lists of stock phrases common in chatbot output
-# in those languages, built from the research in docs/RESEARCH_AND_ROADMAP.md; Wikipedia's page
+# in those languages, built from the research in docs/RESEARCH_AND_ROADMAP.md (in the repository, not in the skill folder); Wikipedia's page
 # covers English only. Other languages get the language-neutral checks: punctuation, emoji,
 # formatting, chatbot markup and placeholders.
 # Context first: one listed word or phrase is weak evidence, because people write all of them.
