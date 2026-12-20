@@ -159,6 +159,34 @@
      "speaks to our commitment",
      "highlights our commitment"
     ]
+   },
+   {
+    "id": "signoff-hope",
+    "input": "Hope this helps",
+    "core": [
+     "helps"
+    ],
+    "frames": [
+     {
+      "text": "Hope this helps",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "chatbot",
+        "mask": "Hope this helps"
+       }
+      ]
+     },
+     {
+      "text": "I hope this helps",
+      "exempt": [
+       {
+        "tag": "chatbot",
+        "mask": "I hope this helps"
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -370,6 +398,37 @@
      "fue decisivo",
      "para mi aprendizaje"
     ]
+   },
+   {
+    "id": "signoff-useful",
+    "input": "espero que esto te sea útil si estás pensando en hacer el curso",
+    "core": [
+     "útil"
+    ],
+    "frames": [
+     {
+      "text": "espero que esto te sea útil si estás pensando en hacer el curso",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "es-chatbot",
+        "mask": "espero que esto te sea útil"
+       }
+      ]
+     },
+     {
+      "text": "si estás pensando en hacer el curso, espero que esto te sea útil",
+      "exempt": [
+       {
+        "tag": "es-chatbot",
+        "mask": "espero que esto te sea útil"
+       }
+      ]
+     },
+     {
+      "text": "si estás pensando en hacer el curso, ojalá esto te sea útil"
+     }
+    ]
    }
   ]
  },
@@ -474,6 +533,47 @@
     ],
     "rejected": [
      "跟着变了"
+    ]
+   },
+   {
+    "id": "signoff-helps",
+    "input": "希望以上内容对你有所帮助",
+    "core": [
+     "帮助",
+     "有用"
+    ],
+    "frames": [
+     {
+      "text": "希望以上内容对你有所帮助",
+      "original": true,
+      "exempt": [
+       {
+        "tag": "zh-chatbot",
+        "mask": "希望以上内容对你有所帮助"
+       }
+      ]
+     },
+     {
+      "text": "希望这些对你有帮助",
+      "exempt": [
+       {
+        "tag": "zh-chatbot",
+        "mask": "希望这些对你有帮助"
+       }
+      ]
+     },
+     {
+      "text": "希望对你有帮助",
+      "exempt": [
+       {
+        "tag": "zh-chatbot",
+        "mask": "希望对你有帮助"
+       }
+      ]
+     },
+     {
+      "text": "希望对你有用"
+     }
     ]
    }
   ]

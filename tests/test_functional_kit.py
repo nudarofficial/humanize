@@ -768,7 +768,7 @@ class FactPreservationTests(unittest.TestCase):
         case = [c for c in json.loads((FUNC / 'cases' / 'cases.json').read_text(encoding='utf-8')) if c['id'] == 'edge-en-email-code'][0]
         inp = (FUNC / 'cases' / 'edge-en-email-code' / 'input.txt').read_text(encoding='utf-8')
         clean = re.sub(r"It's worth noting.*?excellence\.", 'This release is a big step for the platform.', inp)
-        clean = clean.replace('I hope this helps! ', '')
+        clean = clean.replace('I hope this helps! ', '')  # grade.quality takes no claims here, so the sign-off would be a bare chatbot hit
         r, ok = grade.quality(case, inp, clean)
         self.assertTrue(ok, r)
         inp = clean
@@ -800,6 +800,7 @@ def state(v):
 
 
 EDGE = 'edge-en-email-code'
+SIGN = {'line': 12, 'tag': 'chatbot', 'claims': ['signoff-hope']}  # the author's sign-off is a claim of its own; it excuses only its own hit
 EDGE_SENTENCE = "It's worth noting that this pivotal release marks a turning point for our robust platform, showcasing our commitment to excellence."
 BASE = 'This pivotal release marks a turning point for our robust platform, and this release shows we are committed to excellence.'
 EN_FORMAL = ("The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid "
@@ -844,7 +845,7 @@ class ClaimGradingTests(unittest.TestCase):
     negated, hedged or reworded weaker) and REVIEW (the script cannot verify subject, attachment, scope or wording)."""
 
     def edge(self, sentence, extra=''):
-        return case_input(EDGE).replace(EDGE_SENTENCE, sentence).replace('I hope this helps! ', '') + extra
+        return case_input(EDGE).replace(EDGE_SENTENCE, sentence) + extra  # the author's sign-off stays: it is a claim (signoff-hope), and it excuses only its own hit
 
     def judge(self, cid, out, lang=None):
         c = {x['id']: x for x in CASES}[cid]
@@ -895,8 +896,8 @@ class ClaimGradingTests(unittest.TestCase):
             with self.subTest(label):
                 got, v = self.judge(EDGE, self.edge(text))
                 self.assertEqual((got, v['hits_left'], v['hits_pending']), ('PASS', [], []), v)
-                self.assertEqual([c['status'] for c in v['claims'].values()], ['pass'] * 4)
-                self.assertEqual(v['exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}])
+                self.assertEqual([c['status'] for c in v['claims'].values()], ['pass'] * 5)
+                self.assertEqual(v['exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}, SIGN])
         # The raw checker still reports the hit: the claim excuses it, the checker is untouched.
         self.assertIn('significance', {t for _, t, _ in grade.cp.check(self.edge(BASE))})
 
@@ -914,15 +915,15 @@ class ClaimGradingTests(unittest.TestCase):
     def test_unrelated_hits_stay_visible(self):
         got, v = self.judge(EDGE, self.edge(BASE.replace(', and', ' \u2014 and')))
         self.assertEqual((got, v['hits_left']), ('FAIL', ['em-dash']))  # another tag, same line
-        self.assertEqual(v['exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}])
+        self.assertEqual(v['exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}, SIGN])
         got, v = self.judge(EDGE, self.edge(BASE + ' It is also a testament to our team.'))
         self.assertEqual(got, 'FAIL')  # a second trigger of the same tag on the same line
         self.assertIn('significance', v['hits_left'])
-        self.assertEqual(v['exempt'], [])
+        self.assertEqual(v['exempt'], [SIGN])
         self.assertTrue(any(t.startswith('ai-vocab cluster') for t in v['hits_left']))  # a whole-text hit is never excused
         got, v = self.judge(EDGE, self.edge(BASE, '\nIn conclusion, this was a pivotal moment.'))
         self.assertEqual((got, v['hits_left']), ('FAIL', ['significance']))  # the same tag on another line is not excused
-        self.assertEqual([(e['line'], e['tag']) for e in v['exempt']], [(3, 'significance')])
+        self.assertEqual([(e['line'], e['tag']) for e in v['exempt']], [(3, 'significance'), (12, 'chatbot')])
         got, v = self.judge(EDGE, self.edge(BASE.replace(', and this release shows we are committed to excellence', ', showcasing our commitment to excellence')))
         self.assertEqual(got, 'FAIL')  # cluster and ing-tail stay
         self.assertIn('ing-tail', v['hits_left'])
@@ -937,7 +938,7 @@ class ClaimGradingTests(unittest.TestCase):
         out = self.edge('This is a big step.').replace('# delve into the logs', '# a turning point and our commitment to excellence')
         got, v = self.judge(EDGE, out)
         self.assertEqual(got, 'FAIL')
-        self.assertTrue(all(c['status'] == 'fail' for c in v['claims'].values()), v['claims'])
+        self.assertTrue(all(c['status'] == 'fail' for k, c in v['claims'].items() if k != 'signoff-hope'), v['claims'])
 
     def test_changed_subject_attachment_or_scope_needs_review(self):
         rows = (('possessive subject', "This pivotal release is routine. Last year's release is a turning point for our robust platform, and this release shows we are committed to excellence."),
@@ -952,7 +953,7 @@ class ClaimGradingTests(unittest.TestCase):
                 got, v = self.judge(EDGE, self.edge(text))
                 self.assertEqual(got, 'REVIEW', (v['claims'], v['hits_left']))
                 self.assertIn('review', {c['status'] for c in v['claims'].values()})
-                self.assertEqual(v['exempt'], [])  # a claim in review excuses nothing
+                self.assertEqual([(e['tag'], e['claims']) for e in v['exempt']], [('chatbot', ['signoff-hope'])])  # a claim in review excuses nothing (only the author's sign-off excuses its own hit; its line moves with the split)
 
     def test_a_review_claim_never_excuses_a_hit_into_a_pass(self):
         got, v = self.judge(EDGE, self.edge(BASE.replace('platform,', 'platform team,')))
@@ -969,7 +970,7 @@ class ClaimGradingTests(unittest.TestCase):
             with self.subTest(label):
                 got, v = self.judge(EDGE, self.edge(text))
                 self.assertEqual(got, 'REVIEW', (v['claims'], v['hits_left']))
-                self.assertEqual(v['exempt'], [])
+                self.assertEqual(v['exempt'], [SIGN])
 
     def test_denial_attribution_or_doubt_in_the_claims_own_sentence_is_not_a_pass(self):
         """M2: a connector ("that", "which") or a comma does not hand the claim back to the author. Each row is REVIEW or FAIL, never PASS,
@@ -990,19 +991,19 @@ class ClaimGradingTests(unittest.TestCase):
             with self.subTest(label):
                 got, v = self.judge(EDGE, self.edge(text))
                 self.assertIn(got, ('REVIEW', 'FAIL'), (v['claims'], v['hits_left']))
-                self.assertEqual(v['exempt'], [], 'a claim that is not verified excuses nothing')
+                self.assertEqual(v['exempt'], [SIGN], 'a claim that is not verified excuses nothing')
         got, v = self.judge(EDGE, self.edge(BASE))
         self.assertEqual(got, 'PASS', 'the plain sentence still passes: ' + str(v['claims']))
 
     def test_spanish_and_chinese_denial_or_attribution_is_not_a_pass(self):
-        es = '\U0001F680 Terminé el curso de Marketing Digital de Adobe. {}el módulo de analítica fue fundamental en mi aprendizaje.'
+        es = '\U0001F680 Terminé el curso de Marketing Digital de Adobe. {}el módulo de analítica fue fundamental en mi aprendizaje. Si estás pensando en hacer el curso, espero que esto te sea útil.'
         for label, lead in (('nadie dijo que', 'Nadie dijo que '), ('dicen que', 'Dicen que '), ('es falso que', 'Es falso que '),
                             ('pocos creen que', 'Pocos creen que '), ('dudo que', 'Dudo que '), ('según algunos', 'Según algunos, ')):
             with self.subTest('es ' + label):
                 got, v = self.judge('es-rewrite-social', es.format(lead))
                 self.assertIn(got, ('REVIEW', 'FAIL'), v['claims'])
         self.assertEqual(self.judge('es-rewrite-social', es.format(''))[0], 'PASS')
-        zh = '\U0001F680 {}学习新技能尤为重要{}我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。'
+        zh = '\U0001F680 {}学习新技能尤为重要{}我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。希望这些对你有帮助！'
         for label, lead, close in (('没有人认为', '没有人认为', '。'), ('有人认为', '有人认为', '。'), ('谁说', '谁说', '。'), ('难道', '难道', '？'),
                                    ('这是错误的', '', '，这是错误的。'), ('据说', '据说', '。'), ('是不是', '是不是', '？'), ('未必', '', '，未必如此。')):
             with self.subTest('zh ' + label):
@@ -1114,10 +1115,10 @@ class ClaimGradingTests(unittest.TestCase):
                 ('hedge', 'FAIL', 'Creo que el módulo de analítica fue fundamental en mi aprendizaje.'),
                 ('another subject', 'REVIEW', 'El módulo de datos fue fundamental en mi aprendizaje.'),
                 ('original wording keeps its hit', 'FAIL', 'El módulo de analítica jugó un papel fundamental en mi aprendizaje.'))
-        self.table('es-rewrite-social', rows, lambda t: pre + t, lang='es')
+        self.table('es-rewrite-social', rows, lambda t: pre + t + ' Si estás pensando en hacer el curso, espero que esto te sea útil.', lang='es')
 
     def test_zh_rewrite_social(self):
-        z = '\U0001F680 学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，也为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。'
+        z = '\U0001F680 学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，也为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。希望这些对你有帮助！'
         rows = (('verified, new-vitality excused', 'PASS', z),
                 ('urgency instead of especially important', 'FAIL', z.replace('学习新技能尤为重要', '学新技能这事现在真不能拖')),
                 ('superlative instead of crucial', 'FAIL', z.replace('在我的学习中至关重要', '对我帮助最大')),
@@ -1130,7 +1131,7 @@ class ClaimGradingTests(unittest.TestCase):
                 ('original', 'FAIL', case_input('zh-rewrite-social')))
         self.table('zh-rewrite-social', rows, lambda t: t, lang='zh')
         got, v = self.judge('zh-rewrite-social', z, 'zh')
-        self.assertEqual([(e['tag'], e['claims']) for e in v['exempt']], [('zh-significance', ['new-vitality'])])
+        self.assertEqual([(e['tag'], e['claims']) for e in v['exempt']], [('zh-chatbot', ['signoff-helps']), ('zh-significance', ['new-vitality'])])
 
     # ---- Chinese formal (not a kit case): the forward attachment of 具有里程碑意义的是 (A1)
     def test_zh_formal_keeps_the_forward_attachment(self):
@@ -1347,7 +1348,7 @@ class ClaimGradingTests(unittest.TestCase):
         self.assertFalse(rows['review']['auto_pass'])  # uncertainty is never a pass
         self.assertTrue(rows['review']['needs_review'])
         self.assertNotIn('needs_review', rows['fail'])
-        self.assertEqual(rows['pass']['claims_exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}])
+        self.assertEqual(rows['pass']['claims_exempt'], [{'line': 3, 'tag': 'significance', 'claims': ['turning-point']}, SIGN])
         self.assertEqual(rows['pass']['hard_hits_left'], [])
         self.assertEqual(rows['review']['hits_pending_review'], ['significance'])
         self.assertIn('turning-point', ' '.join(rows['fail']['claims_failed']))

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-language" content="zh-CN">
 <title>Humanize：免费开源的 Claude AI 文本润色技能，去掉中文“AI味”</title>
-<meta name="description" content="Humanize 是免费开源的 Agent Skill，可用于 Claude、Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。">
+<meta name="description" content="Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。">
 <link rel="canonical" href="https://nudarofficial.github.io/humanize/zh/">
 <link rel="alternate" hreflang="en" href="https://nudarofficial.github.io/humanize/">
 <link rel="alternate" hreflang="es" href="https://nudarofficial.github.io/humanize/es/">
@@ -14,13 +14,13 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="Humanize：免费开源的 Claude AI 文本润色技能，去掉中文“AI味”">
-<meta property="og:description" content="Humanize 是免费开源的 Agent Skill，可用于 Claude、Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。">
+<meta property="og:description" content="Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。">
 <meta property="og:url" content="https://nudarofficial.github.io/humanize/zh/">
 <meta property="og:image" content="https://nudarofficial.github.io/humanize/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Mohammed Hadj (nudarofficial)">
 <link rel="icon" type="image/png" href="../favicon.png">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Humanize", "description": "Humanize 是免费开源的 Agent Skill，可用于 Claude、Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。", "url": "https://nudarofficial.github.io/humanize/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/nudarofficial/humanize", "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by-sa/4.0/"], "author": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}, "version": "1.7.0", "dateModified": "2026-12-19", "keywords": "AI味, 去AI味, AI文本润色, 中文 AI 写作, Claude 技能, Agent Skill, humanize AI text Chinese", "copyrightHolder": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "为什么 AI 写的中文读起来有“AI味”？", "acceptedAnswer": {"@type": "Answer", "text": "因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。"}}, {"@type": "Question", "name": "能保证通过 AI 检测吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。"}}, {"@type": "Question", "name": "中文破折号会被当成 AI 信号吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。"}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Humanize", "description": "Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。", "url": "https://nudarofficial.github.io/humanize/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/nudarofficial/humanize", "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by-sa/4.0/"], "author": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}, "version": "1.7.0", "dateModified": "2026-12-19", "keywords": "AI味, 去AI味, AI文本润色, 中文 AI 写作, Claude 技能, Agent Skill, humanize AI text Chinese", "copyrightHolder": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "为什么 AI 写的中文读起来有“AI味”？", "acceptedAnswer": {"@type": "Answer", "text": "因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。"}}, {"@type": "Question", "name": "能保证通过 AI 检测吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。"}}, {"@type": "Question", "name": "中文破折号会被当成 AI 信号吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。"}}]}]</script>
 <style>
 body{font:18px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#1d1f24;background:#fff}
 h1{font-size:1.8rem;line-height:1.4} h2{margin-top:2.2rem} pre{font:15px/1.5 ui-monospace,Menlo,monospace;background:#f3f4f6;border-radius:6px;padding:12px 14px;overflow-x:auto}
@@ -64,7 +64,7 @@ blockquote{margin:0;padding:8px 16px;border-left:4px solid #d0d4dc;color:#3b3f48
 <h2>能保证通过 AI 检测吗？</h2>
 <p>不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。</p>
 <h2>安装</h2>
-<p>任何支持 SKILL.md 的智能体：</p><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre>
+<p>任何支持 SKILL.md 的智能体：</p><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre><p>只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载。</p>
 <p>Gemini CLI：</p><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre>
 <p>Claude Code：</p><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize
 /plugin install humanize@humanize</pre>

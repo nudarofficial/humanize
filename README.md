@@ -180,7 +180,7 @@ Wikipedia's editors stress that their list is "descriptive, not prescriptive": p
 
 - Strong on their own: chatbot leftovers ("I hope this helps", "希望对您有所帮助"), leaked citation code, unfilled placeholders, invented sources.
 - Strong only in clusters, so each one alone is rated medium and several together make a text read as strongly AI-written: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion; three or more different AI-vocabulary words in one text count as a cluster, which is a hit to fix.
-- Not signs at all: perfect grammar, formal register, a single transition word, the Chinese dash, the Spanish raya.
+- Weak signs on their own: perfect grammar, formal register and a single transition word. Normal punctuation, no sign at all: the Chinese dash and the Spanish raya.
 
 The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" gets review notes, not fixes.
 

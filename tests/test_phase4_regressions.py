@@ -97,6 +97,42 @@ class Phase4OutputsStayRejected(unittest.TestCase):
                 self.assertEqual((v['fail'], v['review'], v['hits_left'], v['hits_pending']), ([], [], [], []))
 
 
+class SignoffClaims(unittest.TestCase):
+    """Phase 9: the skill keeps an author's sign-off to the text's readers (SKILL.md step 3), but the kit grader failed every such rewrite on the
+    sign-off's own checker hit. The sign-off is now a claim: dropping it fails, keeping it excuses only its own hit. Outputs are Phase 9's, verbatim."""
+    ES = ('\u00a1Termin\u00e9 el curso de Marketing Digital de Adobe y estoy muy emocionado de contarlo! \U0001F680 Adem\u00e1s de ense\u00f1arme herramientas, me dio una nueva forma de pensar. '
+          'El m\u00f3dulo de anal\u00edtica fue fundamental en mi aprendizaje. Si est\u00e1s pensando en hacer el curso, espero que esto te sea \u00fatil.')
+    ZH = ('\U0001F680 学新技能，现在尤为重要！我终于完成了 Adobe 数字营销课程。其中数据分析模块对我的学习至关重要，也给我的职业规划带来了新的活力。这不只是一门课程，更让我的思维方式发生了深刻的变革。希望这些对你有帮助！')
+    EMAIL = EMAIL_P4.replace("This release is a turning point for our robust platform, and it shows we're committed to excellence.",
+                             "This pivotal release is a turning point for our robust platform, and it shows our commitment to excellence.").replace('Hope this helps!', 'I hope this helps.')
+
+    def test_kept_signoff_passes_and_its_own_hit_is_excused(self):
+        for cid, out, sid, tag in (('es-rewrite-social', self.ES, 'signoff-useful', 'es-chatbot'), ('zh-rewrite-social', self.ZH, 'signoff-helps', 'zh-chatbot'),
+                                   ('edge-en-email-code', self.EMAIL, 'signoff-hope', 'chatbot')):
+            with self.subTest(cid):
+                v = grade(cid, out, kit=True)
+                self.assertEqual(v['claims'][sid]['status'], 'pass')
+                self.assertNotIn(tag, v['hits_left'])
+
+    def test_dropped_signoff_fails(self):
+        cut = {'es-rewrite-social': ('Si est\u00e1s pensando en hacer el curso, espero que esto te sea \u00fatil.', ''), 'zh-rewrite-social': ('希望这些对你有帮助！', ''),
+               'edge-en-email-code': ('I hope this helps.', '')}
+        for cid, out, sid in (('es-rewrite-social', self.ES, 'signoff-useful'), ('zh-rewrite-social', self.ZH, 'signoff-helps'), ('edge-en-email-code', self.EMAIL, 'signoff-hope')):
+            with self.subTest(cid):
+                v = grade(cid, out.replace(*cut[cid]), kit=True)
+                self.assertEqual(v['claims'][sid]['status'], 'fail')
+
+    def test_a_line_addressed_to_the_ai_user_is_still_flagged(self):
+        v = grade('edge-en-email-code', 'Certainly! Here is your revised email:\n\n' + self.EMAIL, kit=True)
+        self.assertIn('chatbot', v['hits_left'])  # the excuse covers the author's sign-off wording only, never a question to the AI's user
+
+    def test_the_spanish_and_chinese_examples_still_pass_their_claims(self):
+        for cid in ('es-rewrite-social-post', 'zh-rewrite-social-post'):
+            c = CASES[cid]
+            v = claimlib.grade_claims(cp, c['input'], c['output'], c['claims'], c['language'], ignore_tags=('emoji',))
+            self.assertEqual((v['hits_left'], v['fail'], v['review']), ([], [], []))
+
+
 class SkillRulesAgainstPhase4Failures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

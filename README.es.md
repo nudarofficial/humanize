@@ -176,7 +176,7 @@ Los editores de Wikipedia insisten en que su lista "describe, no prescribe": cua
 
 - Fuertes por sí solas: restos de chatbot ("espero que esto te sea útil"), código de citas filtrado, marcadores sin rellenar, fuentes inventadas.
 - Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar; tres o más palabras distintas de vocabulario de IA en un mismo texto cuentan como un grupo, y ese grupo sí hay que corregir.
-- No son señales: una gramática perfecta, un registro formal, un conector aislado, la raya en un diálogo.
+- Señales débiles por sí solas: una gramática perfecta, un registro formal y un conector aislado. Puntuación normal, no es señal: la raya en un diálogo.
 
 El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" recibe notas para revisar, no correcciones.
 
