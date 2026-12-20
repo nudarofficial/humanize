@@ -14,7 +14,13 @@
 
 </div>
 
-Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta está pensada para funcionar en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`. Solo se ha ejecutado con un modelo real en Claude Code; en los demás agentes solo se comprobaron la instalación y la carga (consulta [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), en inglés).
+# Humanize: un humanizador de texto con IA, de código abierto, para tu agente de programación
+
+[Instalación](#instalación) · [Antes y después](#antes-y-después) · [Idiomas](#idiomas) · [Compatible con](#compatible-con) · [Cómo usarla](#cómo-usarla) · [Límites](#límites) · [Preguntas frecuentes](#preguntas-frecuentes)
+
+Humanize es un humanizador de texto con IA, gratuito y de código abierto, empaquetado como una [Agent Skill](https://agentskills.io/specification) abierta. Reescribe el texto generado por IA (el que suena a ChatGPT) para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta está pensada para funcionar en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`. Solo se ha ejecutado con un modelo real en Claude Code; en los demás agentes solo se comprobaron la instalación y la carga (consulta [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), en inglés).
+
+## Instalación
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -78,7 +84,7 @@ Estos pares salen de los ejemplos que comprueban las pruebas, en [`tests/cases.j
 | Español | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicismos de moda, conectores en cadena; para España y América Latina | La raya en los diálogos, los signos ¿ ¡ y las «comillas» se quedan | [patterns-es.md](skills/humanize/references/patterns-es.md) |
 | Chino (simplificado) | El "AI味": "发挥着至关重要的作用", "值得注意的是", la plantilla 首先…其次…最后, palabras de moda como 赋能, 对偶 en serie, metáforas pseudocientíficas | Puntuación de ancho completo y la raya china, que no es señal de IA | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
 
-El chino es nuevo en la versión 1.4.0. Los demás idiomas reciben solo las reglas generales: conservar los datos, quitar la importancia inflada y las atribuciones vagas, y eliminar restos de chatbot y formato decorativo.
+El chino se añadió en la versión 1.4.0. Los demás idiomas reciben solo las reglas generales: conservar los datos, quitar la importancia inflada y las atribuciones vagas, y eliminar restos de chatbot y formato decorativo.
 
 ## Compatible con
 
@@ -192,12 +198,22 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
 
 `borrador.txt` es cualquier archivo de texto que hayas guardado; guárdalo fuera de la carpeta de la skill. También puedes pasar el texto por entrada estándar con `cat borrador.txt | python3 skills/humanize/scripts/check_patterns.py`. Solo hace falta Python 3 (en Windows, `py` o `python`). Cuando un agente usa Humanize, ejecuta el verificador solo si puede ejecutar código y hay Python; si no, revisa a ojo. En el modo Revisar, el verificador es un primer paso opcional y sus avisos son pistas, no veredictos.
 
+## Novedades de la 1.7.0
+
+- Las reescrituras conservan las afirmaciones del autor con toda su fuerza: los intensificadores como «especialmente» o «fundamental» y las afirmaciones de importancia como «un verdadero testimonio» se mantienen, y la skill deja un aviso del verificador antes que debilitar una afirmación.
+- La frase de cierre del autor («espero que esto te sea útil») se mantiene, salvo que el texto muestre que va dirigida a quien le pidió el texto a una IA.
+- Al escribir texto nuevo, se le indica que no añada sentimientos, detalles ni llamadas a la acción que no le hayas dado.
+- Reglas para texto vacío, textos muy largos y rutas de archivo.
+
+Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fallos que quedan, está en [docs/validation-1.7.0.md](docs/validation-1.7.0.md) (en inglés).
+
 ## Límites
 
 - Mejora la escritura para quien la lee. No promete ningún resultado en detectores de IA, y no ayuda a ocultar el uso de IA cuando tu universidad, tu empresa o una revista exige declararlo.
 - Las listas de español y chino son editoriales, construidas a partir de las fuentes de las [notas de investigación](docs/RESEARCH_AND_ROADMAP.md). Las revisiones de hablantes nativos son bienvenidas.
 - El chino cubre el chino simplificado; el tradicional recibe las reglas generales.
 - El verificador ve patrones de superficie. El sentido, la exactitud y el tono necesitan una relectura humana.
+- Los ejemplos de las pruebas se escribieron siguiendo la skill; la redacción de un modelo varía de una ejecución a otra. En ejecuciones reales en Claude Code, la skill no siempre conservó la formulación exacta de una afirmación, así que compara con el original una reescritura de un texto con afirmaciones fuertes ([registro de validación](docs/validation-1.7.0.md), en inglés).
 
 ## Enlaces
 
@@ -206,7 +222,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
 | Instrucciones de la skill | [SKILL.md](skills/humanize/SKILL.md) |
 | Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
 | Investigación, fuentes y hoja de ruta | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
+| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Registro de validación de la 1.7.0](docs/validation-1.7.0.md) (en inglés) |
 | Versiones y cambios | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) |
 | También en | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
@@ -228,6 +244,27 @@ La lista completa, con fechas y lo que respalda cada fuente, está en las [notas
 <summary>¿Qué es una Agent Skill?</summary>
 
 Una carpeta con un archivo `SKILL.md` que da a un agente de IA instrucciones para un tipo de tarea. El agente lee la descripción breve al arrancar y carga el resto solo cuando la petición lo necesita. Claude Code, las apps de Claude, Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y muchos otros agentes admiten el formato.
+
+</details>
+
+<details>
+<summary>¿Cómo humanizo un texto de ChatGPT o de Claude?</summary>
+
+Instala Humanize con el comando de arriba, pega el texto y pide a tu agente que lo humanice, por ejemplo `Humanize este post de LinkedIn. Conserva todas las cifras.` Humanize reescribe la redacción en un lenguaje llano y conserva tus datos, cifras y nombres. Lee el resultado junto a tu original antes de publicarlo.
+
+</details>
+
+<details>
+<summary>¿Es gratis Humanize?</summary>
+
+Sí. El código es MIT y el texto de la skill y la documentación son CC BY-SA 4.0 (ver [Licencia](#licencia)). No necesita cuenta ni clave de API propia; la usas a través de un agente que ya tengas.
+
+</details>
+
+<details>
+<summary>¿Qué agentes e idiomas admite?</summary>
+
+Está escrita para cualquier agente que lea `SKILL.md`. Solo se ha probado con un modelo real en Claude Code; en Codex, GitHub Copilot, Gemini CLI y OpenCode solo se comprobó la instalación y la carga ([detalles](docs/COMPATIBILITY.md)). Las listas de patrones cubren inglés, español y chino simplificado; los demás idiomas reciben las reglas generales.
 
 </details>
 

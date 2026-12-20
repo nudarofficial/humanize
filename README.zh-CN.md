@@ -14,7 +14,13 @@
 
 </div>
 
-Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹按设计可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。目前只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载（见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)，英文）。
+# Humanize：给编程智能体用的开源 AI 文本人性化工具
+
+[安装](#安装) · [改写前后](#改写前后) · [支持的语言](#支持的语言) · [兼容的智能体](#兼容的智能体) · [怎么用](#怎么用) · [局限](#局限) · [常见问题](#常见问题)
+
+Humanize 是一个免费、开源的 AI 文本人性化工具，以开放的 [Agent Skill](https://agentskills.io/specification) 形式提供：它把 AI 写出来的文字（读起来像 ChatGPT 的那种）改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹按设计可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。目前只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载（见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)，英文）。
+
+## 安装
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -78,7 +84,7 @@ npx skills add nudarofficial/humanize
 | 西班牙语 | "juega un papel fundamental"、"cabe destacar"、"en conclusión"、时髦的英语外来词、成串的连接词；兼顾西班牙和拉丁美洲 | 对话中的长破折号、¿ ¡ 和 «» 引号保持不变 | [patterns-es.md](skills/humanize/references/patterns-es.md) |
 | 简体中文 | “AI味”：“发挥着至关重要的作用”“值得注意的是”、首先……其次……最后的模板、“赋能”一类的流行词、连串的对偶、伪科学比喻 | 全角标点和中文破折号——中文破折号不算 AI 信号 | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
 
-中文支持从 1.4.0 版开始。其他语言只适用通用规则：保留事实，删掉夸大的意义和含糊的归因，去掉聊天机器人残留和装饰性格式。
+中文支持是 1.4.0 版加入的。其他语言只适用通用规则：保留事实，删掉夸大的意义和含糊的归因，去掉聊天机器人残留和装饰性格式。
 
 ## 兼容的智能体
 
@@ -190,12 +196,22 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 
 `draft.txt` 指你保存的任意文本文件，请放在技能文件夹之外。也可以通过标准输入传入文本：`cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`。只需要 Python 3（Windows 上用 `py` 或 `python`）。智能体使用 Humanize 时，只有能运行代码且装有 Python 才会运行检查脚本，否则靠人工检查。在“审阅”模式下，脚本是可选的初筛，它的提示只是线索，不是结论。
 
+## 1.7.0 新变化
+
+- 改写会保持作者的论断力度不变：“尤为”“举足轻重”这类强调词，以及“彰显了…底蕴”这类意义论断都会保留；为了消除检查脚本的提示而削弱论断，宁可保留提示。
+- 作者自己写的结尾句（如“希望对你有帮助”）会保留，除非文字本身表明它是写给向 AI 要这段文字的人。
+- 写新文字时，不会添加你没有提供的感受、细节或行动号召。
+- 新增了空输入、超长文本和文件路径的处理规则。
+
+更新说明见 [CHANGELOG](CHANGELOG.md)；测了什么、还有哪些失败，见 [docs/validation-1.7.0.md](docs/validation-1.7.0.md)（英文）。
+
 ## 局限
 
 - 它的目标是让文字更好读，不承诺能通过任何 AI 检测工具。如果学校、单位或期刊要求声明使用了 AI，这个要求依然有效，本项目不会帮你隐瞒。
 - 西班牙语和中文清单是编辑整理的，依据列在[研究笔记](docs/RESEARCH_AND_ROADMAP.md)里，欢迎母语者审阅指正。
 - 中文部分针对简体中文；繁体中文只适用通用规则。
 - 检查脚本只能看到表面模式。意思、准确性和语气还需要人再读一遍。
+- 测试里的示例输出是照着这个 skill 写出来的；模型每次运行的措辞会有差别。在 Claude Code 的真实运行中，它并不总能保持论断的原有措辞，所以论断很强的文字改写后，请对照原文检查（[验证记录](docs/validation-1.7.0.md)，英文）。
 
 ## 链接
 
@@ -204,7 +220,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 | 技能说明 | [SKILL.md](skills/humanize/SKILL.md) |
 | 模式清单 | [英语](skills/humanize/references/patterns.md) · [西班牙语](skills/humanize/references/patterns-es.md) · [中文](skills/humanize/references/patterns-zh.md) |
 | 研究、来源和路线图 | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
+| 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [1.7.0 验证记录](docs/validation-1.7.0.md)（英文） |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) |
 | 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
@@ -226,6 +242,27 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 <summary>什么是 Agent Skill？</summary>
 
 一个带 `SKILL.md` 文件的文件夹，告诉 AI 智能体怎么完成某一类任务。智能体启动时只读简短的描述，需要时才加载其余内容。Claude Code、Claude 应用、Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 等许多智能体都支持这个格式。
+
+</details>
+
+<details>
+<summary>怎么把 ChatGPT 或 Claude 写的文字改得像人写的？</summary>
+
+用上面的命令安装 Humanize，然后粘贴文字，让你的智能体“humanize”它，例如：`把这条领英帖子改得自然一点，保留所有数字。` Humanize 会用平实的语言重写措辞，并保留你的事实、数字和名称。发布前请把结果和原文对照着读一遍。
+
+</details>
+
+<details>
+<summary>Humanize 免费吗？</summary>
+
+免费。代码是 MIT 许可，skill 文字和文档是 CC BY-SA 4.0（见[许可](#许可)）。它本身不需要账号，也不需要 API 密钥；你通过自己已有的智能体来使用它。
+
+</details>
+
+<details>
+<summary>支持哪些智能体和语言？</summary>
+
+它是为所有能读取 `SKILL.md` 的智能体写的。只有 Claude Code 用真实模型运行过；Codex、GitHub Copilot、Gemini CLI 和 OpenCode 只检查了安装和加载（[详情](docs/COMPATIBILITY.md)）。模式清单覆盖英语、西班牙语和简体中文；其他语言只适用通用规则。
 
 </details>
 
