@@ -26,7 +26,7 @@ Finding types: **[T]** confirmed technical fact, reproducible from the code. **[
 | ZH-T7 | Low | `zh-sci-metaphor` (line 175) | `坍缩` and `拓扑` fire on literal technical use. The list says "fine in a physics or maths text", but the checker cannot tell. Review-level, so the harm is small. `坍缩` is not in the list at all. | "网络拓扑如图2所示" and "建筑坍缩范围不大" flagged `zh-sci-metaphor (review)`. | Keep review-level. Document `坍缩`. |
 | ZH-T8 | Low | `zh-hype` (line 173) | Newswords such as `全方位`, `重塑`, `颠覆`, `无缝`, `助力` fire in ordinary reporting and speech. Review-level. `一场革命`, `新范式` and `无缝` are not in the list. | "我们社区开通了全方位的免费班车" flagged `zh-hype (review)`. | Document the missing entries. |
 | ZH-T9 | Low | regex lines 181, 184 | `注入了?...动力` also fires on literal use. | "她给发动机注入了新的动力" gives `zh-significance`. | Native reviewer to confirm; the example is a sense the list does not discuss. |
-| ZH-T10 | Low | patterns-zh.md vs `ZH_PHRASES` | 49 of 108 phrases do not appear verbatim in the list. Most are variants of a listed phrase (`有专家表示`, `业内人士指出`, `如有其他问题`). These have no listed counterpart: `坍缩`, `无缝`, `一场革命`, `新范式`, `不可否认的是`, `需要注意的是`, `简而言之`, `归根结底`, `在数字化时代`, `不可磨灭的贡献`, `书写了传奇`. | `struct.py` output. | Add the variants to the list so the documentation matches the code. Text-only. |
+| ZH-T10 | Low | patterns-zh.md vs `ZH_PHRASES` | 47 of 108 phrases do not appear verbatim in the list (the first version of this audit said 49; that was a miscount, corrected by the snippet below). Most are variants of a listed phrase (`有专家表示`, `业内人士指出`, `如有其他问题`). These have no listed counterpart: `坍缩`, `无缝`, `一场革命`, `新范式`, `不可否认的是`, `需要注意的是`, `简而言之`, `归根结底`, `在数字化时代`, `不可磨灭的贡献`, `书写了传奇`. | Reproducible: the snippet under "Reproducing the counts" prints 47. The eleven phrases named here are all in that set. | Add the variants to the list so the documentation matches the code. Text-only. |
 | ZH-T11 | Low | "three-item list" rule (check_patterns.py, Chinese branch) | The rule that flags a list of three items joined by `、` is not described in patterns-zh.md. It fires on ordinary enumerations. Review-level. | "带了水、面包和香蕉" flagged `three-item list (review)`. | Document it, or leave it to the reviewer to judge. |
 | ZH-T12 | Info | `is_chinese_line` | Chinese rules run only on lines that are at least half Han characters, with no kana. Mixed Chinese-English lines, and Traditional Chinese (whose phrases are not in the table), are not checked. This matches the issue's scope (Simplified only). | Not a defect. | None. |
 | ZH-T13 | Medium | tests | The Chinese set has two cases for a list of 108 phrases, so most rules have no test. `zh-review-human-paragraph` covers only one short paragraph. | `tests/cases.json`. | More labelled human text (roadmap section 6). |
@@ -75,3 +75,20 @@ Per the issue's "done when": every section reviewed with a short reason for each
 - It does not say the list is wrong. It says where the list and the code disagree, where rules fire on invented ordinary sentences, and what a native reviewer should decide.
 - The probe sentences are not evidence of a false-positive rate.
 - It does not review Traditional Chinese, which the issue puts out of scope.
+
+## Reproducing the counts
+
+Run from the repository root. It reads only repository files. The sentence probes quoted in section A are not scripted; you can reproduce each by passing the quoted sentence to `skills/humanize/scripts/check_patterns.py`.
+
+```
+python3 - <<'PY'
+import sys
+sys.path.insert(0, 'skills/humanize/scripts')
+import check_patterns as cp
+doc = cp.zh_norm(open('skills/humanize/references/patterns-zh.md', encoding='utf-8').read())
+zh = [(t, cp.zh_norm(p)) for t, b in cp.ZH_PHRASES.items() for p in cp.split(b)]
+print(len(zh), 'phrases;', sum(p not in doc for _, p in zh), 'not verbatim in patterns-zh.md')
+PY
+```
+
+Expected output: `108 phrases; 47 not verbatim in patterns-zh.md`.

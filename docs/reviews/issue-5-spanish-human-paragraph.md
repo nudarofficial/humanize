@@ -29,7 +29,7 @@ Prepared by an AI assistant (Claude) on 20 December 2026, against commit `60ca4b
 - `test_review_cases` (tests/test_humanize.py:277-291) reads the fixture, runs the checker and, when `expected_tags` is empty, asserts the checker finds nothing at all (review-level hits included).
 - The English fixture is also checked by `test_human_paragraph_is_clean` (tests/test_humanize.py:98). The Chinese one is not.
 - Spanish cases today: `es-rewrite-social-post`, `es-rewrite-formal` and `es-review-social-post`. None is a human paragraph, so no test asserts that ordinary Spanish passes clean.
-- Neither existing fixture states its author or provenance.
+- Provenance of the existing fixtures is **not established**. Neither file nor case states an author or source. Git history (checked with `git log --follow`) shows each file was added once and never changed: `en_human_paragraph.md` in `aef651c` (22 Nov 2026, "Release humanize 1.0.0") and `zh_human_paragraph.md` in `44f7251` (6 Dec 2026, "1.4.0: Chinese support..."). Both commits are authored by the `nudarofficial` account and carry a `Co-Authored-By: Claude Opus 5.5` trailer; neither message nor any repository document says who wrote the paragraphs. So the repository cannot show that they were written by a person, and they may have been drafted by an AI assistant. The issue's statement that these cases cover "a plain, human-written paragraph" is therefore unverified. The maintainer is the only one who can say; this should be settled before the new Spanish fixture is described as following the same standard.
 
 ## Why nothing was added
 
