@@ -74,6 +74,9 @@ class ChangelogMatchesEvidence(unittest.TestCase):
 
 
 class RemainingFindingsRules(unittest.TestCase):
+    def test_mixed_request_order_is_stated(self):
+        self.assertIn('a review and a rewrite gets the review first, then the rewrite', read('skills/humanize/SKILL.md'))
+
     @classmethod
     def setUpClass(cls):
         cls.skill = read('skills/humanize/SKILL.md')

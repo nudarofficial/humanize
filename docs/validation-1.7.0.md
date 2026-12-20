@@ -32,7 +32,7 @@ After Phase 5, only the Chinese formal case (`A-zh-rewrite-formal`) was rerun wh
 
 ## Phase 9: the final skill text, all cases again
 
-Phase 9 reran every case against the final skill text (the text in this release) with the same explicit Skill-tool prompt. Results as the grader gave them:
+Phase 9 reran every case against the skill text as it stood at the end of the remediation. The release text differs from it by one added sentence (a request for both a review and a rewrite gets the review first, then the rewrite); that sentence was added afterwards, to close an EGM finding about mixed requests, and was not run with a live model. Results as the grader gave them:
 
 - Custom cases: 35 runs. 23 PASS, 2 NEEDS HUMAN REVIEW, 8 FAIL and 2 NOT LOADED.
 - Kit cases: 12 runs (10 cases, 2 of them repeated). 6 PASS, 1 NEEDS HUMAN REVIEW, 5 quality failed.
@@ -54,7 +54,7 @@ Phase 9 reran every case against the final skill text (the text in this release)
 
 ## Automated tests
 
-Run with `python -m unittest discover -s tests`: 241 tests, 9 skipped on Windows (they need a POSIX shell). They check the checker, the examples (every fact and number survives each rewrite, no number is invented, each listed claim is still there), the functional-test kit and its grader, the regressions found in real-agent runs, the skill's metadata, and the public pages and release notes against this record. The skill validator (`agentskills validate skills/humanize`) passes. **The tests were not run on Linux locally**: the maintainer's PC has no Linux environment. The GitHub Actions workflow runs the same suite on ubuntu-latest with Python 3.12, and its result for this release is not known until the commit is pushed.
+Run with `python -m unittest discover -s tests`: 242 tests, 9 skipped on Windows (they need a POSIX shell). They check the checker, the examples (every fact and number survives each rewrite, no number is invented, each listed claim is still there), the functional-test kit and its grader, the regressions found in real-agent runs, the skill's metadata, and the public pages and release notes against this record. The skill validator (`agentskills validate skills/humanize`) passes. **The tests were not run on Linux locally**: the maintainer's PC has no Linux environment. The GitHub Actions workflow runs the same suite on ubuntu-latest with Python 3.12, and its result for this release is not known until the commit is pushed.
 
 Automated tests show that rules, examples and the grader behave as written. They do not show how a live model behaves; only the real-agent runs above do.
 
