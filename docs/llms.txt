@@ -15,7 +15,8 @@ Install: `npx skills add nudarofficial/humanize` (Codex, GitHub Copilot, OpenCod
 - [Chinese patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-zh.md): Simplified Chinese "AI味" patterns and Chinese punctuation norms, editorial list with sources
 - [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and reviews in all three languages
 - [Research and roadmap](https://github.com/nudarofficial/humanize/blob/main/docs/RESEARCH_AND_ROADMAP.md): sources with dates, what each supports, and open questions
-- [Compatibility](https://github.com/nudarofficial/humanize/blob/main/docs/COMPATIBILITY.md): agents tested on 6 December 2026, install commands and skill folders, with official sources
+- [Compatibility](https://github.com/nudarofficial/humanize/blob/main/docs/COMPATIBILITY.md): which agents were tested and when, install commands and skill folders, with official sources
+- [1.8.0 test record](https://github.com/nudarofficial/humanize/blob/main/docs/validation-1.8.0.md): comparison with 1.7.0, live checks on Claude Code and what still fails
 - [Changelog](https://github.com/nudarofficial/humanize/blob/main/CHANGELOG.md)
 
 ## Project pages
