@@ -20,6 +20,8 @@
 
 Humanize es un humanizador de texto con IA, gratuito y de código abierto, empaquetado como una [Agent Skill](https://agentskills.io/specification) abierta. Reescribe el texto generado por IA (el que suena a ChatGPT) para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta está pensada para funcionar en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`. Solo se ha ejecutado con un modelo real en Claude Code; en los demás agentes solo se comprobaron la instalación y la carga (consulta [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), en inglés).
 
+El texto muy promocional puede quedarse: la skill conserva cada afirmación salvo que permitas suavizarla.
+
 ## Instalación
 
 ```bash
@@ -61,7 +63,7 @@ Lo que lo distingue:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -180,15 +182,17 @@ di qué patrón sigue y si la señal es fuerte, media o débil. No lo reescribas
 
 Los editores de Wikipedia insisten en que su lista "describe, no prescribe": cualquier persona escribe alguno de estos patrones de vez en cuando, y tanto las personas como los detectores se equivocan. Por eso Humanize pondera las señales en lugar de prohibir palabras.
 
-- Fuertes por sí solas: restos de chatbot ("espero que esto te sea útil"), código de citas filtrado, marcadores sin rellenar, fuentes inventadas.
-- Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar; tres o más palabras distintas de vocabulario de IA en un mismo texto cuentan como un grupo, y ese grupo sí hay que corregir.
-- Señales débiles por sí solas: una gramática perfecta, un registro formal y un conector aislado. Puntuación normal, no es señal: la raya en un diálogo.
+- Fuertes: restos de un asistente («Aquí tienes tu borrador:», «como modelo de lenguaje»), código de citas filtrado, marcadores sin rellenar, fuentes visiblemente falsas.
+- Medias: despedidas a los lectores («espero que esto te sea útil»), grupos de vocabulario de IA (tres o más palabras distintas), importancia inflada, atribuciones vagas, ganchos y cierres de plantilla. Varias señales distintas juntas pesan más que una sola. Una o dos palabras del vocabulario de IA son una señal débil.
+- Señales poco fiables, que no se reportan: una gramática perfecta, un registro formal y un conector aislado. Puntuación normal, no es señal: la raya en un diálogo.
 
 El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" recibe notas para revisar, no correcciones.
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py borrador.txt
 ```
+
+Al revisar una reescritura, añade `--original antes.txt`: el formato y las afirmaciones que el autor ya tenía quedan para revisar, y se listan los enlaces, cifras o intensificadores que falten en el borrador. Una reescritura también puede conservar una frase marcada porque lleva una afirmación del autor; si preguntas por qué se quedó, la skill te lo dice. Para texto nuevo, añade `--brief encargo.txt` y se listan las cifras y los enlaces que el encargo no tiene. Para chino tradicional u otro idioma sin lista propia, `--neutral` muestra solo marcas de chatbot, marcadores sin rellenar, etiquetas en negrita al inicio de viñetas, cifras y enlaces.
 
 Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve también en scripts y en CI. Con `--fix-only` solo devuelve 1 si hay avisos para corregir, así las notas para revisar no hacen fallar un build:
 

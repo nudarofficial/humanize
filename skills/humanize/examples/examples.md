@@ -1,6 +1,6 @@
 # Examples
 
-Finished results that follow this skill, in English, Spanish and Chinese. Each rewrite keeps the facts and claims of its input, along with the author's emoji and structure, and changes the stock wording around them. Where a claim is worded the way the checker flags ("a testament to", "a turning point", "具有里程碑意义", "彰显"), the rewrite keeps the author's words and the checker still flags them; that is deliberate. The repository's test suite checks each pair against a list of the input's claims, but it can't show that an agent will produce the same result. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
+Finished results that follow this skill, in English, Spanish and Chinese. Each rewrite keeps the facts and claims of its input, along with the author's emoji and structure, and changes the stock wording around them. Where a claim is worded the way the checker flags ("a testament to", "a turning point", "具有里程碑意义", "彰显"), the rewrite keeps the author's words and the checker still reports them (for review when it is given the original); that is deliberate. In a real reply, one line after the text names wording kept for that reason; the examples show the rewritten text only. The repository's test suite checks each pair against a list of the input's claims, but it can't show that an agent will produce the same result. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
 ## Rewrite: formal paragraph (English)
 
@@ -10,7 +10,7 @@ Input:
 
 Output:
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 ## Rewrite: social post (English)
 
@@ -36,7 +36,7 @@ Output:
 > - Strategy: Learning to align content with audience needs.
 > - Analytics: Turning data into decisions.
 >
-> It had its challenges, and this journey has transformed me. Marketing is no longer about reach. It's about resonance rather than raw numbers.
+> It had challenges. Still, this journey has transformed me. Marketing is no longer about reach. It's about resonance rather than raw numbers.
 >
 > If you're considering the course, I hope this is useful to you. Let me know if you'd like a fuller breakdown.
 
@@ -48,7 +48,7 @@ Input:
 
 Output:
 
-> Introducing AstroLens, a game-changing app that opens up the wonders of the night sky with ease. With more than 10,000 stars in its catalog and an offline mode, AstroLens takes your stargazing experience to a higher level.
+> Introducing AstroLens, a game-changing app that opens up the wonders of the night sky seamlessly. With more than 10,000 stars in its catalog and an offline mode, AstroLens lifts your stargazing experience.
 
 ## Rewrite: email (English)
 
@@ -99,11 +99,10 @@ Output:
 - "Cabe destacar que": filler that announces a point instead of making it, medium.
 - "jugó un papel fundamental": inflated importance, medium.
 - "no solo me enseñó herramientas, sino también": the "not only X but also Y" frame, medium.
-- "¡Estoy emocionado de compartir": excited template opener, medium.
-- "En conclusión, espero que esto te sea útil": chatbot sign-off after a wrap-up opener, strong.
+- "En conclusión, espero que esto te sea útil": chatbot sign-off after a wrap-up opener (people write it to readers too), medium.
 - The rocket emoji: a social-post habit, weak.
 
-One strong sign and several medium ones together; this reads as AI-written.
+This shows several signs common in AI text; that doesn't show who wrote it.
 
 ## Rewrite: social post (Chinese)
 
@@ -113,7 +112,7 @@ Input:
 
 Output:
 
-> 🚀 在这个变化很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。希望对你有用。
+> 🚀 在这个发展很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这超出了一门课程的范围。这是一次思维方式的深刻变革。希望对你有用。
 
 ## Rewrite: formal sentence (Chinese)
 
@@ -135,10 +134,10 @@ Output:
 - "发挥着至关重要的作用", "注入了新的活力": inflated significance, medium.
 - "这不仅仅是一门课程，更是一次思维方式的深刻变革": the "不仅仅是……更是" frame, medium.
 - "在当今这个快速发展的时代": template opener, medium.
-- "总而言之，希望以上内容对你有所帮助": chatbot sign-off after a wrap-up opener, strong.
+- "总而言之，希望以上内容对你有所帮助": chatbot sign-off after a wrap-up opener (people write it to readers too), medium.
 - The rocket emoji: a social-post habit, weak.
 
-One strong sign and several medium ones together; this reads as AI-written.
+This shows several signs common in AI text; that doesn't show who wrote it.
 
 ## Review: social post (English)
 
@@ -150,9 +149,32 @@ Output:
 - "wasn't just about tools; it was about mindset": negative parallelism, medium.
 - "highlighting how brands can foster meaningful connections": shallow "-ing" tail with stock vocabulary, medium.
 - "Here's the thing:": stock social-media hook, medium.
+- "It underscored the importance of data-driven storytelling" and "Additionally, I gained valuable insights": inflated importance and AI vocabulary, medium.
 - "rather than raw numbers": the reversed "Y rather than X" frame, medium.
-- "**Strategy:**" and "**Analytics:**": bullets that open with a bold label, medium.
-- "In conclusion, I hope this helps": chatbot sign-off after a wrap-up opener, strong.
+- "Despite its challenges, this journey has been transformative": the challenges formula, medium.
+- The bold labels on the "Strategy" and "Analytics" bullets: a formatting habit, medium.
+- "In conclusion, I hope this helps": chatbot sign-off after a wrap-up opener (people write it to readers too), medium.
+- "Let me know if you'd like a more detailed breakdown": chatbot-style offer (people write it to readers too), medium.
 - The em dash, the curly apostrophes and the rocket emoji: formatting habits, weak.
 
-One strong sign and several medium ones together; this reads as AI-written.
+This shows several signs common in AI text; that doesn't show who wrote it.
+
+## A complete rewrite reply
+
+The text comes first, then only the lines that apply. Input: "It is worth noting that studies show our library is a testament to the town. It opened in 1962."
+
+> Studies show our library is a testament to the town. It opened in 1962.
+>
+> No source is named for "our library is a testament to the town". I kept "a testament to the town" because it carries your claim ("does the town credit" would be weaker); a concrete fact, or your permission to use the weaker wording, would let me change it.
+
+## Reviews with little or nothing to report
+
+Input: "Honestly, the demo went fine — we fixed the login bug the night before."
+
+- The em dash: a formatting habit, weak.
+
+One weak sign; not enough to tell, and it doesn't show who wrote it.
+
+Input: "The demo went fine. We fixed the login bug the night before."
+
+I don't see signs of AI writing here. That doesn't show who wrote it.

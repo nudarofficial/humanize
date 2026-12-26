@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 # check_patterns.py: flags AI-writing tells listed on Wikipedia's Signs of AI writing page (read 6 December 2026).
 # Part of the humanize skill. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
-# Usage: python3 check_patterns.py [--fix-only] draft.txt   (or pipe text in).
-# Exit codes: 0 no hits, 1 hits found, 2 the file could not be read.
+# Usage: python3 check_patterns.py [--fix-only] [--neutral] [--original before.txt | --brief brief.txt] draft.txt   (or pipe text in).
+# --neutral: for languages without their own list; only chatbot markup, placeholder, bold-label bullet, number and
+# link hits are reported.
+# --original: formatting, claim wording and reader sign-offs the author already had are review-level, and links, numbers or strength
+# words the draft lost, and numbers or links it added, are listed.
+# --brief: for new text; numbers and links the brief does not have are listed.
+# Exit codes: 0 no hits, 1 hits found, 2 the check did not run (unreadable or non-UTF-8 input, or an internal error).
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
 # English lists follow Wikipedia, plus some words that are not in its word lists (checked against the page
 # on 19 December 2026; a few appear there only inside example sentences or prose): seamless, transformative,
@@ -10,11 +15,12 @@
 # inflected forms) in WORDS, and notably, moreover and furthermore in SOFT. The Spanish (ES_PHRASES) and Chinese
 # (ZH_PHRASES) lists are nudarofficial's editorial lists of stock phrases common in chatbot output
 # in those languages, built from the research in docs/RESEARCH_AND_ROADMAP.md (in the repository, not in the skill folder); Wikipedia's page
-# covers English only. Other languages get the language-neutral checks: punctuation, emoji,
-# formatting, chatbot markup and placeholders.
+# covers English only. For other languages, use --neutral.
 # Context first: one listed word or phrase is weak evidence, because people write all of them.
-# Single AI-vocabulary words are review-level; three or more different ones in a text are a hit.
+# Single AI-vocabulary words are review-level; three or more different ones in a text are a hit. Forms of one
+# word (delve, delves) count once.
 import re
+from collections import Counter
 import sys
 import unicodedata
 
@@ -33,8 +39,17 @@ nestled|groundbreaking|renowned|profound|exemplifies|resonate with|resonates wit
 SOFT = '''challenge|challenges|clearer|matters|practical|prioritize|prioritise|steady|key|causal|
 empirical|correlate|notably|moreover|furthermore'''
 
+# Forms that count as one word in the cluster rule.
+FORMS = {form: group.split('|')[0] for group in (
+    'delve|delves|delving', 'enhance|enhances|enhanced|enhancing', 'foster|fosters|fostering', 'garner|garnered',
+    'highlight|highlights|highlighted|highlighting', 'intricate|intricacies', 'meticulous|meticulously',
+    'showcase|showcases|showcased|showcasing', 'underscore|underscores|underscored|underscoring',
+    'leverage|leveraging', 'seamless|seamlessly', 'game-changer|game-changing', 'unlock|unlocks|unlocking',
+    'elevate|elevates|elevating', 'align with|aligns with', 'resonate with|resonates with',
+    'challenge|challenges', 'prioritize|prioritise') for form in group.split('|')}
+
 PHRASES = {
- 'significance': '''stands as|serves as|served as|is a testament|a testament to|is a reminder|crucial role|
+ 'significance': '''stands as|serves as|served as|a testament to|is a reminder|crucial role|
 pivotal role|vital role|significant role|key role|pivotal moment|crucial moment|key moment|
 underscores its importance|highlights its importance|underscores the importance|highlights the importance|
 underscored the importance|highlighted the importance|underscoring the importance|highlighting the importance|
@@ -94,7 +109,7 @@ attempted|passed away''',
 part nobody tells you|part no one tells you|no one talks about|nobody talks about''',
 }
 # Spanish: matched on lowercased text with accents removed, so "cabe señalar" and "cabe senalar"
-# match the same entry. Spanish rules run only when the text looks Spanish (see is_spanish).
+# match the same entry. Spanish rules run on paragraphs that look Spanish (see spanish_lines).
 ES_PHRASES = {
  'es-significance': '''juega un papel crucial|juega un papel fundamental|juega un papel clave|juega un papel vital|
 desempena un papel crucial|desempena un papel fundamental|un papel crucial|un papel fundamental|piedra angular|
@@ -215,6 +230,10 @@ SMALL = {'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'to', 'for', 'with', '
 SUBJECTS = {'i', 'we', 'you', 'they', 'he', 'she', 'it', 'then'}
 
 
+# Leaked search markers such as turn0search0: digits follow the word, so whole-word matching misses them.
+TURN_CODE = re.compile(r'turn\d+(?:search|view|news|image|fetch|forecast|finance|sports)\d+')
+
+
 def split(block):
     return [p for p in block.replace(chr(10), '').split('|') if p]
 
@@ -273,12 +292,32 @@ def bullet_rest(s):
     return None
 
 
+def spanish_lines(lines, whole):
+    """Line number (from 1) -> whether the Spanish rules apply, decided for each paragraph."""
+    out, para = {}, []
+    for n, line in enumerate(lines + [''], 1):
+        if line.strip():
+            para.append((n, line))
+            continue
+        block = ' '.join(l for _, l in para)
+        words = [w.strip('.,;:!?()') for w in es_norm(block).split()]
+        if is_spanish(block):
+            es = True
+        elif sum(w in EN_WORDS for w in words) >= 3 and sum(w in EN_WORDS for w in words) > sum(w in ES_WORDS for w in words):
+            es = False
+        else:
+            es = whole
+        out.update((i, es) for i, _ in para)
+        para = []
+    return out
+
+
 def check(text):
     hits, lines = [], text.splitlines()
     vocab, soft = split(WORDS), split(SOFT)
     phrases = {tag: split(block) for tag, block in PHRASES.items()}
-    spanish = is_spanish(text)
-    es_phrases = {tag: split(block) for tag, block in ES_PHRASES.items()} if spanish else {}
+    es_at = spanish_lines(lines, is_spanish(text))
+    es_phrases = {tag: split(block) for tag, block in ES_PHRASES.items()}
     zh_phrases = {tag: [zh_norm(p) for p in split(block)] for tag, block in ZH_PHRASES.items()}
     zh_lines = [l for l in lines if is_chinese_line(l)]
     chinese = len(''.join(zh_lines)) >= 0.5 * len(''.join(lines)) if zh_lines else False
@@ -295,6 +334,7 @@ def check(text):
         elif fence:
             continue
         low = line.lower().replace(chr(0x2019), APOS)
+        spanish = es_at.get(n, False)
         add = lambda tag: None if (n, tag, s) in hits else hits.append((n, tag, s))
         zh_line = is_chinese_line(line)
         if EM in line:
@@ -308,7 +348,7 @@ def check(text):
         if any(0x1F300 <= ord(c) <= 0x1FAFF or 0x2600 <= ord(c) <= 0x27BF or ord(c) in (0x2B50, 0x2705, 0x274C) for c in line):
             add('emoji')
         if line.count('**') >= 2 or line.count('__') >= 2: add('bold')
-        if ARROW in line or (chr(0x3010) in line and chr(0x2020) in line): add('chatbot-markup')
+        if ARROW in line or (chr(0x3010) in line and chr(0x2020) in line) or TURN_CODE.search(low): add('chatbot-markup')
         if s[:1] == BULLET: add('bullet character')
         if len(s) >= 3 and set(s) <= set('-*_'): add('horizontal rule')
         rest = bullet_rest(s)
@@ -317,10 +357,10 @@ def check(text):
             if rest.startswith('**') and ':' in rest[:60]: add('bold-label bullet')
             elif ':' in rest[:42] and rest[:1].isupper() and len(head.split()) <= 5 and '.' not in head:
                 add('label-colon bullet (review)')
-        if s.startswith('|'):
+        in_table = s.startswith('|')
+        if in_table:
             table.append(n)
-            continue
-        if table:
+        elif table:
             if len(table) <= 4: hits.append((table[0], 'small table (review: would prose do?)', ''))
             table = []
         if s.startswith('#'):
@@ -331,7 +371,7 @@ def check(text):
             body = [w for w in words[1:] if w.lower() not in SMALL]
             if len(body) >= 2 and all(w[0].isupper() for w in body): add('title-case heading')
             if ' and ' in title.lower(): add('X-and-Y heading (review)')
-        elif s and rest is None:
+        elif s and rest is None and not in_table:
             prose.append(s)
         for w in vocab:
             if has(low, w):
@@ -374,8 +414,8 @@ def check(text):
         if l2 > l1 + 1: hits.append((n2, 'skipped heading level', lines[n2 - 1].strip()))
         if l2 > l1 and not any(x.strip() for x in lines[n1:n2 - 1]):
             hits.append((n1, 'heading with only subheadings', lines[n1 - 1].strip()))
-    if len(soft_seen) >= 3: hits.append((0, '2026 vocab cluster: ' + ', '.join(sorted(soft_seen)), ''))
-    if len(vocab_seen) >= 3: hits.append((0, 'ai-vocab cluster: ' + ', '.join(sorted(vocab_seen)), ''))
+    if len({FORMS.get(w, w) for w in soft_seen}) >= 3: hits.append((0, '2026 vocab cluster: ' + ', '.join(sorted(soft_seen)), ''))
+    if len({FORMS.get(w, w) for w in vocab_seen}) >= 3: hits.append((0, 'ai-vocab cluster: ' + ', '.join(sorted(vocab_seen)), ''))
     if chinese:
         zall = zh_norm(text)
         if all(w in zall for w in ('首先', '其次')) and any(w in zall for w in ('最后', '再次', '此外')):
@@ -391,7 +431,7 @@ def check(text):
                 and any(m in x for m in (', it' + APOS + 's ', '; it' + APOS + 's ', ', but '))):
             hits.append((0, 'parallelism', sents[a]))
         cut = x.rfind(', not ')
-        if cut != -1 and len(x[cut + 6:].split()) <= 4: hits.append((0, 'parallelism (X, not Y)', sents[a]))
+        if cut != -1 and len(x[cut + 6:].split()) <= 4: hits.append((0, 'parallelism (X, not Y) (review: fine as a plain correction)', sents[a]))
         if x.startswith('here' + APOS + 's the') and ':' in x: hits.append((0, 'social-hook (colon reveal)', sents[a]))
         if a >= 2 and lows[a - 2].startswith('no ') and lows[a - 1].startswith('no ') and x.startswith(('just ', 'only ')):
             hits.append((0, 'parallelism (No X. No Y. Just Z.)', sents[a]))
@@ -404,38 +444,220 @@ def check(text):
     return hits
 
 
+# Formatting an author may have written. With --original these are review-level when the draft has no more
+# of them than the original, so a hit the agent added still fails.
+AUTHOR_TAGS = ('emoji', 'bold', 'title-case heading', 'horizontal rule', 'bullet character', 'skipped heading level',
+               'heading with only subheadings')
+# Claim wording. A hit is review-level when the original already had each matching phrase at least as often.
+CLAIM_TAGS = ('significance', 'promotional', 'ing-tail', 'parallelism', 'weasel', 'online-presence', 'challenges-formula',
+              'source-hedge', 'es-significance', 'es-promotional', 'es-weasel', 'zh-significance', 'zh-weasel', 'zh-parallelism')
+# Asides about the text itself. They are cut even when the author wrote them, so --original does not downgrade them.
+META_ASIDES = ('important to note', 'worth noting', 'worth mentioning', 'it should be noted')
+STRENGTH = ('especially', 'particularly', 'seamlessly', 'pivotal', 'crucial', 'vital', 'essential', 'truly', 'deeply',
+            'significantly', 'remarkably', 'testament', 'cornerstone', 'game-changer', 'game-changing', 'especialmente', 'fundamental',
+            'clave', 'piedra angular', 'transformation', '变革', '尤为', '尤其', '至关重要', '举足轻重')
+# Sign-offs an author may write to their own readers. With --original, a kept one is review-level; wording that
+# only an assistant writes ("Certainly!", "as an AI") stays a hit to fix.
+CHATBOT_TAGS = ('chatbot', 'es-chatbot', 'zh-chatbot')
+SIGNOFFS = ('i hope this helps', 'espero que esto te sea util', 'espero que te sea util', 'espero que esto ayude',
+            'espero haberte ayudado', '如果你还有其他问题', '如果您还有其他问题', '如有其他问题', '欢迎随时提问')
+
+
+def claim_phrases(tag):
+    if tag.startswith('es-'):
+        return split(ES_PHRASES.get(tag, '')), es_norm
+    if tag.startswith('zh-'):
+        return [zh_norm(p) for p in split(ZH_PHRASES.get(tag.split(':')[0], ''))], zh_norm
+    return split(PHRASES.get(tag, '')), lambda text: text.lower().replace(chr(0x2019), APOS)
+
+
+def signoffs_in(tag, text):
+    """Reader sign-offs of one language in a text, however each is worded."""
+    plist, norm = claim_phrases(tag)
+    signoffs = {norm(p) for p in SIGNOFFS}
+    found = [p for p in plist if p in signoffs for _ in range(norm(text).count(p))]
+    if tag == 'zh-chatbot':
+        for rx, t in ZH_PATTERNS:
+            if t == tag:
+                found += rx.findall(zh_norm(text))
+    return found
+
+
+def authors_signoff(tag, line, draft, original):
+    plist, norm = claim_phrases(tag)
+    signoffs = {norm(p) for p in SIGNOFFS}
+    if any(p not in signoffs for p in plist if p in norm(line)):
+        return False
+    return bool(signoffs_in(tag, line)) and len(signoffs_in(tag, draft)) <= len(signoffs_in(tag, original))
+
+
+def authors_wording(tag, line, draft, original):
+    if tag.startswith(('ai-vocab cluster: ', '2026 vocab cluster: ')):
+        return all(original.lower().count(w) >= draft.lower().count(w) for w in tag.split(': ', 1)[1].split(', '))
+    base = tag.split(' (')[0]
+    if base in CHATBOT_TAGS:
+        return authors_signoff(base, line, draft, original)
+    if base.split(':')[0] not in CLAIM_TAGS:
+        return False
+    plist, norm = claim_phrases(base)
+    found = [p for p in plist if p in norm(line)]
+    if base == 'source-hedge' and any(p in META_ASIDES for p in found):
+        return False
+    if base.startswith('zh-'):
+        found += [m for rx, t in ZH_PATTERNS if t == base for m in rx.findall(zh_norm(line))]
+    if not found:   # a sentence shape such as "X, not Y": the author's only if the sentence is
+        return ' '.join(line.split()) in ' '.join(original.split())
+    return all(norm(original).count(p) >= norm(draft).count(p) for p in found)
+EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]')
+URL = re.compile(r'https?://[^\s<>()\[\]"\']+')
+NUMBER = re.compile(r'\d+(?:[.,]\d+)*')
+THOUSANDS = re.compile(r',(?=\d{3}(?!\d))')
+AI_TRACKING = re.compile(r'(?:utm_source=(?:chatgpt\.com|openai|copilot\.com)|referrer=grok\.com)')
+# Citation code the skill strips; its digits are not the author's numbers.
+CITATION_CODE = re.compile(r':?contentReference\[oaicite:\d+\](?:\{index=\d+\})?|:?oai_?citation:\d+(?:\u2021[^\s\]\)]*)?'
+                           r'|\[(?:cite|web|attached_file|span_\d+)(?:_start)?(?::[^\]]*)?\](?:\((?:start|end)_span\))?'
+                           r'|\u3010[^\u3011]*\u2020[^\u3011]*\u3011|:::writing(?:\{[^}]*\})?|<grok[^>]*>'
+                           r'|turn\d+(?:search|view|news|image|fetch|forecast|finance|sports)\d+')
+
+
+def clean_link(url):
+    """The link without AI-tool tracking tags, which the skill strips; the author's own parameters stay."""
+    base, mark, fragment = url.rstrip('.,;:!?').partition('#')
+    path, question, query = base.partition('?')
+    if question:
+        query = '&'.join(p for p in query.split('&') if not AI_TRACKING.fullmatch(p))
+        base = path + ('?' + query if query else '')
+    return base + mark + fragment
+
+
+def links(text):
+    return {clean_link(u) for u in URL.findall(text) if 'ppl-ai-file-upload' not in u}
+
+
+def numbers(text):
+    # Only thousands separators are dropped, so "1,5" and "15" stay different; repeats are counted.
+    return Counter(THOUSANDS.sub('', m) for m in NUMBER.findall(URL.sub(' ', CITATION_CODE.sub(' ', text))))
+
+
+def additions(draft, brief):
+    """Numbers and links in new text that its brief does not have. A number used more often than in the brief is fine."""
+    new = sorted(links(draft) - links(brief)) + sorted(set(numbers(draft)) - set(numbers(brief)))
+    return [(0, 'in the draft, not in the brief (review: was it invented?)', x) for x in new]
+
+
+def compare(found, draft, original):
+    before = [t for _, t, _ in check(original)]
+    now = [t for _, t, _ in found]
+    keep = {t for t in AUTHOR_TAGS if t in before and now.count(t) <= before.count(t)}
+    if 'emoji' in keep and Counter(EMOJI.findall(draft)) - Counter(EMOJI.findall(original)):
+        keep.discard('emoji')
+    lines = draft.splitlines()
+    out = []
+    for n, t, s in found:
+        line = lines[n - 1] if n else s
+        if t in keep or ('(review' not in t and authors_wording(t, line, draft, original)):
+            t += ' (review: the original has it)'
+        out.append((n, t, s))
+
+    for gone in sorted(links(original) - links(draft)) + sorted((numbers(original) - numbers(draft)).elements()):
+        out.append((0, 'in the original, not in the draft (review: was it lost?)', gone))
+    for new in sorted(links(draft) - links(original)) + sorted((numbers(draft) - numbers(original)).elements()):
+        out.append((0, 'in the draft, not in the original (review: was it added?)', new))
+    for word in STRENGTH:
+        # Han text has no spaces, so Chinese words are matched as substrings.
+        match = has if word.isascii() or word[0].isalpha() and ord(word[0]) < 0x3000 else str.__contains__
+        if match(original.lower(), word) and uses(draft, word) < uses(original, word):
+            out.append((0, 'strength word used less than in the original (review: was a claim weakened?)', word))
+    return out
+
+
+def uses(text, word):
+    """Whole-word count for spaced languages; substring count for Chinese."""
+    low = text.lower()
+    if ord(word[0]) >= 0x3000:
+        return low.count(word)
+    return len(re.findall(r'(?<!\w)' + re.escape(word) + r'(?!\w)', low))
+
+
+def unchecked(text):
+    """Code blocks are skipped, so say when that leaves text unread: a fence never closed, or the whole text inside one."""
+    marks = [n for n, line in enumerate(text.splitlines(), 1) if line.strip().startswith(('```', '~~~'))]
+    filled = [n for n, line in enumerate(text.splitlines(), 1) if line.strip()]
+    if len(marks) % 2:
+        return [(marks[-1], 'not checked (review: the code block opened here is never closed)', '')]
+    if len(marks) == 2 and marks == [filled[0], filled[-1]]:
+        return [(marks[0], 'not checked (review: the whole text is inside a code block)', '')]
+    return []
+
+
+def neutral(found):
+    """Hits that do not depend on the language: chatbot markup, placeholders, bold-label bullets, numbers and links."""
+    return [h for h in found if h[1].startswith(('chatbot-markup', 'placeholder', 'bold-label bullet', 'in the original,', 'in the draft,', 'not checked'))]
+
+
+def _read(path):
+    try:
+        with open(path, 'rb') as fh:
+            return fh.read()
+    except OSError as err:
+        print('Cannot read ' + path + ': ' + (err.strerror or str(err)), file=sys.stderr)
+        sys.exit(2)
+
+
 def _decode(raw):
     # Read input as UTF-8 whatever the console's code page is, so Spanish and
     # Chinese text works on Windows and in agents that pipe the output.
+    # Windows PowerShell 5.1 redirection writes UTF-16 with a byte-order mark.
+    if raw[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        return raw.decode('utf-16', errors='replace')
     src = raw.decode('utf-8', errors='replace')
     if src.startswith(chr(0xFEFF)):
         src = src[1:]
     if chr(0xFFFD) in src and chr(0xFFFD).encode('utf-8') not in raw:
-        print('Warning: the input is not valid UTF-8; unreadable bytes were replaced. Save it as UTF-8 for an exact check.', file=sys.stderr)
+        print('Error: the input is not valid UTF-8. Save it as UTF-8 and run the check again.', file=sys.stderr)
+        sys.exit(2)
     return src
 
 
-if __name__ == '__main__':
+def main(args):
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
             pass
     # --fix-only: exit 1 only for hits to fix, so review-only hits don't fail a script or CI job.
-    args = sys.argv[1:]
     fix_only = '--fix-only' in args
-    paths = [a for a in args if a != '--fix-only']
-    if paths:
-        try:
-            with open(paths[0], 'rb') as fh:
-                raw = fh.read()
-        except OSError as err:
-            print('Cannot read ' + paths[0] + ': ' + (err.strerror or str(err)), file=sys.stderr)
+    only_neutral = '--neutral' in args
+    paths = [a for a in args if a not in ('--fix-only', '--neutral')]
+    original = None
+    if '--original' in paths:
+        i = paths.index('--original')
+        if i + 1 >= len(paths):
+            print('--original needs a file', file=sys.stderr)
             sys.exit(2)
+        original = _decode(_read(paths[i + 1]))
+        del paths[i:i + 2]
+    brief = None
+    if '--brief' in paths:
+        i = paths.index('--brief')
+        if i + 1 >= len(paths):
+            print('--brief needs a file', file=sys.stderr)
+            sys.exit(2)
+        brief = _decode(_read(paths[i + 1]))
+        del paths[i:i + 2]
+    if paths:
+        raw = _read(paths[0])
     else:
         raw = sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read().encode('utf-8', errors='replace')
     src = _decode(raw)
     found = check(src)
+    if original is not None:
+        found = compare(found, src, original)
+    if brief is not None:
+        found += additions(src, brief)
+    found += unchecked(src)
+    if only_neutral:
+        found = neutral(found)
     for n, tag, s in found:
         print('L' + str(n).ljust(4), '[' + tag + ']', s[:100])
     print()
@@ -448,3 +670,16 @@ if __name__ == '__main__':
     if fix_only:
         sys.exit(1 if len(found) > judge else 0)
     sys.exit(1 if found else 0)
+
+
+def run(args):
+    """Exit 1 means hits, so a crash must not end with Python's default status 1."""
+    try:
+        main(args)
+    except Exception as err:
+        print('The check did not run: ' + type(err).__name__ + ': ' + str(err), file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    run(sys.argv[1:])

@@ -308,6 +308,11 @@ class LoadDetectionTests(unittest.TestCase):
         plugin = LOADED.replace('"humanize"', '"humanize:humanize"')
         self.assertEqual(kit.detect_load('claude', plugin, '', MARKER)[0], kit.LOADED)
 
+    def test_skill_tool_evidence_skips_text_messages(self):
+        denied = json.dumps({'type': 'system', 'subtype': 'permission_denied', 'message': 'path is outside the run folder'})
+        ev = kit.skill_tool_evidence(denied + '\n' + skill_tool_log(), 'humanize:humanize', MARKER, 'C:/run/plugin/skills/humanize')
+        self.assertTrue(ev['direct'])
+
     def test_skill_tool_evidence(self):
         ev = kit.skill_tool_evidence(skill_tool_log(), 'humanize:humanize', MARKER, 'C:/run/plugin/skills/humanize')
         self.assertEqual(ev['skills_called'], ['humanize:humanize'])

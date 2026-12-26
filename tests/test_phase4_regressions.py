@@ -133,40 +133,98 @@ class SignoffClaims(unittest.TestCase):
             self.assertEqual((v['hits_left'], v['fail'], v['review']), ([], [], []))
 
 
+class AuthorsClusterWords(unittest.TestCase):
+    TAG = '2026 vocab cluster: furthermore, moreover, notably'
+    OWN = 'Notably, it opens Sundays. Moreover, the cafe stays open. Furthermore, parking is free.'
+
+    def test_the_authors_own_cluster_is_judged_not_fixed(self):
+        self.assertTrue(cp.authors_wording(self.TAG, '', self.OWN, self.OWN))
+
+    def test_words_the_draft_added_are_still_a_fix(self):
+        self.assertFalse(cp.authors_wording(self.TAG, '', self.OWN, 'It opens Sundays. The cafe stays open. Parking is free.'))
+
+
+class ClusterCountsWordsOnce(unittest.TestCase):
+    def tags(self, text):
+        return [t for _, t, _ in cp.check(text) if t.startswith('2026 vocab cluster')]
+
+    def test_two_forms_of_one_word_are_one_word(self):
+        self.assertEqual(self.tags('This is a challenge. Those challenges stay. We prioritize them.'), [])
+
+    def test_three_different_words_still_cluster(self):
+        self.assertEqual(len(self.tags('This is a challenge. We prioritize the key point.')), 1)
+
+
+class EquivalentWording(unittest.TestCase):
+    """Faithful wordings seen in the 1.7.0 follow-up runs are accepted; weaker wording for the same claim still is not."""
+
+    def test_zh_youqi_is_equal_and_hen_is_weaker(self):
+        base = SignoffClaims.ZH.replace('学新技能，现在尤为重要', '{}')
+        self.assertEqual(grade('zh-rewrite-social', base.format('学新技能尤其重要'), kit=True)['claims']['skills-important']['status'], 'pass')
+        self.assertEqual(grade('zh-rewrite-social', base.format('学新技能很重要'), kit=True)['claims']['skills-important']['status'], 'fail')
+
+    def test_a_coordinated_release_sentence_keeps_the_commitment_claim(self):
+        v = grade('edge-en-email-code', SignoffClaims.EMAIL.replace(', and it shows our commitment', ' and shows our commitment'), kit=True)
+        self.assertEqual(v['claims']['commitment-to-excellence']['status'], 'pass')
+        self.assertNotIn('promotional', v['hits_left'])
+        weak = SignoffClaims.EMAIL.replace(', and it shows our commitment to excellence', ' and shows we try hard')
+        self.assertEqual(grade('edge-en-email-code', weak, kit=True)['claims']['commitment-to-excellence']['status'], 'fail')
+
+
+def section(text, start, stop):
+    # The lines from the one starting with `start` up to the one starting with `stop`, joined into one string.
+    lines = text.split('\n')
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    j = next((n for n in range(i + 1, len(lines)) if lines[n].startswith(stop)), len(lines))
+    return ' '.join(l.strip() for l in lines[i:j])
+
+
+def step_block(text, start):
+    lines = text.split('\n')
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    j = i + 1
+    while j < len(lines) and lines[j].startswith('   '):
+        j += 1
+    return ' '.join([lines[i]] + [l.strip().removeprefix('- ') for l in lines[i + 1:j]])
+
+
 class SkillRulesAgainstPhase4Failures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.text = (SKILL / 'SKILL.md').read_text(encoding='utf-8').replace('\r\n', '\n')
         lines = cls.text.split('\n')
-        cls.step3 = next(l for l in lines if l.startswith('3. Rewrite in plain'))
-        cls.step4 = next(l for l in lines if l.startswith('4. Check.'))
-        cls.write = next(l for l in lines if l.startswith('Write (new text)'))
-        cls.review = next(l for l in lines if l.startswith('Review ("does this sound like AI?")'))
-        cls.review_format = next(l for l in lines if l.startswith('Review: list each problem'))
+        cls.step3 = step_block(cls.text, '3. Rewrite in plain')
+        cls.step4 = step_block(cls.text, '4. Check')
+        cls.write = section(cls.text, '### Write', '### ')
+        cls.review = section(cls.text, '### Review', '## ')
+        cls.review_format = section(cls.text[cls.text.index('## Output format'):], '### Review', '## ')
 
     def test_strength_words_are_part_of_the_claim(self):
         # zh social, zh formal, marketing copy, email: intensifiers and the whole claim were dropped or swapped for weaker words
-        self.assertIn('The strength words are part of the claim', self.step3)
-        for word in ('especially', 'seamlessly', 'pivotal', '尤为', '至关重要'):
-            self.assertIn(word, self.step3)
-        self.assertIn('Before you deliver, check each claim against the original', self.step3)
+        self.assertIn('including its strength words', self.step3)
+        zh = (SKILL / 'references' / 'patterns-zh.md').read_text(encoding='utf-8')
+        for word in ('尤为', '至关重要', '举足轻重'):
+            self.assertIn(word, zh)
+        self.assertIn('Nothing is missing, weaker or new', self.step4)
 
     def test_a_significance_lead_in_or_tail_is_a_claim_not_a_connector(self):
         # Phase 4/5: 具有里程碑意义的是 (a lead-in) and 彰显了…底蕴 (a tail) were dropped or flattened as if they were filler connectors
-        self.assertIn('is still a claim, not a connector or filler', self.step3)
-        for phrase in ('具有里程碑意义的是', '彰显了', 'a testament to'):
-            self.assertIn(phrase, self.step3)
+        self.assertIn('is still a claim', self.step3)
+        self.assertIn('a testament to', self.step3)
+        zh = (SKILL / 'references' / 'patterns-zh.md').read_text(encoding='utf-8')
+        for phrase in ('具有里程碑意义的是', '彰显了', 'is a claim, not a connector'):
+            self.assertIn(phrase, zh)
 
     def test_heritage_claim_keeps_its_verb_and_the_catalog_does_not_override_it(self):
         # the Chinese catalog said "replace with what the thing actually did" for 彰显了, which agents applied to the author's own claim
-        self.assertIn('底蕴深厚', self.step3)
-        self.assertIn('keep the author\'s verb 彰显, not a synonym', self.step3)
-        self.assertIn('a plain description', self.step3)
-        self.assertIn('The catalog\'s "replace with what the thing did" is for text with no claim behind it', self.step3)
+        self.assertIn('don\'t drop it', self.step3)
+        self.assertIn('In a rewrite the author\'s claim stays', (SKILL / 'references' / 'patterns-es.md').read_text(encoding='utf-8'))
         zh = (SKILL / 'references' / 'patterns-zh.md').read_text(encoding='utf-8').replace('\r\n', '\n')
         sec = zh.split('## Inflated significance')[1].split('## Vague sources')[0]
         self.assertIn('In a rewrite the author\'s claim stays', sec)
         self.assertIn('彰显了…底蕴', sec)
+        self.assertIn('keep the author\'s verb 彰显, not a synonym', sec)
+        self.assertIn('底蕴深厚', sec)
         self.assertIn('具有里程碑意义', sec)
         # Phase 7: suggesting 足见 / 充分体现 made an agent swap the verb. The author's 彰显 must be kept, not replaced by a synonym.
         self.assertNotIn('足见', sec)
@@ -175,27 +233,31 @@ class SkillRulesAgainstPhase4Failures(unittest.TestCase):
         self.assertNotIn('足见', self.step3)
 
     def test_a_claim_is_never_replaced_by_a_vaguer_description(self):
-        self.assertIn('a plain description of what the thing is is not a restatement of a claim', self.step3)
+        self.assertIn('describe the thing instead', self.step3)
 
-    def test_meaning_outranks_a_clean_checker_result(self):
-        self.assertIn('Meaning and claim strength outrank a clean checker result', self.step4)
-        self.assertIn('Never weaken, drop or blur a claim to clear a hit', self.step4)
+    def test_a_claim_is_not_changed_to_clear_a_hit(self):
+        self.assertIn("keep the author's wording even if the checker still flags it", self.step3)
+
+    def test_the_last_checker_run_is_on_the_compared_draft(self):
+        self.assertLess(self.step4.index('Match both ways'), self.step4.index('run it once more'))
 
     def test_write_mode_sentences_must_restate_the_brief(self):
         self.assertIn('Every sentence must restate something in the brief', self.write)
-        self.assertIn("A request for a longer or more engaging text doesn't authorize new content", self.write)
-        for word in ('who made it or how', 'availability', 'how the thing is built or structured'):
+        self.assertIn('gets no new information', self.write)
+        for word in ('the maker', 'the construction', "anyone's feelings", 'availability'):
             self.assertIn(word, self.write)
-        self.assertIn('deliver the short text and say in one line what is missing', self.write)
+        self.assertIn('Deliver the short text and say in one line what is missing', self.write)
 
     def test_ambiguous_closing_lines_are_kept(self):
-        self.assertIn('Never cut a closing line only because it resembles an assistant sign-off', self.step3)
-        self.assertIn('"I can revise this if you want"', self.step3)
-        self.assertIn("If you can't tell, keep it", self.step3)
+        leftovers = self.text[self.text.index('## Sign-offs and assistant leftovers'):self.text.index('## Running the checker')]
+        self.assertIn('Never cut a closing line only because it resembles an assistant leftover', leftovers)
+        self.assertIn('"I can revise this if you want"', leftovers)
+        self.assertIn("If you can't tell, keep it", leftovers)
 
-    def test_review_labels_chatbot_phrases_strong_every_time(self):
-        self.assertIn('Label every chatbot phrase strong', self.review)
-        self.assertIn('even when it may be the author\'s own sign-off', self.review)
+    def test_review_rates_assistant_leftovers_strong_and_reader_signoffs_medium(self):
+        self.assertIn('- Strong: assistant leftovers', self.text)
+        self.assertIn('sign-offs to readers in chatbot wording', self.text)
+        self.assertIn('note before the rating that people also write it', self.review_format)
 
     def test_review_format_is_short_in_every_language(self):
         self.assertIn('the same format in every language', self.review_format)

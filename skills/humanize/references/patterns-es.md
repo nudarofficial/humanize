@@ -2,11 +2,11 @@
 
 Wikipedia's Signs of AI writing page describes English, and Spanish Wikipedia has no equivalent pattern guide (checked 5 December 2026; it has policy discussions about AI, not a catalog). This file is nudarofficial's editorial list of stock phrases that recur in Spanish chatbot output, for both Spain and Latin America. Treat it as a guide for Spanish text, not as a Wikipedia source. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
-The checker runs these rules only when a text looks Spanish, matches them with or without accents ("cabe señalar" and "cabe senalar" both count), and ignores capitalization. One phrase on its own proves nothing; people write all of these. Several together, in a text that says little, is the signal.
+The checker runs these rules on paragraphs that look Spanish (short or unclear ones follow the whole text), matches them with or without accents ("cabe señalar" and "cabe senalar" both count), and ignores capitalization. One phrase on its own does not prove AI authorship; people write all of these. Several together, in a text that says little, is the signal.
 
 ## Inflated importance
 
-The Spanish version of "plays a pivotal role" and "stands as a testament". Replace it with what the thing did, using only what the text says, with a date, number or name if the author gave one.
+The Spanish version of "plays a pivotal role" and "stands as a testament". Replace it with what the thing did, using only what the text says, with a date, number or name if the author gave one. In a rewrite the author's claim stays at full strength: change only the stock framing around it.
 
 - juega un papel crucial / fundamental / clave / vital; desempeña un papel crucial / fundamental
 - piedra angular, marca un antes y un después
@@ -25,7 +25,7 @@ The Spanish version of "plays a pivotal role" and "stands as a testament". Repla
 - los expertos señalan / coinciden / afirman, según los expertos, muchos expertos, algunos expertos
 - diversos estudios, numerosos estudios, según algunas fuentes, muchos consideran, algunos críticos
 
-In new text, name the expert or the study, or drop the claim. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides).
+In new text, name the expert or the study if the brief gives it; otherwise keep the claim and flag the missing source in one line. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides).
 
 ## Filler and certainty markers
 
@@ -75,7 +75,7 @@ Spanish punctuation differs from English, so the English formatting rules don't 
 - The raya (the long dash) is standard Spanish for dialogue and for asides, as the RAE's style rules describe. The checker marks it for review instead of flagging it. What gives AI text away is the English habit of a dash in every other sentence, not the raya in dialogue.
 - Opening question and exclamation marks (¿ ¡) are required. A missing ¿ in a question is a sign of carelessness or machine translation, not of AI writing.
 - The RAE recommends angle quotes («») first and curly double quotes (“ ”) inside them. In much of Latin America “ ” are the everyday first-level quotes. Keep whichever the author uses, and don't "fix" either into straight quotes inside a Spanish text.
-- Spanish headings and titles use sentence case ("Cómo empezar con el curso"), so a Title Case Heading in Spanish is a stronger sign than in English.
+- Spanish headings and titles use sentence case ("Cómo empezar con el curso"), so a Title Case Heading in Spanish stands out more than in English.
 - Keep the author's variety: don't turn "ustedes" into "vosotros" or Latin American vocabulary into Spain's (or the other way round).
 
 ## Rewriting Spanish

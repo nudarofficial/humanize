@@ -168,7 +168,7 @@ def skill_marker(skill_md_text):
     """The first sentence of the skill's instructions (after the frontmatter). It is not part of the
     description that agents list, so it only appears in a log once the skill's text has been loaded."""
     body = skill_md_text.split('---', 2)[2] if skill_md_text.startswith('---') else skill_md_text
-    first = next(l.strip() for l in body.splitlines() if l.strip())
+    first = next(l.strip() for l in body.splitlines() if l.strip() and not l.startswith('#'))
     return first.split('. ')[0].rstrip('.')
 
 
@@ -237,7 +237,8 @@ def skill_tool_evidence(log, skill, marker, expected_base=None):
     call_id, call_at, text_at, result_at = None, None, None, None
     reads, writes = [], []
     for i, e in enumerate(events):
-        msg = e.get('message') or {}
+        msg = e.get('message')
+        msg = msg if isinstance(msg, dict) else {}  # system events carry plain text here
         content = msg.get('content') if isinstance(msg.get('content'), list) else []
         for o in content:
             if not isinstance(o, dict):

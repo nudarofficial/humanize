@@ -20,6 +20,8 @@
 
 Humanize 是一个免费、开源的 AI 文本人性化工具，以开放的 [Agent Skill](https://agentskills.io/specification) 形式提供：它把 AI 写出来的文字（读起来像 ChatGPT 的那种）改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹按设计可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。目前只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载（见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)，英文）。
 
+宣传腔很重的文字可能会保留：除非你允许弱化，本技能会保留每一处说法。
+
 ## 安装
 
 ```bash
@@ -61,7 +63,7 @@ npx skills add nudarofficial/humanize
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -178,15 +180,17 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 
 维基百科的编辑们反复强调，这份清单是“描述性的，不是规定性的”：每种模式人都会偶尔写到，人和检测工具也都会看错。所以 Humanize 是在掂量信号的轻重，而不是禁用词语。
 
-- 单独出现就很能说明问题：聊天机器人残留（“希望对您有所帮助”）、泄露的引用代码、没填的占位符、编造的来源。
-- 成堆出现才算数：AI 词汇、夸大意义、含糊归因、模板式开头和结尾。单独一个“至关重要”只会被标为“结合语境判断”，而不是直接删掉；同一段文字里出现三个或更多不同的 AI 词汇才算成堆，需要改。
-- 单独看只是弱信号：语法完美、正式文体、单个连接词。中文破折号是正常标点，不算信号。公文本来就该正式，问题在于空话和套话。
+- 强信号：AI 助手的残留语句（“以下是你的草稿：”“作为一个 AI 语言模型”）、泄露的引用代码、没填的占位符、明显伪造的来源。
+- 中等信号：写给读者的结束语（“希望对您有所帮助”）、成堆的 AI 词汇（三个或更多不同的词）、夸大意义、含糊归因、套路化的钩子和结尾。几种不同的信号同时出现，比任何单独一个更有说服力。只出现一两个 AI 词汇是弱信号。
+- 不可靠、不会报告的信号：语法完美、正式文体、单个连接词。中文破折号是正常标点，不算信号。公文本来就该正式，问题在于空话和套话。
 
 检查脚本把结果分成“需要改”和“结合语境判断”两类，所以一段普通的“以下是需要带的材料”不会被当成 AI 文本。
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py draft.txt
 ```
+
+检查改写稿时可以加上 `--original before.txt`：作者原文就有的格式和观点措辞只标为“结合语境判断”，草稿中缺失的链接、数字或程度词也会列出。改写稿也可能保留被标记的说法，因为它承载着作者的观点；问它为什么保留，技能会说明。检查新写的文本时可以加上 `--brief brief.txt`，列出写作要求里没有的数字和链接。繁体中文或没有专门词表的语言可加上 `--neutral`，只报告聊天机器人标记、占位符、列表开头的加粗标签、数字和链接问题。
 
 退出码：0 表示没有问题，1 表示有提示，2 表示文件无法读取，因此也能用在脚本和 CI 里。加上 `--fix-only` 后，只有出现“需要改”的问题才返回 1，只有“结合语境判断”的提示不会让构建失败：
 

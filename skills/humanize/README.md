@@ -15,7 +15,7 @@ Files:
 - references/patterns-zh.md: Simplified Chinese "AI味" patterns and Chinese punctuation norms (editorial list with sources).
 - references/patterns.md: the full pattern catalog, adapted from Wikipedia's Signs of AI writing guide (read 6 December 2026).
 - examples/examples.md: finished rewrites and reviews, in English, Spanish and Chinese.
-- scripts/check_patterns.py: an optional checker that flags AI writing patterns in a draft. Python 3, no dependencies, no network access. Run: python3 scripts/check_patterns.py draft.txt
+- scripts/check_patterns.py: an optional checker that flags AI writing patterns in a draft. Python 3, no dependencies, no network access. Run: python3 scripts/check_patterns.py draft.txt (add --original before.txt to check a rewrite against the text it came from: what the author already had is for review, and lost links, numbers and strength words are listed). Add --neutral for Traditional Chinese or a language without its own list.
 
 Languages: English gets the full Wikipedia-based catalog. Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and marks a single AI-vocabulary word for review too; three or more different ones in a text count as a cluster, which is a hit to fix. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
 

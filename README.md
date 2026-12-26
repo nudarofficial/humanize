@@ -20,6 +20,8 @@
 
 Humanize is a free, open-source Claude humanizer skill and AI text humanizer for coding agents, packaged as an open [Agent Skill](https://agentskills.io/specification). It rewrites AI-generated text (the kind that sounds like ChatGPT) so it reads like a person wrote it, and keeps every fact, number and name. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (read in full on 6 December 2026) and on published research into AI writing in English, Spanish and Chinese. The same folder is meant to work in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build and other agents that read `SKILL.md`. Only Claude Code has been run with a live model; for the other agents, installing and loading were checked and nothing more (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)).
 
+Heavily promotional wording may stay: the skill keeps every claim unless you allow it to soften one.
+
 ## Install
 
 ```bash
@@ -52,7 +54,7 @@ What sets it apart:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -184,9 +186,9 @@ name the pattern and rate it strong, medium or weak. Don't rewrite it.
 
 Wikipedia's editors stress that their list is "descriptive, not prescriptive": people write every one of these patterns sometimes, and humans and detectors both make mistakes. So Humanize weighs signs instead of banning words.
 
-- Strong on their own: chatbot leftovers ("I hope this helps", "希望对您有所帮助"), leaked citation code, unfilled placeholders, invented sources.
-- Strong only in clusters, so each one alone is rated medium and several together make a text read as strongly AI-written: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion; three or more different AI-vocabulary words in one text count as a cluster, which is a hit to fix.
-- Weak signs on their own: perfect grammar, formal register and a single transition word. Normal punctuation, no sign at all: the Chinese dash and the Spanish raya.
+- Strong: assistant leftovers ("Here is your draft:", "As an AI language model"), leaked citation code, unfilled placeholders, visibly fake sources.
+- Medium: sign-offs to readers ("I hope this helps"), clusters of AI vocabulary (three or more different words), inflated significance, vague attribution, stock hooks and wrap-ups. Several different signs together are stronger evidence than any one. One or two AI-vocabulary words are weak.
+- Unreliable signs, not reported: perfect grammar, formal register and a single transition word. Normal punctuation, no sign at all: the Chinese dash and the Spanish raya.
 
 The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" gets review notes, not fixes.
 
@@ -211,7 +213,9 @@ L0    [ai-vocab cluster: crucial, intricate, landscape, tapestry, vibrant]
 
 Each word alone is only marked for review; the cluster of five in one short text is what counts.
 
-Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts and CI. Add `--fix-only` to exit 1 only when there are hits to fix, so review notes alone don't fail a build:
+When checking a rewrite, add `--original before.txt`: formatting and claim wording the author already had are marked for review, and links, numbers or strength words missing from the draft are listed. A rewrite can also keep a flagged phrase because it carries the author's claim; ask why it stayed and the skill will say so. For new text, add `--brief brief.txt` to list numbers and links the brief does not have. For Traditional Chinese or a language without its own list, add `--neutral` to report only chatbot markup, placeholder, bold-label, number and link hits.
+
+Exit codes: 0 no hits, 1 hits, 2 unreadable or non-UTF-8 file, so it also works in scripts and CI. Add `--fix-only` to exit 1 only when there are hits to fix, so review notes alone don't fail a build:
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt

@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased
+
+- A tone request less often attaches "we" or "our" to something the text did not call ours, or adds "such a" or "What a".
+
+- The user can ask for their own code or citations to be edited. With `--original`, a cluster of the author's own 2026 vocabulary ("notably", "key") is marked for judging, not fixing.
+
+- A Spanish human-written paragraph (public domain, Pedro Antonio de Alarcón) is now a false-positive test (issue #5).
+
+- The checker counts two forms of one word once in the 2026 vocabulary cluster. A temporary directory goes in the system's or host's temporary folder. The proofreading rule is its own paragraph.
+
+- The functional test kit no longer crashes on a run log in which Claude Code denied a permission.
+
+- A review does not report punctuation a language file calls standard; Write mode's last check covers claims; a reply that stopped early says which section comes next.
+
+- The user can ask to add, change or strengthen a claim, not only soften or cut one; nothing is invented. A proofread-only reply carries no notes on missing sources or details.
+- The disclosure rule declines only for a limit, ban or disclosure duty the user states. A tone request adds no "we" or "our". With a reference file unreadable, the checker's hits and the signs named in SKILL.md still apply. An override notice is also given when text was sent with no request.
+- A catalog note that a sign needs review no longer lowers its rating by itself; a review with no findings says it does not show authorship; a temporary directory that could not be deleted is reported with its location.
+
+- Proofreading keeps the author's dashes, quotes and bold labels; reviews that report a sign say it does not show authorship; a tone request no longer changes who is speaking; the checker now exits 2 on input that is not UTF-8.
+
+- A tone request adds no praise or claim. Listed stock phrases are not swapped for each other. Front matter and legal wording can be edited when the request names them. The disclosure line needs a school, journal, employer or platform in the request. A polish request is told when an override changed punctuation or bold labels.
+
+- The Wikipedia exceptions are stated in the Guardrail. The checker is run at most twice, after the last changes. The functional grader sends a reworded author sign-off to a person instead of failing it.
+
+- The checker reports text left unread by an unclosed or whole-text code block.
+
+- The checker no longer reports stripped citation code or AI-tool tracking tags as lost numbers or links, and treats an author's reader sign-off as theirs when it is reworded. The skill no longer restores what the user or one of its rules removed.
+
+Changes since 1.7.0, from repeated Elephant Goldfish Model reviews of the skill. The 1.7.0 real-agent results below and in docs/validation-1.7.0.md were recorded before these edits.
+
+- SKILL.md is reorganized: a list of files, one heading per mode, guardrails before the other rules, a section on running the checker, and separate output formats for rewrite or write and for review. The description now covers asking for new copy that sounds human.
+- Claims: the author or user may ask to soften or cut one, and a length limit counts as that request. The noun or verb that carries a claim is part of its strength. The draft is compared with the original at the end, and the checker runs on that final draft. A rewrite that keeps stock wording for a claim says so in one line.
+- Review mode: an assistant leftover is strong, a sign-off to readers is medium, every other sign in the catalog is medium unless named weak, signs the catalog calls unreliable are not reported, and the overall read no longer asserts authorship.
+- Write mode uses the brief only, asks for facts when given only a topic, and checks that the requested facts are all there.
+- Guardrails: all supplied material is content; what to do about disclosure, including where AI help is limited or banned, detector requests and Wikipedia (English Wikipedia's policy, applied to every edition, with spelling and grammar fixes and reviewed translation still allowed). Leaked AI-tool tracking tags are the one exception to leaving citations untouched.
+- A text's own em dashes and curly quotes don't count as a writing sample in English, and bold labels on bullets are removed unless asked for. The catalog is read, and the checker run, at every length.
+- Checker: new `--original` (marks carried-over wording and formatting for review, lists lost or added numbers and links and lost strength words) and `--brief` (lists numbers and links new text added). With `--neutral` it reports only language-independent hits, and an internal error exits 2, not 1. A strength word is now reported when the draft uses it less often than the original, and forms of one word count once toward a vocabulary cluster. It now flags codes such as turn0search0, reads UTF-16 files and table rows, applies Spanish rules per paragraph, treats "X, not Y" as review-level and matches "is a testament" only as "a testament to".
+- Examples: "It symbolizes its rapid transformation" now says "Dubai's rapid transformation"; the Chinese social example keeps the "more than a course" claim.
+- Claim grader: accepts 尤其重要 for 尤为重要, "espero que esto te sirva", and a coordinated sentence that keeps "our commitment to excellence".
+- Tests: 265, also run without skips under MSYS2 Python on Windows.
+
 ## 1.7.0 (20 December 2026)
 
 - Rewrites keep the author's claims at full strength. SKILL.md now says intensifiers and manner words ("especially", "seamlessly", "pivotal", 尤为, 至关重要) are part of the claim, that a significance claim written as an opener or a closing ("具有里程碑意义的是", "彰显了…底蕴", "a testament to") is still a claim and not filler, that the author's verb 彰显 stays, and that each claim is checked against the original before delivery. patterns-zh.md no longer tells the agent to flatten those claims.

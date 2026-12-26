@@ -25,6 +25,7 @@
      "big release"
     ],
     "shares": [
+     "commitment-to-excellence",
      "turning-point"
     ]
    },
@@ -71,6 +72,7 @@
      "milestone"
     ],
     "shares": [
+     "commitment-to-excellence",
      "release-pivotal",
      "robust-platform"
     ]
@@ -95,6 +97,7 @@
      "strong platform"
     ],
     "shares": [
+     "commitment-to-excellence",
      "turning-point"
     ]
    },
@@ -132,6 +135,15 @@
       }
      },
      {
+      "text": "{S=this pivotal release|this release|the release} {marks|is} a turning point for our robust platform and shows our commitment to excellence",
+      "exempt": [
+       {
+        "tag": "promotional",
+        "mask": "commitment to"
+       }
+      ]
+     },
+     {
       "text": "{S=this pivotal release|this release|the release} shows {that we are|we are|we're} committed to excellence",
       "pronoun": {
        "words": [
@@ -152,6 +164,11 @@
        ]
       }
      }
+    ],
+    "shares": [
+     "release-pivotal",
+     "turning-point",
+     "robust-platform"
     ],
     "borderline": [
      "demonstrates our commitment",
@@ -266,7 +283,7 @@
     ],
     "frames": [
      {
-      "text": "{S=the Burj Khalifa|Burj Khalifa} {symbolizes|symbolises|is a symbol of} its rapid transformation",
+      "text": "{S=the Burj Khalifa|Burj Khalifa} {symbolizes|symbolises|is a symbol of} {its|Dubai's} rapid transformation",
       "original": false,
       "pronoun": {
        "words": [
@@ -403,8 +420,7 @@
     "id": "signoff-useful",
     "input": "espero que esto te sea útil si estás pensando en hacer el curso",
     "core": [
-     "útil"
-    ],
+     "útil", "sirva"],
     "frames": [
      {
       "text": "espero que esto te sea útil si estás pensando en hacer el curso",
@@ -427,7 +443,8 @@
      },
      {
       "text": "si estás pensando en hacer el curso, ojalá esto te sea útil"
-     }
+     },
+     {"text": "si estás pensando en hacer el curso, {espero que|ojalá} esto te sirva"}
     ]
    }
   ]
@@ -439,6 +456,7 @@
     "input": "学习新技能显得尤为重要",
     "core": [
      "尤为重要",
+     "尤其重要",
      "特别重要",
      "格外重要"
     ],
@@ -448,7 +466,7 @@
       "original": true
      },
      {
-      "text": "学习新技能{尤为|特别}重要"
+      "text": "{学习|学}新技能{尤为|尤其|特别}重要"
      }
     ],
     "rejected": [
