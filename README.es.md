@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-es-dark.svg">
-  <img src="assets/hero-es-light.svg" width="100%" alt="Humanize reescribe 'Desempeña un papel crucial en el panorama académico' como 'Tiene un peso importante en la vida académica'">
+  <img src="assets/hero-es-light.svg" width="100%" alt="Humanize reescribe 'Desempeña un papel crucial en el panorama académico' como 'Es crucial en el panorama académico'">
 </picture>
 
 [English](README.md) · **Español** · [简体中文](README.zh-CN.md)
