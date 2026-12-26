@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-labelledby="t d" lang="en">
 <title id="t">Humanize</title>
-<desc id="d">Rewrites AI-generated text so it reads like a person wrote it. Every fact stays. Before: It plays a pivotal role in Dubai’s tourism landscape. After: It is a major part of Dubai’s tourism.</desc>
+<desc id="d">Rewrites AI-generated text so it reads like a person wrote it. Every fact stays. Before: It plays a pivotal role in Dubai’s tourism landscape. After: It is pivotal to Dubai’s tourism.</desc>
 <style>
 text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
 .st{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 9s ease-in-out infinite}
@@ -31,8 +31,8 @@ text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
 <g class="bf"><text x="70" y="244" text-anchor="start" font-size="36" fill="#1d1f24" textLength="857" lengthAdjust="spacingAndGlyphs">It plays <tspan class="bad">a pivotal role in Dubai’s tourism landscape</tspan>.</text>
 <path class="st" pathLength="1" d="M70 232 H927" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/></g>
 <text x="70" y="296" text-anchor="start" font-size="15" font-weight="600" letter-spacing="1" fill="#5b6070">AFTER</text>
-<g class="af"><text x="70" y="346" text-anchor="start" font-size="36" fill="#1d1f24" textLength="613" lengthAdjust="spacingAndGlyphs">It is <tspan fill="#15803d" font-weight="600">a major part of Dubai’s tourism</tspan>.</text>
-<path class="ul" pathLength="1" d="M70 362 H683" stroke="#3fae6b" stroke-width="4" stroke-linecap="round"/>
-<rect class="cr" x="691" y="310" width="3" height="42" fill="#1d1f24"/></g>
+<g class="af"><text x="70" y="346" text-anchor="start" font-size="36" fill="#1d1f24" textLength="522" lengthAdjust="spacingAndGlyphs">It is <tspan fill="#15803d" font-weight="600">pivotal to Dubai’s tourism</tspan>.</text>
+<path class="ul" pathLength="1" d="M70 362 H592" stroke="#3fae6b" stroke-width="4" stroke-linecap="round"/>
+<rect class="cr" x="600" y="310" width="3" height="42" fill="#1d1f24"/></g>
 <text x="500" y="432" text-anchor="middle" font-size="17" fill="#5b6070" style="font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">English · Español · 中文</text>
 </svg>

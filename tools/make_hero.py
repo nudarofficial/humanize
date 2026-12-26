@@ -21,18 +21,18 @@ TEXT = {
     'en': dict(rtl=False, tag='Agent Skill', tagline='Rewrites AI-generated text so it reads like a person wrote it. Every fact stays.',
                labels=('Before', 'After'),
                before=('It plays ', 'a pivotal role in Dubai’s tourism landscape', '.'),
-               after=('It is ', 'a major part of Dubai’s tourism', '.')),
+               after=('It is ', 'pivotal to Dubai’s tourism', '.')),
     'es': dict(rtl=False, tag='Agent Skill', tagline='Reescribe textos de IA para que suenen escritos por una persona. Conserva cada dato.',
                labels=('Antes', 'Después'),
                before=('', 'Desempeña un papel crucial en el panorama académico', '.'),
-               after=('', 'Tiene un peso importante en la vida académica', '.')),
+               after=('Es ', 'crucial en el panorama académico', '.')),
     'zh': dict(rtl=False, tag='Agent Skill', tagline='把AI生成的文字改写得像人写的一样，保留每一个事实。',
                labels=('改写前', '改写后'),
                before=('它在高等教育发展进程中', '扮演着举足轻重的角色', '。'),
-               after=('它在高等教育的发展中', '有重要地位', '。')),
+               after=('它在高等教育的发展中', '举足轻重', '。')),
 }
 WIDTHS = {  # natural width at 32px, measured in Chrome
-    'en': (762, 545), 'es': (857, 737), 'zh': (704, 512),
+    'en': (762, 464), 'es': (857, 582), 'zh': (704, 480),
 }
 THEMES = {
     'light': dict(bg='#f6f6f2', card='#ffffff', line='#e2e2da', ink='#1d1f24', mute='#5b6070', bad='#c2410c',

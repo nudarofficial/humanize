@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-labelledby="t d" lang="es">
 <title id="t">Humanize</title>
-<desc id="d">Reescribe textos de IA para que suenen escritos por una persona. Conserva cada dato. Antes: Desempeña un papel crucial en el panorama académico. Después: Tiene un peso importante en la vida académica.</desc>
+<desc id="d">Reescribe textos de IA para que suenen escritos por una persona. Conserva cada dato. Antes: Desempeña un papel crucial en el panorama académico. Después: Es crucial en el panorama académico.</desc>
 <style>
 text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
 .st{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 9s ease-in-out infinite}
@@ -31,8 +31,8 @@ text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
 <g class="bf"><text x="70" y="244" text-anchor="start" font-size="32.1" fill="#f3f4ef" textLength="860" lengthAdjust="spacingAndGlyphs"><tspan class="bad">Desempeña un papel crucial en el panorama académico</tspan>.</text>
 <path class="st" pathLength="1" d="M70 234 H930" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/></g>
 <text x="70" y="296" text-anchor="start" font-size="15" font-weight="600" letter-spacing="1" fill="#a3a8b4">DESPUÉS</text>
-<g class="af"><text x="70" y="346" text-anchor="start" font-size="32.1" fill="#f3f4ef" textLength="739" lengthAdjust="spacingAndGlyphs"><tspan fill="#86efac" font-weight="600">Tiene un peso importante en la vida académica</tspan>.</text>
-<path class="ul" pathLength="1" d="M70 362 H809" stroke="#7ccf9a" stroke-width="4" stroke-linecap="round"/>
-<rect class="cr" x="817" y="313.9" width="3" height="38.1" fill="#f3f4ef"/></g>
+<g class="af"><text x="70" y="346" text-anchor="start" font-size="32.1" fill="#f3f4ef" textLength="584" lengthAdjust="spacingAndGlyphs">Es <tspan fill="#86efac" font-weight="600">crucial en el panorama académico</tspan>.</text>
+<path class="ul" pathLength="1" d="M70 362 H654" stroke="#7ccf9a" stroke-width="4" stroke-linecap="round"/>
+<rect class="cr" x="662" y="313.9" width="3" height="38.1" fill="#f3f4ef"/></g>
 <text x="500" y="432" text-anchor="middle" font-size="17" fill="#a3a8b4" style="font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">English · Español · 中文</text>
 </svg>
