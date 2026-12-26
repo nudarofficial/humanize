@@ -228,7 +228,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 | 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [1.8.0 验证记录](docs/validation-1.8.0.md)（英文） |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) |
-| 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-claude-ai-text-humanizer-from-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
+| 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-claude-humanizer-skill-for-natural-ai-writing) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
 | 安全与隐私 | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 
 ## 主要来源

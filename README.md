@@ -251,7 +251,7 @@ The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the fa
 | Compatibility and test record | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Validation record for 1.8.0](docs/validation-1.8.0.md) |
 | Releases and changes | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Project page | [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) |
-| Also listed on | [Agensi](https://www.agensi.io/skills/humanize-claude-ai-text-humanizer-from-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
+| Also listed on | [Agensi](https://www.agensi.io/skills/humanize-claude-humanizer-skill-for-natural-ai-writing) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
 | Security and privacy | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 
 ## Main sources

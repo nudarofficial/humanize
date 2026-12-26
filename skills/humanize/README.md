@@ -20,6 +20,6 @@ Files:
 Languages: English gets the full Wikipedia-based catalog. Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and marks a single AI-vocabulary word for review too; three or more different ones in a text count as a cluster, which is a hit to fix. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
 
 Source code, tests and issues: https://github.com/nudarofficial/humanize
-Also listed on Agensi: https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs
+Also listed on Agensi: https://www.agensi.io/skills/humanize-claude-humanizer-skill-for-natural-ai-writing
 
 Copyright © 2026 nudarofficial. Skill text and references are licensed CC BY-SA 4.0 (adapted from Wikipedia, CC BY-SA 4.0); the script is MIT. See the LICENSE file in this folder.

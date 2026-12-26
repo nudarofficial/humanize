@@ -24,7 +24,7 @@ import csv, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urlli
 from pathlib import Path
 
 API = 'https://api.github.com'
-AGENSI = 'https://www.agensi.io/skills/humanize-claude-ai-text-humanizer-from-wikipedia-s-ai-signs'
+AGENSI = 'https://www.agensi.io/skills/humanize-claude-humanizer-skill-for-natural-ai-writing'
 SKILLS_SH = 'https://skills.sh/{repo}/humanize'
 MAX_WAIT = 60  # longest rate-limit wait in seconds before giving up on a source
 SOURCES = ['repo', 'releases', 'views', 'clones', 'referrers', 'agensi', 'skills_sh']
