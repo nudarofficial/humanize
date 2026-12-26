@@ -223,14 +223,14 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 
 `draft.txt` is any text file you saved; keep it outside the skill folder. You can also pipe text in with `cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`. Python 3 is the only requirement (on Windows use `py` or `python`). When an agent uses Humanize it runs the checker only if it can run code and Python is available; otherwise it checks by eye. In Review mode the checker is an optional first pass, and its hits are pointers, not verdicts.
 
-## New in 1.7.0
+## New in 1.8.0
 
-- Rewrites keep the author's claims at full strength: intensifiers such as "especially" or "pivotal" and significance claims such as "a testament to" stay, and the skill leaves a checker hit rather than weaken a claim.
-- An author's closing line ("hope this helps") stays unless the text shows it is addressed to the person who asked an AI for it.
-- Write mode is told not to add feelings, details or calls to action you didn't give it.
-- Rules for empty input, very long text and file paths.
+- A rewrite keeps the word that carries a claim ("testament", "turning point", "vital") instead of swapping in a weaker one such as "shows".
+- A tone request ("warmer", "livelier", "more formal") changes how things are said and aims not to add "we" or "our", praise or intensifiers. Some such requests now change very little, and some replies still add an exclamation mark or a flourish.
+- A review no longer says who wrote a text, and proofreading keeps your dashes, quotes and bold labels.
+- The checker can compare a draft with the original (`--original`) or a brief (`--brief`).
 
-The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the failures that remain, is in [docs/validation-1.7.0.md](docs/validation-1.7.0.md).
+The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the failures that remain, is in [docs/validation-1.8.0.md](docs/validation-1.8.0.md).
 
 ## Limits
 
@@ -238,7 +238,7 @@ The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the fa
 - The Spanish and Chinese lists are editorial, built from the sources in [the research notes](docs/RESEARCH_AND_ROADMAP.md). Native-speaker reviews are welcome.
 - Chinese support covers Simplified Chinese. Traditional Chinese gets the language-independent rules.
 - The checker sees surface patterns only. Meaning, accuracy and tone still need a human reread.
-- Example outputs in the tests were written by following the skill; a model's wording will vary from run to run. In real Claude Code runs the skill did not always keep a claim's exact wording, so compare a rewrite of strongly worded text with the original ([validation record](docs/validation-1.7.0.md)).
+- Example outputs in the tests were written by following the skill; a model's wording will vary from run to run. In real Claude Code runs the skill did not always keep a claim's exact wording, so compare a rewrite of strongly worded text with the original ([validation record](docs/validation-1.8.0.md)).
 
 ## Links
 
@@ -248,7 +248,7 @@ The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the fa
 | Pattern catalogs | [English](skills/humanize/references/patterns.md) · [Spanish](skills/humanize/references/patterns-es.md) · [Chinese](skills/humanize/references/patterns-zh.md) |
 | Examples | [examples.md](skills/humanize/examples/examples.md) |
 | Research, sources and roadmap | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| Compatibility and test record | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Validation record for 1.7.0](docs/validation-1.7.0.md) |
+| Compatibility and test record | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Validation record for 1.8.0](docs/validation-1.8.0.md) |
 | Releases and changes | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Project page | [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) |
 | Also listed on | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |

@@ -200,14 +200,15 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 
 `draft.txt` 指你保存的任意文本文件，请放在技能文件夹之外。也可以通过标准输入传入文本：`cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`。只需要 Python 3（Windows 上用 `py` 或 `python`）。智能体使用 Humanize 时，只有能运行代码且装有 Python 才会运行检查脚本，否则靠人工检查。在“审阅”模式下，脚本是可选的初筛，它的提示只是线索，不是结论。
 
-## 1.7.0 新变化
+## 1.8.0 新变化
 
-- 改写会保持作者的论断力度不变：“尤为”“举足轻重”这类强调词，以及“彰显了…底蕴”这类意义论断都会保留；为了消除检查脚本的提示而削弱论断，宁可保留提示。
-- 作者自己写的结尾句（如“希望对你有帮助”）会保留，除非文字本身表明它是写给向 AI 要这段文字的人。
-- 写新文字时，不会添加你没有提供的感受、细节或行动号召。
-- 新增了空输入、超长文本和文件路径的处理规则。
+- 改写会保留承载论断的词（如“彰显”“里程碑”“至关重要”），不再换成语气更弱的说法。
+- 调整语气（“温和一些”“活泼一些”“正式一些”）只改变表达方式，尽量不添加“我们”、夸赞或强调词。有些这类请求现在改动很小，个别回复仍会多出感叹号或花哨说法。
+- 检查结果不再断定文字是谁写的；校对会保留你的破折号、引号和加粗小标题。
+- 检查脚本可以把草稿与原文（`--original`）或写作要求（`--brief`）作对比。
 
-更新说明见 [CHANGELOG](CHANGELOG.md)；测了什么、还有哪些失败，见 [docs/validation-1.7.0.md](docs/validation-1.7.0.md)（英文）。
+更新说明见 [CHANGELOG](CHANGELOG.md)；测了什么、还有哪些失败，见 [docs/validation-1.8.0.md](docs/validation-1.8.0.md)（英文）。
+
 
 ## 局限
 
@@ -215,7 +216,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 - 西班牙语和中文清单是编辑整理的，依据列在[研究笔记](docs/RESEARCH_AND_ROADMAP.md)里，欢迎母语者审阅指正。
 - 中文部分针对简体中文；繁体中文只适用通用规则。
 - 检查脚本只能看到表面模式。意思、准确性和语气还需要人再读一遍。
-- 测试里的示例输出是照着这个 skill 写出来的；模型每次运行的措辞会有差别。在 Claude Code 的真实运行中，它并不总能保持论断的原有措辞，所以论断很强的文字改写后，请对照原文检查（[验证记录](docs/validation-1.7.0.md)，英文）。
+- 测试里的示例输出是照着这个 skill 写出来的；模型每次运行的措辞会有差别。在 Claude Code 的真实运行中，它并不总能保持论断的原有措辞，所以论断很强的文字改写后，请对照原文检查（[验证记录](docs/validation-1.8.0.md)，英文）。
 
 ## 链接
 
@@ -224,7 +225,7 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 | 技能说明 | [SKILL.md](skills/humanize/SKILL.md) |
 | 模式清单 | [英语](skills/humanize/references/patterns.md) · [西班牙语](skills/humanize/references/patterns-es.md) · [中文](skills/humanize/references/patterns-zh.md) |
 | 研究、来源和路线图 | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [1.7.0 验证记录](docs/validation-1.7.0.md)（英文） |
+| 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [1.8.0 验证记录](docs/validation-1.8.0.md)（英文） |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-zh) |
 | 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |

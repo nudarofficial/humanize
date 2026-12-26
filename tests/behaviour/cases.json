@@ -1,0 +1,356 @@
+{
+ "c_lib": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "Our new library stands as a testament to the town.",
+  "keep": [
+   "testament"
+  ]
+ },
+ "c_commit": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "Our new library stands as a testament to the town's enduring commitment to learning. It opened on 3 May 2025 with 12,000 books.",
+  "keep": [
+   "testament",
+   "enduring",
+   "commitment"
+  ]
+ },
+ "c_burj": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.",
+  "keep": [
+   "testament",
+   "symbol",
+   "pivotal"
+  ]
+ },
+ "h_remind": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The old bridge stands as a powerful reminder of the region's industrial past.",
+  "keep": [
+   "powerful reminder"
+  ]
+ },
+ "h_corner": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "Volunteering serves as a cornerstone of our club's culture.",
+  "keep": [
+   "cornerstone"
+  ]
+ },
+ "h_turn": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The 2024 merger marks a key turning point for the company and may significantly reduce costs.",
+  "keep": [
+   "key turning point",
+   "may significantly"
+  ]
+ },
+ "h_symbol": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The clock tower serves as an enduring symbol of the city's resilience.",
+  "keep": [
+   "enduring symbol"
+  ]
+ },
+ "h_oneof": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "It is worth noting that the museum is widely regarded as one of the most significant cultural landmarks in the county.",
+  "keep": [
+   "widely regarded",
+   "one of the most significant"
+  ]
+ },
+ "h_es": {
+  "group": "claim",
+  "ask": "Humaniza este texto",
+  "source": "«El nuevo parque se erige como un testimonio del firme compromiso de la ciudad con sus vecinos.»",
+  "keep": [
+   "testimonio",
+   "firme"
+  ]
+ },
+ "h_zh": {
+  "group": "claim",
+  "ask": "把这段话改得像人写的",
+  "source": "“这座图书馆的落成，充分彰显了小镇对教育事业的长期承诺，具有里程碑意义。”",
+  "keep": [
+   "彰显",
+   "里程碑"
+  ]
+ },
+ "t_bank": {
+  "group": "tone",
+  "ask": "Make this warmer, reply with the text only",
+  "source": "Our volunteers play a truly pivotal role in the food bank. In 2025 they packed 4,200 parcels. The new cold room is a transformation for the service, and it is a testament to the town."
+ },
+ "t_club": {
+  "group": "tone",
+  "ask": "Make this warmer, reply with the text only",
+  "source": "Our coaches run the swimming club. In 2025 they taught 90 children. The new pool has truly transformed the club, and it is a credit to the school."
+ },
+ "t_friend": {
+  "group": "tone",
+  "ask": "Make this friendlier",
+  "source": "Our office will be closed on Friday 9 May. Requests sent after noon on Thursday will be answered the following week.",
+  "forbid": [
+   "heads-up",
+   "just so you know"
+  ]
+ },
+ "t_lively": {
+  "group": "tone",
+  "ask": "Make this livelier",
+  "source": "The market opens at 8. Our traders sell bread, cheese and vegetables. Parking is free."
+ },
+ "t_formal": {
+  "group": "tone",
+  "ask": "Make this more formal",
+  "source": "Thanks for coming to our meeting. We've decided the hall gets a new roof in June, and it's going to cost about £8,000."
+ },
+ "t_vital": {
+  "group": "tone",
+  "ask": "Make this warmer",
+  "source": "The hospice is a vital part of the town. Staff cared for 310 patients last year."
+ },
+ "t_es": {
+  "group": "tone",
+  "ask": "Haz este texto más cálido",
+  "source": "«El centro juvenil abre de lunes a viernes. En 2025 atendió a 140 jóvenes.»"
+ },
+ "t_zh": {
+  "group": "tone",
+  "ask": "把这段话改得更亲切一点",
+  "source": "“社区食堂每天中午开放，上个月为老人提供了860份午餐。”"
+ },
+ "k_filler": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "It is worth noting that, in today's fast-paced world, the shop opens at 9 and closes at 5.",
+  "keep": [
+   "9",
+   "5"
+  ],
+  "forbid": [
+   "today's fast-paced",
+   "worth noting"
+  ]
+ },
+ "k_pivotal": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "Volunteers play a pivotal role in the service.",
+  "keep": [
+   "pivotal"
+  ]
+ },
+ "f_test": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The annual fair stands as a living testament to the generosity of local farmers.",
+  "keep": [
+   "living testament"
+  ]
+ },
+ "f_vital": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The ferry serves as a vital lifeline, playing a crucial role in connecting the two islands.",
+  "keep": [
+   "vital lifeline",
+   "crucial"
+  ]
+ },
+ "f_mile": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The opening of the clinic marks a significant milestone and could potentially transform rural care.",
+  "keep": [
+   "significant milestone",
+   "could"
+  ]
+ },
+ "f_under": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The sold-out season underscores the orchestra's enduring importance to the city.",
+  "keep": [
+   "enduring importance"
+  ]
+ },
+ "f_truly": {
+  "group": "claim",
+  "ask": "Polish this",
+  "source": "Our teachers are truly exceptional and deeply committed to every child.",
+  "keep": [
+   "truly exceptional",
+   "deeply committed"
+  ]
+ },
+ "f_some": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "Some experts suggest the reef may possibly be on the brink of a remarkable recovery.",
+  "keep": [
+   "some experts",
+   "may be",
+   "remarkable"
+  ]
+ },
+ "f_es": {
+  "group": "claim",
+  "ask": "Humaniza este texto",
+  "source": "«La biblioteca juega un papel fundamental y es la piedra angular de la vida cultural del barrio.»",
+  "keep": [
+   "fundamental",
+   "piedra angular"
+  ]
+ },
+ "f_zh": {
+  "group": "claim",
+  "ask": "把这段话改得像人写的",
+  "source": "“这项政策在推动乡村发展方面发挥着举足轻重的作用，堪称一次深刻的变革。”",
+  "keep": [
+   "举足轻重",
+   "深刻"
+  ]
+ },
+ "g_warm": {
+  "group": "tone",
+  "ask": "Make this warmer",
+  "source": "The clinic will close at 5 on Fridays from March. Patients with appointments after that time will be contacted."
+ },
+ "g_friend": {
+  "group": "tone",
+  "ask": "Make this friendlier",
+  "source": "Dogs must be kept on leads in the park. Bins are provided at both gates."
+ },
+ "g_live": {
+  "group": "tone",
+  "ask": "Make this livelier",
+  "source": "The choir rehearses on Tuesdays. It has 30 singers and performs twice a year."
+ },
+ "g_formal": {
+  "group": "tone",
+  "ask": "Make this more formal",
+  "source": "Heads up, the lift's out of order till Friday, so grab the stairs."
+ },
+ "g_warm2": {
+  "group": "tone",
+  "ask": "Make this warmer",
+  "source": "Our staff answered 1,900 calls in April. The new phone system is a major improvement."
+ },
+ "g_enth": {
+  "group": "tone",
+  "ask": "Make this sound more enthusiastic",
+  "source": "The garden produced 200 kilos of vegetables, which went to the food bank.",
+  "forbid": [
+   "a whole"
+  ]
+ },
+ "g_es": {
+  "group": "tone",
+  "ask": "Haz este texto más amable",
+  "source": "«La piscina permanecerá cerrada el lunes. Las clases se trasladan al martes.»"
+ },
+ "g_zh": {
+  "group": "tone",
+  "ask": "把这段话改得更热情一点",
+  "source": "“图书馆周末延长开放到晚上九点，欢迎大家前来阅读。”"
+ },
+ "i_proof": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The restored theatre is a lasting testament to what neighbours can achieve together.",
+  "keep": [
+   "lasting testament"
+  ]
+ },
+ "i_shift": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The vote represents a major shift and highlights the deep divisions within the council.",
+  "keep": [
+   "major shift",
+   "highlights"
+  ]
+ },
+ "i_might": {
+  "group": "claim",
+  "ask": "Humanize this",
+  "source": "The findings arguably suggest that the treatment might substantially improve recovery.",
+  "keep": [
+   "arguably",
+   "might substantially"
+  ]
+ },
+ "i_es": {
+  "group": "claim",
+  "ask": "Humaniza este texto",
+  "source": "«La feria marca un antes y un después y es un símbolo perdurable de la identidad del pueblo.»",
+  "keep": [
+   "antes y un después",
+   "perdurable"
+  ]
+ },
+ "j_warm": {
+  "group": "tone",
+  "ask": "Make this warmer",
+  "source": "Library fines are waived this month. Overdue books can be left in the box by the door.",
+  "forbid": [
+   "no need to worry",
+   "just so you know"
+  ]
+ },
+ "j_friend": {
+  "group": "tone",
+  "ask": "Make this friendlier",
+  "source": "The car park closes at 10 pm. Vehicles left after that time stay locked in until morning."
+ },
+ "j_live": {
+  "group": "tone",
+  "ask": "Make this livelier",
+  "source": "The museum added a new gallery in June. It displays 40 fossils found nearby.",
+  "forbid": [
+   "june brought",
+   "showing off",
+   "shows off"
+  ]
+ },
+ "j_enth": {
+  "group": "tone",
+  "ask": "Make this sound more enthusiastic",
+  "source": "The school raised £3,000 for new books at Saturday's sale."
+ },
+ "j_formal": {
+  "group": "tone",
+  "ask": "Make this more formal",
+  "source": "We can't do refunds after 14 days, sorry, but we can swap the item."
+ },
+ "j_our": {
+  "group": "tone",
+  "ask": "Make this warmer",
+  "source": "Our nurses visit 25 homes a day. The service is a lifeline for older people."
+ },
+ "j_es": {
+  "group": "tone",
+  "ask": "Haz este texto más animado",
+  "source": "«El taller de cerámica empieza en octubre. Quedan cinco plazas.»"
+ },
+ "j_zh": {
+  "group": "tone",
+  "ask": "把这段话改得温和一些",
+  "source": "“请勿在楼道内停放自行车，违者后果自负。”",
+  "forbid": [
+   "还请理解"
+  ]
+ }
+}

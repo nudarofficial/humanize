@@ -5,7 +5,7 @@
 # --neutral: for languages without their own list; only chatbot markup, placeholder, bold-label bullet, number and
 # link hits are reported.
 # --original: formatting, claim wording and reader sign-offs the author already had are review-level, and links, numbers or strength
-# words the draft lost, and numbers or links it added, are listed.
+# words the draft lost, numbers or links it added, and added speaker words, intensifiers, "!" or "?" are listed.
 # --brief: for new text; numbers and links the brief does not have are listed.
 # Exit codes: 0 no hits, 1 hits found, 2 the check did not run (unreadable or non-UTF-8 input, or an internal error).
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
@@ -455,7 +455,10 @@ CLAIM_TAGS = ('significance', 'promotional', 'ing-tail', 'parallelism', 'weasel'
 META_ASIDES = ('important to note', 'worth noting', 'worth mentioning', 'it should be noted')
 STRENGTH = ('especially', 'particularly', 'seamlessly', 'pivotal', 'crucial', 'vital', 'essential', 'truly', 'deeply',
             'significantly', 'remarkably', 'testament', 'cornerstone', 'game-changer', 'game-changing', 'especialmente', 'fundamental',
-            'clave', 'piedra angular', 'transformation', '变革', '尤为', '尤其', '至关重要', '举足轻重')
+            'clave', 'piedra angular', 'transformation', 'reminder', 'symbol', 'enduring', 'testimonio', '彰显', '里程碑', '变革', '尤为', '尤其', '至关重要', '举足轻重')
+# Words that change who is speaking or add emphasis or praise. A tone request must not bring them in.
+ADDED = ('we', 'our', 'us', 'you', 'your', 'here', 'very', 'really', 'truly', 'incredibly', 'wonderful', 'amazing', 'fantastic', 'real', 'proud',
+         'thrilled', 'excited', 'all', 'what a', 'such a', 'nuestro', 'nuestra', 'nuestros', 'nuestras', '我们', '您', 'a whole', '!', '！', '?', '？')
 # Sign-offs an author may write to their own readers. With --original, a kept one is review-level; wording that
 # only an assistant writes ("Certainly!", "as an AI") stays a hit to fix.
 CHATBOT_TAGS = ('chatbot', 'es-chatbot', 'zh-chatbot')
@@ -567,7 +570,17 @@ def compare(found, draft, original):
         # Han text has no spaces, so Chinese words are matched as substrings.
         match = has if word.isascii() or word[0].isalpha() and ord(word[0]) < 0x3000 else str.__contains__
         if match(original.lower(), word) and uses(draft, word) < uses(original, word):
-            out.append((0, 'strength word used less than in the original (review: was a claim weakened?)', word))
+            out.append((0, 'strength word used less than in the original (review: was a claim weakened? put it back unless the user asked for the change)', word))
+    before, after = original.lower(), draft.lower()
+    if 'thank' in before:
+        # "Thank you" is the formal wording of "thanks", not new direct address.
+        after = after.replace('thank you', 'thanks')
+    for word in ADDED:
+        count = str.count if word in ('!', '！', '?', '？', '您', '我们') else uses
+        had = count(before, word)
+        # A "we" or "us" the text already had may be repeated when a sentence is recast.
+        if count(after, word) > had and not (had and word in ('we', 'us', '我们')):
+            out.append((0, 'added wording (review: delete it unless the user asked for it)', word))
     return out
 
 

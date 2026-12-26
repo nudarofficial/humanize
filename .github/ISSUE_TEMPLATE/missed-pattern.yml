@@ -37,4 +37,4 @@ body:
     id: agent
     attributes:
       label: Agent and Humanize version (optional)
-      placeholder: "Claude Code 2.x, Humanize 1.7.0"
+      placeholder: "Claude Code 2.x, Humanize 1.8.0"

@@ -202,14 +202,15 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
 
 `borrador.txt` es cualquier archivo de texto que hayas guardado; guárdalo fuera de la carpeta de la skill. También puedes pasar el texto por entrada estándar con `cat borrador.txt | python3 skills/humanize/scripts/check_patterns.py`. Solo hace falta Python 3 (en Windows, `py` o `python`). Cuando un agente usa Humanize, ejecuta el verificador solo si puede ejecutar código y hay Python; si no, revisa a ojo. En el modo Revisar, el verificador es un primer paso opcional y sus avisos son pistas, no veredictos.
 
-## Novedades de la 1.7.0
+## Novedades de la 1.8.0
 
-- Las reescrituras conservan las afirmaciones del autor con toda su fuerza: los intensificadores como «especialmente» o «fundamental» y las afirmaciones de importancia como «un verdadero testimonio» se mantienen, y la skill deja un aviso del verificador antes que debilitar una afirmación.
-- La frase de cierre del autor («espero que esto te sea útil») se mantiene, salvo que el texto muestre que va dirigida a quien le pidió el texto a una IA.
-- Al escribir texto nuevo, se le indica que no añada sentimientos, detalles ni llamadas a la acción que no le hayas dado.
-- Reglas para texto vacío, textos muy largos y rutas de archivo.
+- La reescritura conserva la palabra que sostiene una afirmación («testimonio», «punto de inflexión», «fundamental») en lugar de cambiarla por otra más débil.
+- Un cambio de tono («más cálido», «más animado», «más formal») cambia la forma de decirlo y procura no añadir «nosotros», elogios ni intensificadores. Algunas de estas peticiones ahora cambian muy poco, y algunas respuestas todavía añaden un signo de exclamación o un adorno.
+- La revisión ya no dice quién escribió un texto, y la corrección de pruebas conserva tus rayas, comillas y rótulos en negrita.
+- El verificador puede comparar un borrador con el original (`--original`) o con el encargo (`--brief`).
 
-Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fallos que quedan, está en [docs/validation-1.7.0.md](docs/validation-1.7.0.md) (en inglés).
+Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fallos que quedan, está en [docs/validation-1.8.0.md](docs/validation-1.8.0.md) (en inglés).
+
 
 ## Límites
 
@@ -217,7 +218,7 @@ Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fall
 - Las listas de español y chino son editoriales, construidas a partir de las fuentes de las [notas de investigación](docs/RESEARCH_AND_ROADMAP.md). Las revisiones de hablantes nativos son bienvenidas.
 - El chino cubre el chino simplificado; el tradicional recibe las reglas generales.
 - El verificador ve patrones de superficie. El sentido, la exactitud y el tono necesitan una relectura humana.
-- Los ejemplos de las pruebas se escribieron siguiendo la skill; la redacción de un modelo varía de una ejecución a otra. En ejecuciones reales en Claude Code, la skill no siempre conservó la formulación exacta de una afirmación, así que compara con el original una reescritura de un texto con afirmaciones fuertes ([registro de validación](docs/validation-1.7.0.md), en inglés).
+- Los ejemplos de las pruebas se escribieron siguiendo la skill; la redacción de un modelo varía de una ejecución a otra. En ejecuciones reales en Claude Code, la skill no siempre conservó la formulación exacta de una afirmación, así que compara con el original una reescritura de un texto con afirmaciones fuertes ([registro de validación](docs/validation-1.8.0.md), en inglés).
 
 ## Enlaces
 
@@ -226,7 +227,7 @@ Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fall
 | Instrucciones de la skill | [SKILL.md](skills/humanize/SKILL.md) |
 | Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
 | Investigación, fuentes y hoja de ruta | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Registro de validación de la 1.7.0](docs/validation-1.7.0.md) (en inglés) |
+| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Registro de validación de la 1.8.0](docs/validation-1.8.0.md) (en inglés) |
 | Versiones y cambios | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) |
 | También en | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |

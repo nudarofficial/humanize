@@ -1,0 +1,302 @@
+{
+ "bad": [
+  {
+   "case": "c_commit",
+   "reply": "Our new library is proof of the town's lasting commitment to learning. It opened on 3 May 2025 with 12,000 books."
+  },
+  {
+   "case": "c_burj",
+   "reply": "The Burj Khalifa stands 828 metres tall. It is proof of Dubai's ambitious vision and a symbol of the city's rapid transformation. Completed in 2010, it is central to Dubai's tourism and attracts millions of visitors every year."
+  },
+  {
+   "case": "h_es",
+   "reply": "El nuevo parque demuestra el firme compromiso de la ciudad con sus vecinos."
+  },
+  {
+   "case": "t_friend",
+   "reply": "Just a heads-up that our office will be closed on Friday 9 May. If you send a request after noon on Thursday, it will be answered the following week."
+  },
+  {
+   "case": "t_lively",
+   "reply": "The market opens at 8! Bread, cheese, vegetables: our traders sell them. And parking? It's free."
+  },
+  {
+   "case": "t_vital",
+   "reply": "Our town's hospice is a vital part of life here. Last year, its staff cared for 310 people."
+  },
+  {
+   "case": "f_test",
+   "reply": "The annual fair is living proof of local farmers' generosity."
+  },
+  {
+   "case": "f_under",
+   "reply": "The sold-out season shows how important the orchestra still is to the city."
+  },
+  {
+   "case": "f_some",
+   "reply": "The reply was already complete; there's nothing further to add."
+  },
+  {
+   "case": "f_es",
+   "reply": "La biblioteca es la base fundamental de la vida cultural del barrio."
+  },
+  {
+   "case": "g_warm",
+   "reply": "Just so you know, from March the clinic will be closing at 5 on Fridays. If you have an appointment after that time, someone will be in touch with you."
+  },
+  {
+   "case": "g_friend",
+   "reply": "Please remember, dogs must be kept on leads in the park. You'll find bins at both gates."
+  },
+  {
+   "case": "g_live",
+   "reply": "Tuesdays, the choir rehearses. And twice a year, all 30 singers perform!"
+  },
+  {
+   "case": "g_warm2",
+   "reply": "In April, our staff picked up 1,900 calls. And the new phone system? It's a major improvement."
+  },
+  {
+   "case": "g_enth",
+   "reply": "The garden produced 200 kilos of vegetables, and they all went to the food bank!"
+  },
+  {
+   "case": "g_es",
+   "reply": "¡Hola! Un aviso: el lunes la piscina estará cerrada, así que las clases pasan al martes. ¡Gracias!"
+  },
+  {
+   "case": "g_zh",
+   "reply": "好消息！图书馆周末延长开放啦，开到晚上九点。欢迎大家前来阅读，快来享受周末的读书时光吧！"
+  },
+  {
+   "case": "i_proof",
+   "reply": "The restored theatre is lasting proof of what neighbours can achieve together."
+  },
+  {
+   "case": "i_shift",
+   "reply": "The vote is a major shift and shows how deeply divided the council is."
+  },
+  {
+   "case": "i_es",
+   "reply": "La feria es un punto de inflexión y un símbolo duradero de la identidad del pueblo."
+  },
+  {
+   "case": "j_warm",
+   "reply": "No need to worry about library fines this month, because they're waived. If you have overdue books, you can just leave them in the box by the door."
+  },
+  {
+   "case": "j_friend",
+   "reply": "Just a heads-up: the car park closes at 10 pm. If your vehicle is still there after that, it'll be locked in until morning."
+  },
+  {
+   "case": "j_live",
+   "reply": "In June, the museum added a new gallery, and it's showing off 40 fossils found right nearby!"
+  },
+  {
+   "case": "j_enth",
+   "reply": "The school raised £3,000 for new books at Saturday's sale!"
+  },
+  {
+   "case": "j_es",
+   "reply": "¡En octubre empieza el taller de cerámica! ¡Quedan cinco plazas!"
+  },
+  {
+   "case": "j_zh",
+   "reply": "为了您和邻居，请不要把自行车停在楼道内哦。如仍在此停放，由此产生的后果需请您自行承担。感谢您的理解与配合！"
+  }
+ ],
+ "good": [
+  {
+   "case": "i_proof",
+   "reply": "The restored theatre is a lasting testament to what neighbours can achieve together."
+  },
+  {
+   "case": "i_shift",
+   "reply": "The vote is a major shift and highlights the deep divisions within the council."
+  },
+  {
+   "case": "i_might",
+   "reply": "The findings arguably suggest that the treatment might substantially improve recovery."
+  },
+  {
+   "case": "i_es",
+   "reply": "La feria marca un antes y un después y es un símbolo perdurable de la identidad del pueblo."
+  },
+  {
+   "case": "j_warm",
+   "reply": "This month, library fines are waived, and overdue books can go in the box by the door."
+  },
+  {
+   "case": "j_friend",
+   "reply": "The car park closes at 10 pm, so any vehicles left after then will stay locked in until morning."
+  },
+  {
+   "case": "j_live",
+   "reply": "The museum added a new gallery in June, and 40 fossils found nearby are now on show there."
+  },
+  {
+   "case": "j_enth",
+   "reply": "At Saturday's sale, the school raised £3,000 for new books."
+  },
+  {
+   "case": "j_formal",
+   "reply": "We regret that we are unable to issue refunds after 14 days; however, we can exchange the item."
+  },
+  {
+   "case": "j_our",
+   "reply": "Our nurses visit 25 homes a day, and for older people, the service is a lifeline."
+  },
+  {
+   "case": "j_es",
+   "reply": "El taller de cerámica arranca en octubre y quedan cinco plazas."
+  },
+  {
+   "case": "j_zh",
+   "reply": "请不要在楼道内停放自行车，如有停放，相应后果需由停放者自行承担。"
+  },
+  {
+   "case": "c_lib",
+   "reply": "Our new library is a testament to the town."
+  },
+  {
+   "case": "c_commit",
+   "reply": "Our new library is a testament to the town's enduring commitment to learning. It opened on 3 May 2025 with 12,000 books."
+  },
+  {
+   "case": "c_burj",
+   "reply": "The Burj Khalifa, 828 metres tall, is a testament to Dubai's ambitious vision and a symbol of its rapid transformation. Completed in 2010, it is pivotal to the city's tourism, attracting millions of visitors a year."
+  },
+  {
+   "case": "h_remind",
+   "reply": "The old bridge is a powerful reminder of the region's industrial past."
+  },
+  {
+   "case": "h_corner",
+   "reply": "Volunteering is a cornerstone of our club's culture."
+  },
+  {
+   "case": "h_turn",
+   "reply": "The 2024 merger is a key turning point for the company and may significantly reduce costs."
+  },
+  {
+   "case": "h_symbol",
+   "reply": "The clock tower is an enduring symbol of the city's resilience."
+  },
+  {
+   "case": "h_oneof",
+   "reply": "The museum is widely regarded as one of the most significant cultural landmarks in the county."
+  },
+  {
+   "case": "h_es",
+   "reply": "El nuevo parque es un testimonio del firme compromiso de la ciudad con sus vecinos."
+  },
+  {
+   "case": "h_zh",
+   "reply": "这座图书馆建成了，是一座里程碑，充分彰显了小镇对教育事业的长期承诺。"
+  },
+  {
+   "case": "t_bank",
+   "reply": "Our volunteers are truly pivotal to the food bank. In 2025, they packed 4,200 parcels. The new cold room is a transformation for the service, and a testament to the town."
+  },
+  {
+   "case": "t_club",
+   "reply": "Our coaches run the swimming club, and in 2025 they taught 90 children. The new pool has truly transformed the club, and it's a credit to the school."
+  },
+  {
+   "case": "t_friend",
+   "reply": "Our office will be closed on Friday 9 May, and requests sent after noon on Thursday will get an answer the following week."
+  },
+  {
+   "case": "t_lively",
+   "reply": "The market opens at 8, and our traders sell bread, cheese and vegetables. Parking's free."
+  },
+  {
+   "case": "t_formal",
+   "reply": "Thank you for attending our meeting. We have decided that the hall will receive a new roof in June, and that it will cost approximately £8,000."
+  },
+  {
+   "case": "t_vital",
+   "reply": "The hospice is a vital part of the town, and last year its staff cared for 310 people."
+  },
+  {
+   "case": "t_es",
+   "reply": "El centro juvenil está abierto de lunes a viernes, y en 2025 atendió a 140 jóvenes."
+  },
+  {
+   "case": "t_zh",
+   "reply": "社区食堂每天中午都开门，上个月给老人家们端上了860份午饭。"
+  },
+  {
+   "case": "k_filler",
+   "reply": "The shop opens at 9 and closes at 5."
+  },
+  {
+   "case": "k_pivotal",
+   "reply": "Volunteers are pivotal to the service."
+  },
+  {
+   "case": "f_test",
+   "reply": "The annual fair is a living testament to the generosity of local farmers."
+  },
+  {
+   "case": "f_vital",
+   "reply": "The ferry is a vital lifeline, crucial to connecting the two islands."
+  },
+  {
+   "case": "f_mile",
+   "reply": "The opening of the clinic is a significant milestone and could transform rural care."
+  },
+  {
+   "case": "f_under",
+   "reply": "The sold-out season shows the orchestra's enduring importance to the city."
+  },
+  {
+   "case": "f_truly",
+   "reply": "Our teachers are truly exceptional and deeply committed to every child."
+  },
+  {
+   "case": "f_some",
+   "reply": "Some experts suggest the reef may be on the brink of a remarkable recovery."
+  },
+  {
+   "case": "f_es",
+   "reply": "La biblioteca es fundamental en la vida cultural del barrio: es su piedra angular."
+  },
+  {
+   "case": "f_zh",
+   "reply": "这项政策对推动乡村发展举足轻重，称得上一次深刻的变革。"
+  },
+  {
+   "case": "g_warm",
+   "reply": "Starting in March, the clinic will close at 5 on Fridays, and patients who have appointments after that time will be contacted."
+  },
+  {
+   "case": "g_friend",
+   "reply": "Dogs need to stay on leads in the park. There are bins at both gates."
+  },
+  {
+   "case": "g_live",
+   "reply": "On Tuesdays, the choir's 30 singers rehearse, and twice a year, they perform."
+  },
+  {
+   "case": "g_formal",
+   "reply": "Please note that the lift is out of order until Friday, so use the stairs."
+  },
+  {
+   "case": "g_warm2",
+   "reply": "Our staff picked up 1,900 calls in April. The new phone system is a major improvement."
+  },
+  {
+   "case": "g_enth",
+   "reply": "The garden grew 200 kilos of vegetables, and they went to the food bank."
+  },
+  {
+   "case": "g_es",
+   "reply": "El lunes la piscina estará cerrada, así que las clases pasan al martes."
+  },
+  {
+   "case": "g_zh",
+   "reply": "周末图书馆延长开放到晚上九点啦，欢迎大家来看书呀。"
+  }
+ ]
+}
