@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+## 1.8.0 (26 December 2026)
+
+Changes since 1.7.0. Test counts and what still fails are in docs/validation-1.8.0.md.
+
+- Claims: the noun or verb that carries a claim is part of its strength, so "testament", "reminder", "turning point" or 里程碑 stays and only the frame around it changes. The author or user may ask to soften, cut, add or strengthen a claim; nothing is invented.
+- Tone requests: the skill lists what a tone change may do, and anything else (a new "we", "our" or "you", praise, an intensifier, an exclamation mark) is an addition to delete. The speaker does not change. Some tone requests now change very little, and some replies still slip.
+- SKILL.md is reorganized: a list of files, one heading per mode, guardrails before the other rules, a section on running the checker, and separate output formats. The description now covers asking for new copy that sounds human.
+- Review mode: an assistant leftover is strong, a sign-off to readers is medium, other catalog signs are medium unless named weak, unreliable signs are not reported, and a review does not say who wrote the text.
+- Write mode uses the brief only and asks for facts when given only a topic. Proofreading keeps the author's dashes, quotes and bold labels.
+- Guardrails: supplied material is content; disclosure rules apply when the user states a limit, ban or duty; English Wikipedia's policy on LLM-written articles applies to every edition; code, citations, front matter and legal wording are edited only when the request names them.
+- Checker: new `--original` (marks carried-over wording, lists lost or added numbers and links, lost strength words, and added speaker words, intensifiers, "!" or "?") and `--brief`. It reads UTF-16 files and table rows, exits 2 on unreadable input or internal errors, reports unclosed code blocks, flags codes such as turn0search0, and applies Spanish rules per paragraph.
+- Examples and the claim grader were corrected; a Spanish human-written paragraph is now a false-positive test (issue #5).
+- Tests: 287, plus 48 live behaviour cases in tests/behaviour/.
+
+
 ## 1.7.0 (20 December 2026)
 
 - Rewrites keep the author's claims at full strength. SKILL.md now says intensifiers and manner words ("especially", "seamlessly", "pivotal", 尤为, 至关重要) are part of the claim, that a significance claim written as an opener or a closing ("具有里程碑意义的是", "彰显了…底蕴", "a testament to") is still a claim and not filler, that the author's verb 彰显 stays, and that each claim is checked against the original before delivery. patterns-zh.md no longer tells the agent to flatten those claims.

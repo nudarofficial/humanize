@@ -20,6 +20,8 @@
 
 Humanize es un humanizador de texto con IA, gratuito y de código abierto, empaquetado como una [Agent Skill](https://agentskills.io/specification) abierta. Reescribe el texto generado por IA (el que suena a ChatGPT) para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta está pensada para funcionar en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`. Solo se ha ejecutado con un modelo real en Claude Code; en los demás agentes solo se comprobaron la instalación y la carga (consulta [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), en inglés).
 
+El texto muy promocional puede quedarse: la skill conserva cada afirmación salvo que permitas suavizarla.
+
 ## Instalación
 
 ```bash
@@ -61,7 +63,7 @@ Lo que lo distingue:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -180,15 +182,17 @@ di qué patrón sigue y si la señal es fuerte, media o débil. No lo reescribas
 
 Los editores de Wikipedia insisten en que su lista "describe, no prescribe": cualquier persona escribe alguno de estos patrones de vez en cuando, y tanto las personas como los detectores se equivocan. Por eso Humanize pondera las señales en lugar de prohibir palabras.
 
-- Fuertes por sí solas: restos de chatbot ("espero que esto te sea útil"), código de citas filtrado, marcadores sin rellenar, fuentes inventadas.
-- Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar; tres o más palabras distintas de vocabulario de IA en un mismo texto cuentan como un grupo, y ese grupo sí hay que corregir.
-- Señales débiles por sí solas: una gramática perfecta, un registro formal y un conector aislado. Puntuación normal, no es señal: la raya en un diálogo.
+- Fuertes: restos de un asistente («Aquí tienes tu borrador:», «como modelo de lenguaje»), código de citas filtrado, marcadores sin rellenar, fuentes visiblemente falsas.
+- Medias: despedidas a los lectores («espero que esto te sea útil»), grupos de vocabulario de IA (tres o más palabras distintas), importancia inflada, atribuciones vagas, ganchos y cierres de plantilla. Varias señales distintas juntas pesan más que una sola. Una o dos palabras del vocabulario de IA son una señal débil.
+- Señales poco fiables, que no se reportan: una gramática perfecta, un registro formal y un conector aislado. Puntuación normal, no es señal: la raya en un diálogo.
 
 El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" recibe notas para revisar, no correcciones.
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py borrador.txt
 ```
+
+Al revisar una reescritura, añade `--original antes.txt`: el formato y las afirmaciones que el autor ya tenía quedan para revisar, y se listan los enlaces, cifras o intensificadores que falten en el borrador. Una reescritura también puede conservar una frase marcada porque lleva una afirmación del autor; si preguntas por qué se quedó, la skill te lo dice. Para texto nuevo, añade `--brief encargo.txt` y se listan las cifras y los enlaces que el encargo no tiene. Para chino tradicional u otro idioma sin lista propia, `--neutral` muestra solo marcas de chatbot, marcadores sin rellenar, etiquetas en negrita al inicio de viñetas, cifras y enlaces.
 
 Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve también en scripts y en CI. Con `--fix-only` solo devuelve 1 si hay avisos para corregir, así las notas para revisar no hacen fallar un build:
 
@@ -198,14 +202,15 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
 
 `borrador.txt` es cualquier archivo de texto que hayas guardado; guárdalo fuera de la carpeta de la skill. También puedes pasar el texto por entrada estándar con `cat borrador.txt | python3 skills/humanize/scripts/check_patterns.py`. Solo hace falta Python 3 (en Windows, `py` o `python`). Cuando un agente usa Humanize, ejecuta el verificador solo si puede ejecutar código y hay Python; si no, revisa a ojo. En el modo Revisar, el verificador es un primer paso opcional y sus avisos son pistas, no veredictos.
 
-## Novedades de la 1.7.0
+## Novedades de la 1.8.0
 
-- Las reescrituras conservan las afirmaciones del autor con toda su fuerza: los intensificadores como «especialmente» o «fundamental» y las afirmaciones de importancia como «un verdadero testimonio» se mantienen, y la skill deja un aviso del verificador antes que debilitar una afirmación.
-- La frase de cierre del autor («espero que esto te sea útil») se mantiene, salvo que el texto muestre que va dirigida a quien le pidió el texto a una IA.
-- Al escribir texto nuevo, se le indica que no añada sentimientos, detalles ni llamadas a la acción que no le hayas dado.
-- Reglas para texto vacío, textos muy largos y rutas de archivo.
+- La reescritura conserva la palabra que sostiene una afirmación («testimonio», «punto de inflexión», «fundamental») en lugar de cambiarla por otra más débil.
+- Un cambio de tono («más cálido», «más animado», «más formal») cambia la forma de decirlo y procura no añadir «nosotros», elogios ni intensificadores. Algunas de estas peticiones ahora cambian muy poco, y algunas respuestas todavía añaden un signo de exclamación o un adorno.
+- La revisión ya no dice quién escribió un texto, y la corrección de pruebas conserva tus rayas, comillas y rótulos en negrita.
+- El verificador puede comparar un borrador con el original (`--original`) o con el encargo (`--brief`).
 
-Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fallos que quedan, está en [docs/validation-1.7.0.md](docs/validation-1.7.0.md) (en inglés).
+Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fallos que quedan, está en [docs/validation-1.8.0.md](docs/validation-1.8.0.md) (en inglés).
+
 
 ## Límites
 
@@ -213,7 +218,7 @@ Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fall
 - Las listas de español y chino son editoriales, construidas a partir de las fuentes de las [notas de investigación](docs/RESEARCH_AND_ROADMAP.md). Las revisiones de hablantes nativos son bienvenidas.
 - El chino cubre el chino simplificado; el tradicional recibe las reglas generales.
 - El verificador ve patrones de superficie. El sentido, la exactitud y el tono necesitan una relectura humana.
-- Los ejemplos de las pruebas se escribieron siguiendo la skill; la redacción de un modelo varía de una ejecución a otra. En ejecuciones reales en Claude Code, la skill no siempre conservó la formulación exacta de una afirmación, así que compara con el original una reescritura de un texto con afirmaciones fuertes ([registro de validación](docs/validation-1.7.0.md), en inglés).
+- Los ejemplos de las pruebas se escribieron siguiendo la skill; la redacción de un modelo varía de una ejecución a otra. En ejecuciones reales en Claude Code, la skill no siempre conservó la formulación exacta de una afirmación, así que compara con el original una reescritura de un texto con afirmaciones fuertes ([registro de validación](docs/validation-1.8.0.md), en inglés).
 
 ## Enlaces
 
@@ -222,7 +227,7 @@ Las notas están en el [CHANGELOG](CHANGELOG.md); lo que se probó, con los fall
 | Instrucciones de la skill | [SKILL.md](skills/humanize/SKILL.md) |
 | Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
 | Investigación, fuentes y hoja de ruta | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Registro de validación de la 1.7.0](docs/validation-1.7.0.md) (en inglés) |
+| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Registro de validación de la 1.8.0](docs/validation-1.8.0.md) (en inglés) |
 | Versiones y cambios | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-es) |
 | También en | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |

@@ -5,7 +5,7 @@
     "language": "en",
     "style": "casual social post",
     "input": "I’m thrilled to share that I’ve completed the Adobe Digital Marketing certificate — a pivotal milestone in my journey. 🚀\n\nThis program wasn't just about tools; it was about mindset. It underscored the importance of data-driven storytelling, highlighting how brands can foster meaningful connections. Additionally, I gained valuable insights into SEO, social media, and analytics.\n\n- **Strategy:** Learning to align content with audience needs.\n- **Analytics:** Turning data into decisions.\n\nDespite its challenges, this journey has been transformative. Here's the thing: marketing is no longer about reach. It's about resonance, rather than raw numbers.\n\nIn conclusion, I hope this helps anyone considering the course! Let me know if you'd like a more detailed breakdown.",
-    "output": "I'm thrilled to have finished the Adobe Digital Marketing certificate, a pivotal milestone in my journey. 🚀\n\nThe program was about more than tools: it was about mindset. It showed me how much data-driven storytelling matters and how brands can build meaningful connections. I also gained valuable insights into SEO, social media and analytics.\n\n- Strategy: Learning to align content with audience needs.\n- Analytics: Turning data into decisions.\n\nIt had its challenges, and this journey has transformed me. Marketing is no longer about reach. It's about resonance rather than raw numbers.\n\nIf you're considering the course, I hope this is useful to you. Let me know if you'd like a fuller breakdown.",
+    "output": "I'm thrilled to have finished the Adobe Digital Marketing certificate, a pivotal milestone in my journey. 🚀\n\nThe program was about more than tools: it was about mindset. It showed me how much data-driven storytelling matters and how brands can build meaningful connections. I also gained valuable insights into SEO, social media and analytics.\n\n- Strategy: Learning to align content with audience needs.\n- Analytics: Turning data into decisions.\n\nIt had challenges. Still, this journey has transformed me. Marketing is no longer about reach. It's about resonance rather than raw numbers.\n\nIf you're considering the course, I hope this is useful to you. Let me know if you'd like a fuller breakdown.",
     "claims": [
       {
         "id": "pivotal-milestone",
@@ -174,7 +174,7 @@
     "language": "en",
     "style": "formal informational",
     "input": "The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.",
-    "output": "The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.",
+    "output": "The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.",
     "claims": [
       {
         "id": "testament",
@@ -250,7 +250,7 @@
         ],
         "frames": [
           {
-            "text": "{S=the Burj Khalifa|Burj Khalifa} {symbolizes|symbolises|is a symbol of} its rapid transformation",
+            "text": "{S=the Burj Khalifa|Burj Khalifa} {symbolizes|symbolises|is a symbol of} {its|Dubai's} rapid transformation",
             "original": false,
             "pronoun": {
               "words": [
@@ -366,7 +366,7 @@
     "language": "en",
     "style": "marketing copy",
     "input": "Introducing AstroLens — a game-changing app that seamlessly unlocks the wonders of the night sky! With over 10,000 stars in its catalog and offline mode, AstroLens elevates your stargazing experience.",
-    "output": "Introducing AstroLens, a game-changing app that opens up the wonders of the night sky with ease. With more than 10,000 stars in its catalog and an offline mode, AstroLens takes your stargazing experience to a higher level.",
+    "output": "Introducing AstroLens, a game-changing app that opens up the wonders of the night sky seamlessly. With more than 10,000 stars in its catalog and an offline mode, AstroLens lifts your stargazing experience.",
     "claims": [
       {
         "id": "game-changing",
@@ -427,6 +427,9 @@
           },
           {
             "text": "{S=astrolens} {takes|brings|lifts|raises} your stargazing experience {to a higher level|to the next level}"
+          },
+          {
+            "text": "{S=astrolens} {lifts|raises} your stargazing experience"
           }
         ],
         "rejected": [
@@ -536,8 +539,7 @@
         "id": "signoff-useful",
         "input": "espero que esto te sea útil si estás pensando en hacer el curso",
         "core": [
-          "útil"
-        ],
+          "útil", "sirva"],
         "frames": [
           {
             "text": "espero que esto te sea útil si estás pensando en hacer el curso",
@@ -560,7 +562,8 @@
           },
           {
             "text": "si estás pensando en hacer el curso, ojalá esto te sea útil"
-          }
+          },
+          {"text": "si estás pensando en hacer el curso, {espero que|ojalá} esto te sirva"}
         ]
       }
     ],
@@ -647,13 +650,14 @@
     "language": "zh",
     "style": "Chinese social post",
     "input": "🚀 在当今这个快速发展的时代，学习新技能显得尤为重要！我终于完成了 Adobe 数字营销课程。值得注意的是，数据分析模块在我的学习中发挥着至关重要的作用，为我的职业规划注入了新的活力。这不仅仅是一门课程，更是一次思维方式的深刻变革。总而言之，希望以上内容对你有所帮助！",
-    "output": "🚀 在这个变化很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这是一次思维方式的深刻变革。希望对你有用。",
+    "output": "🚀 在这个发展很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这超出了一门课程的范围。这是一次思维方式的深刻变革。希望对你有用。",
     "claims": [
       {
         "id": "skills-important",
         "input": "学习新技能显得尤为重要",
         "core": [
           "尤为重要",
+          "尤其重要",
           "特别重要",
           "格外重要"
         ],
@@ -663,7 +667,7 @@
             "original": true
           },
           {
-            "text": "学习新技能{尤为|特别}重要"
+            "text": "{学习|学}新技能{尤为|尤其|特别}重要"
           }
         ],
         "rejected": [
@@ -973,6 +977,15 @@
     "language": "zh",
     "style": "plain human paragraph",
     "fixture": "zh_human_paragraph.md",
+    "expected_tags": []
+  },
+  {
+    "id": "es-review-human-paragraph",
+    "mode": "review",
+    "language": "es",
+    "style": "plain human paragraph",
+    "source": "Pedro Antonio de Alarcón (1833-1891), Viajes por España, public domain; Project Gutenberg ebook 26314",
+    "fixture": "es_human_paragraph.md",
     "expected_tags": []
   }
 ]

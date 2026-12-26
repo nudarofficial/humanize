@@ -445,7 +445,10 @@ def grade_claims(cp, inp, out, defs, lang='en', had_emoji=False, ignore_tags=())
                     pending.add(t)
                 break
         else:
-            left.add(t)
+            # The checker's own --original rule: a reader sign-off the author wrote stays theirs when reworded.
+            # A person still reads it, so it is pending and not a pass.
+            line = out.splitlines()[n - 1]
+            (pending if t in cp.CHATBOT_TAGS and cp.authors_signoff(t, line, out, inp) else left).add(t)
     res['hits_left'] = sorted(left)
     res['hits_pending'] = sorted(pending - left)
     return res

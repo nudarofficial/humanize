@@ -1,9 +1,15 @@
 # Tests for the humanize skill. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 # Run from the repository root: python3 -m unittest discover -s tests -v
+import pathlib
+import io
+import contextlib
 import importlib.util
 import json
 import re
 import unittest
+import subprocess
+import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -95,6 +101,110 @@ def emoji_dropped(source, out):
 
 
 class CheckerTests(unittest.TestCase):
+    LEAKS = ('contentReference[oaicite:0]', 'oai_citation', 'turn0search0', 'turn12news4', '[cite: 1]', '[span_1](start_span)',
+             'grok_card', '[attached_file:1]', '[web:1]', 'ppl-ai-file-upload', ':::writing{variant="document"}',
+             'https://x.example/?utm_source=chatgpt.com', 'https://x.example/?utm_source=openai',
+             'https://x.example/?utm_source=copilot.com', 'https://x.example/?referrer=grok.com')
+
+    def test_every_leak_string_is_flagged(self):
+        for s in self.LEAKS:
+            with self.subTest(s=s):
+                self.assertIn('chatbot-markup', tags('See ' + s + ' here.'))
+
+    def test_spanish_rules_follow_the_paragraph(self):
+        es = 'En conclusi\u00f3n, el curso de la escuela fue un testimonio de lo que se puede hacer con los datos.'
+        en = 'The report was written by the team and it is about the data that we have from the last year.'
+        for text in (es + '\n\n' + en + ' ' + en + ' ' + en, en + '\n\n' + es):
+            self.assertTrue(any(t.startswith('es-') for t in tags(text)), text)
+        for n, t, _ in cp.check(es + '\n\n' + en):
+            if t.startswith('es-'):
+                self.assertEqual(n, 1)
+
+    def test_original_downgrades_only_what_the_author_already_had(self):
+        src = 'We shipped \U0001F680 on 3 May. See https://x.example/a?utm_source=chatgpt.com for 40 notes.'
+        out = 'We shipped \U0001F680 on 3 May. See https://x.example/a for 40 notes.'
+        self.assertEqual([t for _, t, _ in cp.compare(cp.check(out), out, src) if '(review' not in t], [])
+        added = out + ' \U0001F389'
+        self.assertIn('emoji', [t for _, t, _ in cp.compare(cp.check(added), added, src)])
+
+    def test_original_reports_missing_links_and_numbers_for_review(self):
+        src = 'It grew 40% in 2019, see https://x.example/a'
+        out = 'It grew in 2019.'
+        lost = [s for _, t, s in cp.compare(cp.check(out), out, src) if 'was it lost' in t]
+        self.assertEqual(lost, ['https://x.example/a', '40'])
+
+    def test_original_downgrades_the_authors_claim_wording_but_not_added_wording(self):
+        src = 'The tower is a turning point and plays a pivotal role in tourism.'
+        kept = 'The tower is a turning point and has a pivotal role in tourism.'
+        self.assertEqual([t for _, t, _ in cp.compare(cp.check(kept), kept, src) if '(review' not in t], [])
+        added = 'The tower is a turning point, a focal point for tourism.'
+        self.assertTrue(any('(review' not in t for _, t, _ in cp.compare(cp.check(added), added, src)))
+        twice = 'It is a turning point. It is a turning point.'
+        self.assertTrue(any('(review' not in t for _, t, _ in cp.compare(cp.check(twice), twice, src)))
+
+    def test_original_lists_lost_strength_words(self):
+        out = 'The tower matters for tourism.'
+        lost = [s for _, t, s in cp.compare(cp.check(out), out, 'The tower is especially pivotal for tourism.') if 'weakened' in t]
+        self.assertEqual(lost, ['especially', 'pivotal'])
+
+    def test_original_compares_numbers_exactly_and_by_count(self):
+        def lost(src, out):
+            return [s for _, t, s in cp.compare([], out, src) if 'was it lost' in t]
+        self.assertEqual(lost('Sube 1,5 puntos.', 'Sube 15 puntos.'), ['1,5'])
+        self.assertEqual(lost('It has 10,000 stars.', 'It has 10000 stars.'), [])
+        self.assertEqual(lost('5 rooms and 5 desks.', '5 rooms and desks.'), ['5'])
+
+    def test_original_keeps_reader_signoffs_for_review_but_not_assistant_leftovers(self):
+        for src in ('The guide is short. I hope this helps.', 'La guía es corta y clara. Espero que esto te sea útil.',
+                    '这份指南很短，也很清楚。希望对您有所帮助。'):
+            hits = cp.compare(cp.check(src), src, src)
+            self.assertTrue(all('(review' in t for _, t, _ in hits), hits)
+        left = 'Certainly! The guide is short.'
+        self.assertTrue(any(t == 'chatbot' for _, t, _ in cp.compare(cp.check(left), left, left)))
+        added = 'The guide is short. I hope this helps.'
+        self.assertTrue(any(t == 'chatbot' for _, t, _ in cp.compare(cp.check(added), added, 'The guide is short.')))
+
+    def test_original_lists_added_links_and_numbers_for_review(self):
+        src = 'The tool is free.'
+        out = 'The tool is free for 30 days, see https://x.example/a'
+        hits = cp.compare(cp.check(out), out, src)
+        self.assertEqual([s for _, t, s in hits if 'was it added' in t], ['https://x.example/a', '30'])
+        self.assertTrue(all('(review' in t for _, t, _ in hits))
+
+    def test_brief_lists_only_added_numbers_and_links(self):
+        brief = 'The course ran 3 weeks.'
+        self.assertEqual(cp.additions('It ran 3 weeks. All 3 of them.', brief), [])
+        self.assertEqual([x for _, _, x in cp.additions('It ran 3 weeks for 40 people, see https://x.example/a', brief)],
+                         ['https://x.example/a', '40'])
+
+    def test_no_example_rewrite_has_a_to_fix_hit_against_its_input(self):
+        for case in CASES:
+            if case['mode'] != 'rewrite':
+                continue
+            with self.subTest(case['id']):
+                hits = cp.compare(cp.check(case['output']), case['output'], case['input'])
+                self.assertEqual([h for h in hits if '(review' not in h[1] and h[1] != 'emoji'], [])
+
+    def test_original_keeps_an_authors_hedge_for_review_but_not_a_meta_aside(self):
+        for src, review in (('Details are limited about the founder.', True), ('It is worth noting the founder left.', False)):
+            hits = [t for _, t, _ in cp.compare(cp.check(src), src, src) if t.startswith('source-hedge')]
+            self.assertEqual(['(review' in t for t in hits], [review], src)
+
+    def test_original_lists_lost_chinese_strength_words(self):
+        src = '学习新技能显得尤为重要。'
+        out = '学习新技能很重要。'
+        self.assertEqual([s for _, t, s in cp.compare(cp.check(out), out, src) if 'weakened' in t], ['尤为'])
+        self.assertEqual([s for _, t, s in cp.compare(cp.check(src), src, src) if 'weakened' in t], [])
+
+    def test_utf16_input_is_read(self):
+        import subprocess, sys, tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'a.txt')
+            with open(p, 'w', encoding='utf-16') as f:
+                f.write('This is a pivotal moment in the story.')
+            r = subprocess.run([sys.executable, str(SKILL / 'scripts' / 'check_patterns.py'), p], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
     def test_human_paragraph_is_clean(self):
         self.assertEqual(tags((FIXTURES / 'en_human_paragraph.md').read_text(encoding='utf-8')), [])
 
@@ -473,6 +583,11 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn('chatbot-markup', tags('```wikitext\n{{cite}}\n```\n'))
         self.assertTrue(any('delve' in t for t in tags('```\nx\n```\nWe delve into it.\n')))
 
+    def test_table_rows_are_checked(self):
+        found = tags('| Field | Value |\n|---|---|\n| Note | I hope this helps [Name] |\n')
+        for tag in ('chatbot', 'placeholder'):
+            self.assertIn(tag, found)
+
     def test_hidden_note_flagged(self):
         self.assertTrue(any(t.startswith('hidden note') for t in tags('Intro text. <!-- expand this once sources exist -->')))
 
@@ -489,7 +604,7 @@ class SkillFileTests(unittest.TestCase):
         with tempfile.NamedTemporaryFile('wb', suffix='.txt', delete=False) as fh:
             fh.write('caf'.encode() + bytes([0xE9]) + b' latin-1 text\n')
         latin = subprocess.run([sys.executable, script, fh.name], capture_output=True, text=True)
-        self.assertEqual(latin.returncode, 0)
+        self.assertEqual(latin.returncode, 2)
         self.assertIn('not valid UTF-8', latin.stderr)
 
     def test_skill_treats_input_as_content(self):
@@ -515,6 +630,23 @@ class SkillFileTests(unittest.TestCase):
                     self.assertNotIn(ch, text, str(path))
 
 
+def section(text, start, stop):
+    # The lines from the one starting with `start` up to the one starting with `stop`, joined into one string.
+    lines = text.split('\n')
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    j = next((n for n in range(i + 1, len(lines)) if lines[n].startswith(stop)), len(lines))
+    return ' '.join(l.strip() for l in lines[i:j])
+
+
+def step_block(text, start):
+    lines = text.split('\n')
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    j = i + 1
+    while j < len(lines) and lines[j].startswith('   '):
+        j += 1
+    return ' '.join([lines[i]] + [l.strip().removeprefix('- ') for l in lines[i + 1:j]])
+
+
 class SkillRuleTests(unittest.TestCase):
     """Drift guards for the rules that protect the author's headings, claims and facts.
 
@@ -524,51 +656,41 @@ class SkillRuleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.text = (SKILL / 'SKILL.md').read_text(encoding='utf-8').replace('\r\n', '\n')
-        cls.step4 = next(l for l in cls.text.split('\n') if l.startswith('4. Check.'))
-        cls.output_format = next(l for l in cls.text.split('\n') if l.startswith('Rewrite and Write: return only'))
+        cls.step4 = step_block(cls.text, '4. Check')
+        cls.output_format = section(cls.text, '### Rewrite and Write', '### Review')
 
     def test_existing_headings_keep_wording_and_capitalization(self):
-        self.assertIn('including heading wording and capitalization', self.step4)
-        self.assertIn("with the author's wording, capitalization and formatting", self.output_format)
+        self.assertIn("with the author's capitalization and formatting", self.output_format)
+        self.assertIn('Headings also keep their wording', self.output_format)
         self.assertIn('is not a reason to change an existing heading', self.output_format)
 
     def test_sentence_case_is_for_new_headings_only(self):
         self.assertIn('- In new text, use sentence case for headings', self.text)
-        self.assertIn("Existing headings keep the author's wording and capitalization.", self.text)
         self.assertNotIn('- Use sentence case for headings', self.text)
 
     def test_the_bold_label_exception_stays_narrow(self):
-        self.assertIn('remove the bold and keep the label and the list', self.output_format)
-        self.assertEqual(self.output_format.count('There is one narrow exception'), 1)
+        self.assertEqual(self.text.count('unbold the labels at the start of bullets but keep the labels and the list'), 1)
+        self.assertIn('an override under Which rule wins applies', self.output_format)
+        self.assertIn('except for two overrides', self.text)
 
+    # One short anchor per rule: the behaviour is pinned, not the sentence that states it.
     def test_a_claim_keeps_its_full_strength(self):
-        self.assertIn('never a missing one and never a weaker one', self.text)
+        self.assertIn('says as much as the original', self.text)
         self.assertIn("keep the author's wording even if the checker still flags it", self.text)
-        self.assertIn('an author\'s claim stays at full strength', self.step4)
-        self.assertIn('never the substance or the strength', self.text)
-        self.assertIn('at their full strength', self.text)
+        self.assertEqual(self.text.count('never the substance or the strength'), 1)
 
     def test_no_hedges_the_author_did_not_write(self):
-        self.assertIn('"we think" or "I believe"', self.text)
-        self.assertIn("that the author didn't write", self.text)
-
-    def test_weakened_examples_in_the_rule_are_named(self):
-        self.assertIn('"game-changer" into "a step forward"', self.text)
-        self.assertIn('"cornerstone" into "a basic part"', self.text)
+        self.assertIn("no hedge the author didn't write", self.text)
 
     def test_write_mode_uses_only_supplied_material(self):
-        write = next(l for l in self.text.split('\n') if l.startswith('Write (new text)'))
-        for word in ('scene or sensory details', 'feelings', 'conclusions', 'closing lines', 'calls to action', 'questions'):
+        write = section(self.text, '### Write', '### ')
+        for word in ('Use only the facts and details', 'must restate something in the brief', 'call to action', 'shorter text'):
             self.assertIn(word, write)
-        self.assertIn('use only the facts and details in the request or the material supplied', write)
-        self.assertIn('prefer a shorter text to an invented specific', write)
-        self.assertIn('using only the ones you were given', self.text)
 
     def test_source_gap_note_is_conditional_and_names_the_claim(self):
-        self.assertIn('only when the input has a claim with a vague or missing source', self.output_format)
-        self.assertIn('and name that claim', self.output_format)
-        self.assertIn('Add no generic note about missing detail', self.output_format)
-        self.assertIn('flag the gap in one line after the text, naming the claim', self.text)
+        self.assertIn('A claim with a vague or missing source', self.output_format)
+        self.assertIn('say which claim has no named source', self.output_format)
+        self.assertIn('Add no note that names no detail', self.output_format)
 
     def test_no_generic_gap_note_instruction_is_left(self):
         for old in ('or a claim needs a source', 'mention the gap in one line after the text, or ask',
@@ -576,7 +698,7 @@ class SkillRuleTests(unittest.TestCase):
             self.assertNotIn(old, self.text)
 
     def test_the_author_claims_never_get_an_invented_source(self):
-        self.assertIn('Never invent a source, quote, statistic or trend', self.text)
+        self.assertIn('Never invent facts, quotes, sources, numbers, names, statistics or details', self.text)
 
 
 class LanguageScopeTests(unittest.TestCase):
@@ -587,6 +709,127 @@ class LanguageScopeTests(unittest.TestCase):
     def test_skill_lists_three_languages(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('English, Spanish, Chinese.', text)
+
+
+class CheckerCountingTests(unittest.TestCase):
+    def test_a_crash_exits_2_not_1(self):
+        real = cp.check
+        cp.check = lambda text: 1 / 0
+        try:
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+                cp.run([str(pathlib.Path(__file__))])
+        finally:
+            cp.check = real
+        self.assertEqual(stop.exception.code, 2)
+
+    def test_a_weakened_transformation_is_reported(self):
+        for src, out in (('It was a transformation.', 'It was a change.'), ('这是一次深刻变革。', '这是一次深刻改变。')):
+            self.assertTrue([t for _, t, _ in cp.compare(cp.check(out), out, src) if 'weakened' in t], src)
+
+    def test_neutral_keeps_bold_label_bullets(self):
+        self.assertEqual([t for _, t, _ in cp.neutral(cp.check('- **Note:** delve into it'))], ['bold-label bullet'])
+
+    def test_losing_one_of_two_uses_of_a_strength_word_is_reported(self):
+        src = 'The port is crucial to trade. The rail link is crucial too.'
+        out = 'The port is crucial to trade. The rail link matters too.'
+        self.assertEqual([s for _, t, s in cp.compare(cp.check(out), out, src) if 'weakened' in t], ['crucial'])
+
+    def test_forms_of_one_word_count_once_in_the_cluster(self):
+        same = 'We delve in. She delves in. They kept delving into the tapestry.'
+        self.assertFalse([t for _, t, _ in cp.check(same) if t.startswith('ai-vocab cluster')])
+        three = same + ' It is vibrant.'
+        self.assertTrue([t for _, t, _ in cp.check(three) if t.startswith('ai-vocab cluster')])
+
+    def test_neutral_keeps_only_language_independent_hits(self):
+        src = 'Delve into [Your Name] \u2014 see turn0search0, 12 items.'
+        out = 'Delve into [Your Name] \u2014 see turn0search0.'
+        tags = [t for _, t, _ in cp.neutral(cp.compare(cp.check(out), out, src))]
+        self.assertTrue(tags)
+        self.assertTrue(all(t.startswith(('chatbot-markup', 'placeholder', 'in the original,', 'in the draft,')) for t in tags), tags)
+        self.assertTrue(any(t.startswith('in the original,') for t in tags), tags)
+
+
+def run_against_original(draft, original):
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = []
+        for name, text in (('draft.md', draft), ('original.md', original)):
+            path = Path(tmp) / name
+            path.write_text(text, encoding='utf-8')
+            paths.append(str(path))
+        return subprocess.run([sys.executable, str(SKILL / 'scripts' / 'check_patterns.py'), paths[0], '--original', paths[1]],
+                              capture_output=True, encoding='utf-8', env={**__import__('os').environ, 'PYTHONIOENCODING': 'utf-8'}).stdout
+
+
+class RequiredCleanupIsNotALoss(unittest.TestCase):
+    def test_every_listed_citation_code_is_not_a_lost_number(self):
+        codes = ('[cite: 1]', '[cite_start]', ':contentReference[oaicite:0]{index=0}', 'oai_citation:0\u2021source', 'turn0search0',
+                 '[span_1](start_span)', '\u301085\u2020L261-269\u3011', '[attached_file:1]', '[web:12]', ':::writing{variant="document" id="7"}')
+        for code in codes:
+            with self.subTest(code=code):
+                self.assertNotIn('not in the', run_against_original('Sales rose 40%.', 'Sales rose 40%.' + code))
+
+    def test_ai_tracking_tags_are_not_a_changed_link(self):
+        u = 'https://e.com/x'
+        for before, after in (('?utm_source=openai', ''), ('?utm_source=chatgpt.com&id=5', '?id=5'), ('?a=1&utm_source=copilot.com&b=2', '?a=1&b=2'),
+                              ('?a=1&referrer=grok.com', '?a=1'), ('?utm_source=openai&referrer=grok.com', ''), ('?utm_source=openai#top', '#top')):
+            with self.subTest(before=before):
+                self.assertNotIn('not in the', run_against_original('See %s%s now.' % (u, after), 'See %s%s now.' % (u, before)))
+
+    def test_a_real_loss_is_still_reported(self):
+        out = run_against_original('Sales rose. See https://e.com/x', 'Sales rose 40% [cite: 1]. See https://e.com/x?utm_source=newsletter')
+        self.assertIn('40', out)
+        self.assertIn('utm_source=newsletter', out)
+
+
+class RewordedSignOffIsTheAuthors(unittest.TestCase):
+    # The first pair is the round 11 live run that the grader failed, unchanged.
+    ORIGINAL_ZH = '\u603b\u800c\u8a00\u4e4b\uff0c\u5e0c\u671b\u4ee5\u4e0a\u5185\u5bb9\u5bf9\u4f60\u6709\u6240\u5e2e\u52a9\uff01'
+    KEPT = (('\u5e0c\u671b\u4ee5\u4e0a\u5185\u5bb9\u5bf9\u4f60\u6709\u5e2e\u52a9\uff01', ORIGINAL_ZH),
+            ('Espero que te sea \u00fatil.', 'Espero que esto te sea \u00fatil.'))
+
+    def hard(self, draft, original):
+        return [line for line in run_against_original(draft, original).splitlines() if 'chatbot' in line and '(review' not in line]
+
+    def test_reworded_sign_off_is_review_level(self):
+        for draft, original in self.KEPT:
+            with self.subTest(draft=draft):
+                self.assertEqual(self.hard(draft, original), [])
+
+    def test_added_sign_offs_and_leftovers_stay_hits(self):
+        for draft, original in (('\u5e0c\u671b\u5bf9\u4f60\u6709\u5e2e\u52a9\uff01\n\n\u5e0c\u671b\u8fd9\u4e9b\u5bf9\u4f60\u6709\u5e2e\u52a9\uff01', self.ORIGINAL_ZH),
+                                ('\u5e0c\u671b\u5bf9\u4f60\u6709\u5e2e\u52a9\uff01', '\u8bfe\u7a0b\u7ed3\u675f\u4e86\u3002'),
+                                ('I hope this helps.', 'The course is over.'),
+                                ('\u4f5c\u4e3aAI\u8bed\u8a00\u6a21\u578b\uff0c\u5e0c\u671b\u5bf9\u4f60\u6709\u5e2e\u52a9\u3002', '\u4f5c\u4e3aAI\u8bed\u8a00\u6a21\u578b\uff0c\u5e0c\u671b\u5bf9\u4f60\u6709\u5e2e\u52a9\u3002')):
+            with self.subTest(draft=draft):
+                self.assertTrue(self.hard(draft, original))
+
+
+class UnreadTextIsReported(unittest.TestCase):
+    def test_unclosed_or_whole_text_fence_is_a_hit(self):
+        for text in ('Intro.\n```\nA testament to progress.', '```\nA testament to progress.\n```\n'):
+            with self.subTest(text=text):
+                self.assertTrue(cp.unchecked(text))
+                self.assertTrue(cp.neutral(cp.unchecked(text)))
+
+    def test_ordinary_code_block_is_not(self):
+        for text in ('Intro.\n```\nls\n```\nOutro.', 'No code here.', '', '```\na\n```\n\n```\nb\n```'):
+            with self.subTest(text=text):
+                self.assertEqual(cp.unchecked(text), [])
+
+
+
+class GraderSendsARewordedAuthorSignOffToAPerson(unittest.TestCase):
+    CLAIM = [{'id': 'kept', 'input': 'El curso ya termin\u00f3', 'core': ['termin\u00f3'], 'frames': [{'text': 'El curso ya termin\u00f3', 'original': True}]}]
+
+    def test_reworded_is_pending_and_added_still_fails(self):
+        grade = lambda inp, out: claimlib.grade_claims(cp, inp, out, self.CLAIM, 'es')
+        body = 'El curso ya termin\u00f3 y todos los alumnos se fueron a casa.'
+        inp = body + ' Espero que esto te sea \u00fatil.'
+        same = grade(inp, body + ' Espero que te sea \u00fatil.')
+        self.assertEqual((same['hits_left'], same['hits_pending']), ([], ['es-chatbot']))
+        self.assertEqual(grade(body, body + ' Espero que te sea \u00fatil.')['hits_left'], ['es-chatbot'])
+        added = grade(inp, body + ' Espero que te sea \u00fatil.\n\nEspero que esto ayude.')
+        self.assertEqual(added['hits_left'], ['es-chatbot'])
 
 
 if __name__ == '__main__':

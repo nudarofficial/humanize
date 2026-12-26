@@ -18,6 +18,14 @@ PUBLIC = ['README.md', 'README.es.md', 'README.zh-CN.md', 'skills/humanize/READM
           'docs/zh/index.html', 'docs/llms.txt']
 
 
+def section(text, start, stop):
+    # The lines from the one starting with `start` up to the one starting with `stop`, joined into one string.
+    lines = text.split('\n')
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    j = next((n for n in range(i + 1, len(lines)) if lines[n].startswith(stop)), len(lines))
+    return ' '.join(l.strip() for l in lines[i:j])
+
+
 class PublicClaimsMatchEvidence(unittest.TestCase):
     BANNED = [  # phrases that said the skill works in agents that were never run, or that the tests check more than they do
         'It works in Claude Code', 'Works in Claude Code', 'for Claude, Codex, GitHub Copilot and Gemini CLI',
@@ -48,7 +56,7 @@ class PublicClaimsMatchEvidence(unittest.TestCase):
                 self.assertNotRegex(m, r'(?i)(para|for|可用于)\s+Claude,? (Codex|、Codex)', f'{p}: {m}')
 
     def test_weak_signs_wording_matches_skill_md(self):
-        for p, s in (('README.md', 'Weak signs on their own'), ('README.es.md', 'Señales débiles por sí solas'), ('README.zh-CN.md', '单独看只是弱信号')):
+        for p, s in (('README.md', 'Unreliable signs, not reported'), ('README.es.md', 'Señales poco fiables, que no se reportan'), ('README.zh-CN.md', '不可靠、不会报告的信号')):
             self.assertIn(s, read(p), p)
 
 
@@ -81,27 +89,30 @@ class RemainingFindingsRules(unittest.TestCase):
     def setUpClass(cls):
         cls.skill = read('skills/humanize/SKILL.md')
         lines = cls.skill.split('\n')
-        cls.write = next(l for l in lines if l.startswith('Write (new text)'))
-        cls.files = next(l for l in lines if l.startswith('- references/patterns.md is the full pattern catalog'))
+        cls.write = section(cls.skill, '### Write', '### ')
+        cls.files = next(l for l in lines if l.startswith('- `references/patterns.md` is the full pattern catalog'))
         cls.guard = '\n'.join(l for l in lines if l.startswith('- ') and 'Wikipedia' in l)
 
     def test_wikipedia_disclosure_says_what_to_do(self):
         self.assertIn("don't draft the article prose", self.guard)
         self.assertIn('finding sources', self.guard)
         pm = read('skills/humanize/references/patterns.md')
-        self.assertIn("point that out first and don't draft the article prose", pm)
+        self.assertIn("SKILL.md's Guardrails say what to do about article text", pm)
 
     def test_write_mode_checker_has_the_same_condition_as_rewrite(self):
-        self.assertIn('if you can run code and scripts/check_patterns.py is present', self.write)
+        self.assertIn('Run the checker on the draft (Running the checker)', self.write)
+        running = section(self.skill, '## Running the checker', '## ')
+        self.assertIn('If you can run code and `scripts/check_patterns.py` is present', running)
+        self.assertIn('or `--brief "<brief>"` for new text', running)
 
-    def test_one_length_threshold_for_catalog_and_checker(self):
-        self.assertIn('over about 150 words (about 250 Chinese characters)', self.files)
-        self.assertIn('over about 150 words (about 250 Chinese characters)', self.write)
+    def test_catalog_and_checker_have_no_length_threshold(self):
+        self.assertIn('Read it for every rewrite, review and new text', self.files)
+        self.assertNotIn('150 words', self.skill)
         self.assertNotIn('longer than a short paragraph', self.skill)
 
     def test_odd_inputs_are_handled(self):
         for s in ('no text to work on', 'ask for the text in one line and write nothing', 'very long', "don't summarize", 'file path',
-                  'save the result only if the user asked'):
+                  'Save the result only if asked'):
             self.assertIn(s, self.skill)
 
     def test_traditional_chinese_limit_is_stated_and_matches_the_readme(self):

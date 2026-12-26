@@ -20,6 +20,8 @@
 
 Humanize is a free, open-source Claude humanizer skill and AI text humanizer for coding agents, packaged as an open [Agent Skill](https://agentskills.io/specification). It rewrites AI-generated text (the kind that sounds like ChatGPT) so it reads like a person wrote it, and keeps every fact, number and name. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (read in full on 6 December 2026) and on published research into AI writing in English, Spanish and Chinese. The same folder is meant to work in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build and other agents that read `SKILL.md`. Only Claude Code has been run with a live model; for the other agents, installing and loading were checked and nothing more (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)).
 
+Heavily promotional wording may stay: the skill keeps every claim unless you allow it to soften one.
+
 ## Install
 
 ```bash
@@ -52,7 +54,7 @@ What sets it apart:
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. The Burj Khalifa symbolizes its rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
+> The Burj Khalifa is 828 metres tall and is a testament to Dubai's ambitious vision. It symbolizes Dubai's rapid transformation. Completed in 2010, the Burj Khalifa is pivotal to the city's tourism, and it draws millions of visitors each year.
 
 </details>
 
@@ -184,9 +186,9 @@ name the pattern and rate it strong, medium or weak. Don't rewrite it.
 
 Wikipedia's editors stress that their list is "descriptive, not prescriptive": people write every one of these patterns sometimes, and humans and detectors both make mistakes. So Humanize weighs signs instead of banning words.
 
-- Strong on their own: chatbot leftovers ("I hope this helps", "希望对您有所帮助"), leaked citation code, unfilled placeholders, invented sources.
-- Strong only in clusters, so each one alone is rated medium and several together make a text read as strongly AI-written: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion; three or more different AI-vocabulary words in one text count as a cluster, which is a hit to fix.
-- Weak signs on their own: perfect grammar, formal register and a single transition word. Normal punctuation, no sign at all: the Chinese dash and the Spanish raya.
+- Strong: assistant leftovers ("Here is your draft:", "As an AI language model"), leaked citation code, unfilled placeholders, visibly fake sources.
+- Medium: sign-offs to readers ("I hope this helps"), clusters of AI vocabulary (three or more different words), inflated significance, vague attribution, stock hooks and wrap-ups. Several different signs together are stronger evidence than any one. One or two AI-vocabulary words are weak.
+- Unreliable signs, not reported: perfect grammar, formal register and a single transition word. Normal punctuation, no sign at all: the Chinese dash and the Spanish raya.
 
 The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" gets review notes, not fixes.
 
@@ -211,7 +213,9 @@ L0    [ai-vocab cluster: crucial, intricate, landscape, tapestry, vibrant]
 
 Each word alone is only marked for review; the cluster of five in one short text is what counts.
 
-Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts and CI. Add `--fix-only` to exit 1 only when there are hits to fix, so review notes alone don't fail a build:
+When checking a rewrite, add `--original before.txt`: formatting and claim wording the author already had are marked for review, and links, numbers or strength words missing from the draft are listed. A rewrite can also keep a flagged phrase because it carries the author's claim; ask why it stayed and the skill will say so. For new text, add `--brief brief.txt` to list numbers and links the brief does not have. For Traditional Chinese or a language without its own list, add `--neutral` to report only chatbot markup, placeholder, bold-label, number and link hits.
+
+Exit codes: 0 no hits, 1 hits, 2 unreadable or non-UTF-8 file, so it also works in scripts and CI. Add `--fix-only` to exit 1 only when there are hits to fix, so review notes alone don't fail a build:
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
@@ -219,14 +223,14 @@ python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
 
 `draft.txt` is any text file you saved; keep it outside the skill folder. You can also pipe text in with `cat draft.txt | python3 skills/humanize/scripts/check_patterns.py`. Python 3 is the only requirement (on Windows use `py` or `python`). When an agent uses Humanize it runs the checker only if it can run code and Python is available; otherwise it checks by eye. In Review mode the checker is an optional first pass, and its hits are pointers, not verdicts.
 
-## New in 1.7.0
+## New in 1.8.0
 
-- Rewrites keep the author's claims at full strength: intensifiers such as "especially" or "pivotal" and significance claims such as "a testament to" stay, and the skill leaves a checker hit rather than weaken a claim.
-- An author's closing line ("hope this helps") stays unless the text shows it is addressed to the person who asked an AI for it.
-- Write mode is told not to add feelings, details or calls to action you didn't give it.
-- Rules for empty input, very long text and file paths.
+- A rewrite keeps the word that carries a claim ("testament", "turning point", "vital") instead of swapping in a weaker one such as "shows".
+- A tone request ("warmer", "livelier", "more formal") changes how things are said and aims not to add "we" or "our", praise or intensifiers. Some such requests now change very little, and some replies still add an exclamation mark or a flourish.
+- A review no longer says who wrote a text, and proofreading keeps your dashes, quotes and bold labels.
+- The checker can compare a draft with the original (`--original`) or a brief (`--brief`).
 
-The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the failures that remain, is in [docs/validation-1.7.0.md](docs/validation-1.7.0.md).
+The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the failures that remain, is in [docs/validation-1.8.0.md](docs/validation-1.8.0.md).
 
 ## Limits
 
@@ -234,7 +238,7 @@ The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the fa
 - The Spanish and Chinese lists are editorial, built from the sources in [the research notes](docs/RESEARCH_AND_ROADMAP.md). Native-speaker reviews are welcome.
 - Chinese support covers Simplified Chinese. Traditional Chinese gets the language-independent rules.
 - The checker sees surface patterns only. Meaning, accuracy and tone still need a human reread.
-- Example outputs in the tests were written by following the skill; a model's wording will vary from run to run. In real Claude Code runs the skill did not always keep a claim's exact wording, so compare a rewrite of strongly worded text with the original ([validation record](docs/validation-1.7.0.md)).
+- Example outputs in the tests were written by following the skill; a model's wording will vary from run to run. In real Claude Code runs the skill did not always keep a claim's exact wording, so compare a rewrite of strongly worded text with the original ([validation record](docs/validation-1.8.0.md)).
 
 ## Links
 
@@ -244,7 +248,7 @@ The notes are in the [CHANGELOG](CHANGELOG.md), and what was tested, with the fa
 | Pattern catalogs | [English](skills/humanize/references/patterns.md) · [Spanish](skills/humanize/references/patterns-es.md) · [Chinese](skills/humanize/references/patterns-zh.md) |
 | Examples | [examples.md](skills/humanize/examples/examples.md) |
 | Research, sources and roadmap | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
-| Compatibility and test record | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Validation record for 1.7.0](docs/validation-1.7.0.md) |
+| Compatibility and test record | [COMPATIBILITY.md](docs/COMPATIBILITY.md) · [Validation record for 1.8.0](docs/validation-1.8.0.md) |
 | Releases and changes | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Project page | [English](https://nudarofficial.github.io/humanize/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [Español](https://nudarofficial.github.io/humanize/es/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) · [中文](https://nudarofficial.github.io/humanize/zh/?utm_source=github&utm_medium=readme&utm_campaign=readme-en) |
 | Also listed on | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |

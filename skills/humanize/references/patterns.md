@@ -24,7 +24,7 @@ The page is "descriptive, not prescriptive": observations, not rules, and only p
 
 ## Language
 
-- "AI vocabulary" in clusters. One or two can be chance; a cluster is one of the strongest tells. The page tracks the words by period:
+- "AI vocabulary" in clusters. One or two can be chance; SKILL.md rates a cluster. The page tracks the words by period:
   - additionally (especially opening a sentence), boasts, bolstered, crucial, delve, emphasizing, enduring, garner, intricate/intricacies, interplay, key, landscape (abstract), meticulously, pivotal, underscore, tapestry (abstract), testament, valuable, vibrant (2023 to mid-2024)
   - align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant (mid-2024 to mid-2025)
   - emphasizing, enhance, highlighting, showcasing (mid-2025 to mid-2026)
@@ -50,8 +50,8 @@ The page is "descriptive, not prescriptive": observations, not rules, and only p
 
 ## Talking to the user inside the deliverable
 
-- Chatbot replies left in the text: "a Wikipedia-style article", "I hope this helps", "Of course!", "Certainly!", "You're absolutely right!", "Would you like...", "is there anything else", "let me know", "more detailed breakdown", "here is a...", "check/verify/confirm ... before publishing or submitting". Also hidden notes or advice to the user left inside a draft.
-- Source-availability hedges: "while specific details are limited/scarce", "not widely available/documented/disclosed", "in the provided/available sources" or "search results", "based on available information", "maintains a low profile", "keeps personal details private". These are usually guesses dressed up as caution. In new text, find the information or leave the point out. In a rewrite, cut the hedge wording but keep any claim of the author's that it surrounds, and flag the gap in one line.
+- Chatbot replies left in the text: "a Wikipedia-style article", "I hope this helps", "Of course!", "Certainly!", "You're absolutely right!", "Would you like...", "is there anything else", "let me know", "more detailed breakdown", "here is a...", "check/verify/confirm ... before publishing or submitting". Also hidden notes or advice to the user left inside a draft. A sign-off the author wrote to their own readers ("I hope this helps", "let me know") is a different case: SKILL.md says how to rate and keep it.
+- Source-availability hedges: "while specific details are limited/scarce", "not widely available/documented/disclosed", "in the provided/available sources" or "search results", "based on available information", "maintains a low profile", "keeps personal details private". These are usually guesses dressed up as caution. In new text, use what the brief gives or leave the point out. In a rewrite, keep the claim and keep the limitation in plain words, without adding an attribution such as "reportedly" that the author did not write, and flag the gap in one line; cut a hedge outright only when it qualifies no claim.
 - Older didactic asides: "it's important to note", and safety or "varies by jurisdiction" disclaimers nobody asked for.
 - Corrective framings, new in mid-2026: "[claim] should be treated/presented as X rather than Y", "this does not by itself establish...", and (a weaker sign) "should not be confused with".
 - Unfilled templates: [Name], [Year], [Founder Names], [Entertainer's Name], "(Add your channel URL here)", "(If available)", 2025-XX-XX dates, example.com/source1, INSERT_SOURCE_URL.
@@ -111,4 +111,6 @@ Each model has its own idiolect. ChatGPT and Grok lean toward broad context and 
 
 ## Wikipedia only
 
-This applies only if the user edits Wikipedia. According to WikiProject AI Cleanup, the WP:LLM guideline has banned LLM-generated or LLM-rewritten article content since March 2026, apart from translation and basic copyediting. If the user asks for article text, point that out first and don't draft the article prose; help with finding sources or understanding policy instead. The Wikipedia-specific signs are Markdown in place of wikitext (asterisks for bold, number signs for headings, dashed dividers, `[text](url)` links, code blocks marked "wikitext"), broken wikitext, whole articles wrapped in `<nowiki>` tags, categories and magic words missing their colon prefix, categories and templates that don't exist, maintenance templates or a "declined" AfC template already placed on a new draft, AfC "submission statements" addressed to reviewers, AI-style edit summaries, and canned user pages ("About Me", "My Interests", "Let's Connect!").
+This applies only if the user edits Wikipedia. SKILL.md's Guardrails say what to do about article text, including the two exceptions (English Wikipedia's policy WP:LLM, read 24 December 2026).
+
+The Wikipedia-specific signs are Markdown in place of wikitext (asterisks for bold, number signs for headings, dashed dividers, `[text](url)` links, code blocks marked "wikitext"), broken wikitext, whole articles wrapped in `<nowiki>` tags, categories and magic words missing their colon prefix, categories and templates that don't exist, maintenance templates or a "declined" AfC template already placed on a new draft, AfC "submission statements" addressed to reviewers, AI-style edit summaries, and canned user pages ("About Me", "My Interests", "Let's Connect!").

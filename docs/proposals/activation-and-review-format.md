@@ -25,7 +25,7 @@ Two factors may make skipping more likely, but ten tasks can't prove either:
 
 ## Proposed description (needs an A/B test before adoption)
 
-Current (191 characters):
+Current when this was written (191 characters; SKILL.md has since changed its description):
 
 > Use when asked to humanize AI text, make writing sound natural or less like ChatGPT, polish a draft, or check if text sounds AI-generated. English, Spanish, Chinese. Keeps every fact.
 

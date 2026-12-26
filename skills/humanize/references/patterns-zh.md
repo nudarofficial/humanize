@@ -9,12 +9,15 @@ Wikipedia's Signs of AI writing page describes English. Chinese AI text has its 
 
 Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
-The checker runs these rules on lines that are mostly Han characters, after converting full-width ASCII to half-width and removing spaces. One phrase proves nothing: official documents, news and school essays use many of them. Several together, in a text that says little, is the signal.
+The checker runs these rules on lines that are mostly Han characters, after converting full-width ASCII to half-width and removing spaces. One phrase does not prove AI authorship: official documents, news and school essays use many of them. Several together, in a text that says little, is the signal.
 
 ## Inflated significance
 
+In a rewrite, keep the strength words (尤为 "especially", 至关重要 "crucial", 举足轻重 "pivotal") or words at least as strong. The noun that names a claim counts too: 深刻变革 is a deep transformation, and 转变 or 变化 is only a change. A lead-in such as 具有里程碑意义的是 "a milestone is that", or a tail such as …彰显了…底蕴 "shows its depth of heritage", is a claim, not a connector.
+
 Replace with what the thing actually did, using only what the text says, with the date, number or name the author gave. In a rewrite the author's claim stays: 具有里程碑意义 and 彰显了…底蕴 are the claim itself, so keep it at full strength, and keep the author's verb 彰显, not a synonym; change only the stock framing around it; don't flatten it into a description such as 底蕴深厚.
 
+- Never swap one phrase in these lists for another (发挥着至关重要的作用 to 起着至关重要的作用): write plain wording such as 对…至关重要, or keep the author's exact phrase.
 - 起着/发挥着至关重要的作用, 举足轻重的作用, 扮演着重要的角色 ("plays a role" is translationese)
 - 具有里程碑意义, 有力见证, 不可磨灭的印记, 浓墨重彩的一笔, 彰显了, 深刻诠释了
 - 开启/谱写了……新篇章, 为……注入了新的活力/动能
@@ -24,7 +27,7 @@ Replace with what the thing actually did, using only what the text says, with th
 
 - 有专家指出, 业内人士认为, 有研究表明, 不少专家认为
 
-In new text, name the expert or the study, or drop the claim. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides). "研究表明" followed by a real citation is fine.
+In new text, name the expert or the study if the brief gives it; otherwise keep the claim and flag the missing source in one line. In a rewrite the author's claim stays: keep it and flag the missing source in one line (SKILL.md decides). "研究表明" followed by a real citation is fine.
 
 ## Filler and false logic
 
@@ -64,7 +67,7 @@ Chinese punctuation follows its own rules, so the English rules don't carry over
 ## Rewriting Chinese
 
 - Keep the author's register: 公文 stays formal, a 小红书 post stays casual. Removing 套话 doesn't mean adding slang.
-- Prefer a concrete verb to a vague one: "提高了一倍" beats "实现了显著提升", "上线了三个功能" beats "全面赋能业务".
+- Prefer a concrete verb to a vague one: if the author gave the figure, "提高了一倍" beats "实现了显著提升", "上线了三个功能" beats "全面赋能业务".
 - Break the even rhythm: mix a four-character phrase with a long sentence and a short one. Don't line up three balanced clauses.
 - Keep numbers, names, units and dates exactly as written, including the author's choice of 阿拉伯数字 or 汉字数字.
 - Write Simplified Chinese unless the user wrote Traditional; don't convert between them.
