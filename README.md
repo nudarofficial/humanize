@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg">
-  <img src="assets/hero-en-light.svg" width="100%" alt="Humanize rewrites 'It plays a pivotal role in Dubai's tourism landscape' as 'It is a major part of Dubai's tourism'">
+  <img src="assets/hero-en-light.svg" width="100%" alt="Humanize rewrites 'It plays a pivotal role in Dubai's tourism landscape' as 'It is pivotal to Dubai's tourism'">
 </picture>
 
 **English** · [Español](README.es.md) · [简体中文](README.zh-CN.md)

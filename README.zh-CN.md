@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg">
-  <img src="assets/hero-zh-light.svg" width="100%" alt="Humanize 把“它在高等教育发展进程中扮演着举足轻重的角色。”改写成“它在高等教育的发展中有重要地位。”">
+  <img src="assets/hero-zh-light.svg" width="100%" alt="Humanize 把“它在高等教育发展进程中扮演着举足轻重的角色。”改写成“它在高等教育的发展中举足轻重。”">
 </picture>
 
 [English](README.md) · [Español](README.es.md) · **简体中文**
