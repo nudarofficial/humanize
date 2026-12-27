@@ -58,22 +58,30 @@
 <main id="main">
 <div class="container hero">
 <div class="hero-text">
-<h1>Humanize：去掉中文的“AI味”</h1>
+<h1>Humanize：<span class="nw">去掉</span><span class="nw">中文的</span><span class="nw">“AI味”</span></h1>
 <p class="lead">把 AI 写出来的文字改得像人写的。免费、开源。</p>
 <p class="actions"><a class="btn btn-primary" href="#install">安装 Humanize</a> <a data-goatcounter-click="click-github-repo" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize" class="btn">GitHub 项目</a></p>
 </div>
 <div class="sheets" id="example">
-<figure class="sheet sheet-before"><figcaption>改写前</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
-<figure class="sheet sheet-after"><figcaption>Humanize 改写后</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
+<figure class="sheet"><figcaption>改写前</figcaption><blockquote><p>🚀 在当今这个快速发展的时代，学习新技能显得尤为重要！我终于完成了 Adobe 数字营销课程。值得注意的是，数据分析模块在我的学习中发挥着至关重要的作用，为我的职业规划注入了新的活力。这不仅仅是一门课程，更是一次思维方式的深刻变革。总而言之，希望以上内容对你有所帮助！</p></blockquote></figure>
+<figure class="sheet"><figcaption>Humanize 改写后</figcaption><blockquote><p>🚀 在这个发展很快的时代，学习新技能尤为重要。我终于完成了 Adobe 数字营销课程。数据分析模块在我的学习中至关重要，为我的职业规划注入了新的活力。这超出了一门课程的范围。这是一次思维方式的深刻变革。希望对你有用。</p></blockquote></figure>
 </div>
 </div>
+<section id="about">
+<div class="container split">
+<div class="head"><h2>Humanize 是什么？</h2></div>
+<div class="prose">
+<p>Humanize 是一个免费开源的技能（skill），可以在 Claude 和其他 AI 智能体里使用。它把 AI 写出来的文字改得像人写的，所有事实、数字和名称都保持不变；也可以只做检查，把有“AI味”的句子一条条指出来。</p>
+</div>
+</div>
+</section>
 <section id="modes">
 <div class="container">
 <div class="head"><h2>它能做什么</h2></div>
 <div class="grid">
-<div><h3>改写</h3><p>把读起来像 ChatGPT 的草稿改成平实、具体的文字，事实、数字和名称都保留。</p></div>
-<div><h3>写作</h3><p>根据你给出的事实撰写新内容，从一开始就避开 AI 套话。</p></div>
-<div><h3>检查</h3><p>回答“这像 AI 写的吗？”：逐条引用可疑语句，说明属于哪种模式，并给出信号强弱。</p></div>
+<div><h3>改写</h3><p>给它一段“AI味”很重的草稿，得到同样的内容，换成平实的说法，事实和格式不变。</p></div>
+<div><h3>撰写</h3><p>给它事实和体裁，得到一段没有常见 AI 套路的新文字。</p></div>
+<div><h3>检查</h3><p>给它任何文本，它会逐条引出可疑的句子，说明属于哪种模式，并标出信号强、中、弱。</p></div>
 </div>
 </div>
 </section>
@@ -89,8 +97,8 @@
 </div>
 <div class="row">
 <h3>Claude Code</h3>
-<div class="command"><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize
-/plugin install humanize@humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
+<div class="command"><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
+<div class="command"><pre tabindex="0" lang="en">/plugin install humanize@humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
 </div>
 <div class="row">
 <h3>Gemini CLI</h3>
@@ -111,11 +119,13 @@
 <div class="container split">
 <div class="head"><h2>它能识别什么？</h2></div>
 <div class="prose">
-<h3>为什么 AI 写的中文读起来有“AI味”？</h3>
-<p>因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。</p>
-<p>从 1.8.0 起，这个 skill 会尽量保留承载论断的词（如“彰显”“里程碑”）；要求换一种语气时，只改变表达方式。它并非每次都能做到，请对照原文检查（<a data-goatcounter-click="doc-compatibility" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/docs/validation-1.8.0.md">测试记录</a>，英文）。</p>
 <p>夸大意义的套话（“发挥着至关重要的作用”“开启了新篇章”“注入了新的活力”），不具名的来源（“有专家指出”），假装有逻辑的连接词（“值得注意的是”、首先……其次……最后），模板式开头和结尾（“在当今……的时代”“总而言之”），“赋能”“底层逻辑”一类的流行词，以及非技术文章里的伪科学比喻（“量子纠缠”“熵增”）。</p>
 <p>它看重语境：单个说法只会标为“结合语境判断”，几种信号堆在一起才算问题。公文本来就该正式，“以下是”“具有重要意义”这类普通说法不会被当成 AI 文本。</p>
+<p>从 1.8.0 起，这个 skill 会尽量保留承载论断的词（如“彰显”“里程碑”）；要求换一种语气时，只改变表达方式。它并非每次都能做到，请对照原文检查（<a data-goatcounter-click="doc-compatibility" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/docs/validation-1.8.0.md">测试记录</a>，英文）。</p>
+<figure class="sheet"><figcaption>改写前</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
+<figure class="sheet"><figcaption>Humanize 改写后</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
+<h3>为什么 AI 写的中文读起来有“AI味”？</h3>
+<p>因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。</p>
 <h3>中文破折号会被当成 AI 信号吗？</h3>
 <p>不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。</p>
 <h3>能保证通过 AI 检测吗？</h3>

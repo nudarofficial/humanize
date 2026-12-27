@@ -30,6 +30,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; ove
 h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }
 h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 h3 { font-size: 1.25rem; }
+.nw { white-space: nowrap; }
 p { margin: 0; text-wrap: pretty; max-width: 68ch; }
 a { color: inherit; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a:hover { color: var(--color-accent); }
@@ -69,9 +70,9 @@ code { overflow-wrap: anywhere; }
 .sheet { min-width: 0; margin: 0; background: var(--color-sheet); border: 1px solid var(--color-rule); border-radius: var(--radius); box-shadow: var(--shadow-sheet); padding: 24px 32px; }
 .sheet figcaption { font-size: 0.875rem; font-weight: 600; color: var(--color-muted); margin-bottom: 8px; }
 .sheet blockquote { margin: 0; }
-.sheet-before { margin-right: clamp(0px, 4vw, 48px); color: var(--color-muted); }
-.sheet-after { margin-left: clamp(0px, 4vw, 48px); font-size: 1.25rem; }
-.sheet-after figcaption { color: var(--color-accent); }
+.sheets .sheet:first-child { margin-right: clamp(0px, 4vw, 48px); color: var(--color-muted); }
+.sheets .sheet:last-child { margin-left: clamp(0px, 4vw, 48px); font-size: 1.125rem; }
+.sheets .sheet:last-child figcaption { color: var(--color-accent); }
 
 /* sections */
 section { padding-block: var(--section); }
@@ -106,7 +107,7 @@ footer .container { display: grid; gap: 12px; }
 
 @media (max-width: 60rem) {
   .hero, .split, .grid { grid-template-columns: minmax(0, 1fr); }
-  .sheet-before, .sheet-after { margin-inline: 0; }
+  .sheets .sheet:first-child, .sheets .sheet:last-child { margin-inline: 0; }
 }
 @media (max-width: 30rem) {
   .command { flex-direction: column; }
