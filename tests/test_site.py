@@ -53,6 +53,8 @@ class SiteAnalyticsTests(unittest.TestCase):
     def test_every_link_has_a_known_event_and_language(self):
         for lang, path in PAGES.items():
             for tag in re.findall(r'<a [^>]*>', path.read_text(encoding='utf-8')):
+                if 'href="#' in tag:
+                    continue  # a jump within the same page is not a click worth counting
                 event = re.search(r'data-goatcounter-click="([^"]+)"', tag)
                 self.assertTrue(event, f'{path}: {tag}')
                 self.assertIn(event.group(1), EVENTS, tag)
