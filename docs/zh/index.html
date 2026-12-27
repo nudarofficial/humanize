@@ -19,14 +19,18 @@
 <meta property="og:image" content="https://nudarofficial.github.io/humanize/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Mohammed Hadj (nudarofficial)">
+<meta property="og:site_name" content="Humanize by Mohammed Hadj">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="改写前后对比：一句带 AI 腔的话改成平实的表达（英文示例）">
+<meta name="twitter:title" content="Humanize：免费开源的 Claude AI 文本润色技能，去掉中文“AI味”">
+<meta name="twitter:description" content="Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。">
+<meta name="twitter:image" content="https://nudarofficial.github.io/humanize/social-preview.png">
+<meta name="theme-color" content="#1d1f24">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../favicon.png">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Humanize", "description": "Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。", "url": "https://nudarofficial.github.io/humanize/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/nudarofficial/humanize", "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by-sa/4.0/"], "author": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}, "version": "1.8.0", "dateModified": "2026-12-26", "keywords": "AI味, 去AI味, AI文本润色, 中文 AI 写作, Claude 技能, Agent Skill, humanize AI text Chinese", "copyrightHolder": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "为什么 AI 写的中文读起来有“AI味”？", "acceptedAnswer": {"@type": "Answer", "text": "因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。"}}, {"@type": "Question", "name": "能保证通过 AI 检测吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。"}}, {"@type": "Question", "name": "中文破折号会被当成 AI 信号吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。"}}]}]</script>
-<style>
-body{font:18px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#1d1f24;background:#fff}
-h1{font-size:1.8rem;line-height:1.4} h2{margin-top:2.2rem} pre{font:15px/1.5 ui-monospace,Menlo,monospace;background:#f3f4f6;border-radius:6px;padding:12px 14px;overflow-x:auto}
-blockquote{margin:0;padding:8px 16px;border-left:4px solid #d0d4dc;color:#3b3f48} a{color:#1a56db} footer{margin-top:3rem;font-size:15px;color:#5b6070}
-.btn{display:inline-block;padding:10px 18px;margin:0 8px 8px 0;border-radius:8px;background:#1d1f24;color:#fff;text-decoration:none;font-weight:600}
-</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Humanize", "description": "Humanize 是免费开源的 Agent Skill，在 Claude Code 中使用，也可安装到 Codex、GitHub Copilot 和 Gemini CLI：把 AI 写的中文改得自然，所有事实和数字一个不改，并指出“AI味”的句子。", "url": "https://nudarofficial.github.io/humanize/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/nudarofficial/humanize", "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by-sa/4.0/"], "author": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}, "version": "1.8.0", "dateModified": "2026-12-28", "keywords": "AI味, 去AI味, AI文本润色, 中文 AI 写作, Claude 技能, Agent Skill, humanize AI text Chinese", "copyrightHolder": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "为什么 AI 写的中文读起来有“AI味”？", "acceptedAnswer": {"@type": "Answer", "text": "因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。"}}, {"@type": "Question", "name": "能保证通过 AI 检测吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。"}}, {"@type": "Question", "name": "中文破折号会被当成 AI 信号吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。"}}]}]</script>
+<link rel="stylesheet" href="../site.css">
 <script>
 // Cookie-free page and click counts with GoatCounter; see PRIVACY.md. Nothing loads when the browser
 // sends Global Privacy Control or Do Not Track, or when the page is not on the real site.
@@ -46,37 +50,108 @@ blockquote{margin:0;padding:8px 16px;border-left:4px solid #d0d4dc;color:#3b3f48
 </script>
 </head>
 <body>
-<main>
-<p><a data-goatcounter-click="lang-en" data-goatcounter-title="zh" href="../" hreflang="en" lang="en">English</a> · <a data-goatcounter-click="lang-es" data-goatcounter-title="zh" href="../es/" hreflang="es" lang="es">Español</a></p>
-<h1>Humanize：去掉中文的“AI味”，事实一个不改</h1>
-<p><a data-goatcounter-click="click-github-repo" data-goatcounter-title="zh" class="btn" href="https://github.com/nudarofficial/humanize">GitHub 项目</a> <a data-goatcounter-click="doc-readme-zh" data-goatcounter-title="zh" class="btn" href="https://github.com/nudarofficial/humanize/blob/main/README.zh-CN.md">中文说明</a></p>
-<p>Humanize 是一个免费开源的技能（skill），可以在 Claude 和其他 AI 智能体里使用。它把 AI 写出来的文字改得像人写的，所有事实、数字和名称都保持不变；也可以只做检查，把有“AI味”的句子一条条指出来。</p>
-<h2>为什么 AI 写的中文读起来有“AI味”？</h2>
+<a class="skip" href="#main">跳到正文</a>
+<header class="container nav">
+<a class="brand" href="#main"><img src="../favicon.png" alt="" width="28" height="28">Humanize</a>
+<nav aria-label="主导航"><ul><li><a href="#install">安装</a></li><li><a href="#catches">能识别什么</a></li><li><a data-goatcounter-click="lang-en" data-goatcounter-title="zh" href="../" hreflang="en" lang="en">English</a></li><li><a data-goatcounter-click="lang-es" data-goatcounter-title="zh" href="../es/" hreflang="es" lang="es">Español</a></li><li><a data-goatcounter-click="click-github-repo" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize">GitHub</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="container hero">
+<div class="hero-text">
+<h1>Humanize：去掉中文的“AI味”</h1>
+<p class="lead">把 AI 写出来的文字改得像人写的。免费、开源。</p>
+<p class="actions"><a class="btn btn-primary" href="#install">安装 Humanize</a> <a data-goatcounter-click="click-github-repo" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize" class="btn">GitHub 项目</a></p>
+</div>
+<div class="sheets" id="example">
+<figure class="sheet sheet-before"><figcaption>改写前</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
+<figure class="sheet sheet-after"><figcaption>Humanize 改写后</figcaption><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。</p></blockquote></figure>
+</div>
+</div>
+<section id="modes">
+<div class="container">
+<div class="head"><h2>它能做什么</h2></div>
+<div class="grid">
+<div><h3>改写</h3><p>把读起来像 ChatGPT 的草稿改成平实、具体的文字，事实、数字和名称都保留。</p></div>
+<div><h3>写作</h3><p>根据你给出的事实撰写新内容，从一开始就避开 AI 套话。</p></div>
+<div><h3>检查</h3><p>回答“这像 AI 写的吗？”：逐条引用可疑语句，说明属于哪种模式，并给出信号强弱。</p></div>
+</div>
+</div>
+</section>
+<section id="install" class="band">
+<div class="container split">
+<div class="head"><h2>安装</h2></div>
+<div class="prose">
+<div class="rows">
+<div class="row">
+<h3>任何支持 SKILL.md 的智能体</h3>
+<div class="command"><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
+<p class="note">只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载。</p>
+</div>
+<div class="row">
+<h3>Claude Code</h3>
+<div class="command"><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize
+/plugin install humanize@humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
+</div>
+<div class="row">
+<h3>Gemini CLI</h3>
+<div class="command"><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre><button type="button" class="copy" data-done="已复制" aria-live="polite" hidden>复制</button></div>
+</div>
+<div class="row">
+<h3>Claude 应用</h3>
+<p>Claude 应用：从 GitHub 的<a data-goatcounter-click="click-release" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/releases/latest">最新版本</a>下载 humanize.zip，在技能设置里上传。</p>
+</div>
+<div class="row">
+<p class="note">当前版本：1.8.0（2026 年 12 月 26 日）。<a data-goatcounter-click="click-release" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/releases/tag/v1.8.0">版本说明</a>（英文）。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="catches">
+<div class="container split">
+<div class="head"><h2>它能识别什么？</h2></div>
+<div class="prose">
+<h3>为什么 AI 写的中文读起来有“AI味”？</h3>
 <p>因为模型偏爱高频、稳妥的说法：句子长短整齐，常用“首先、其次、最后”的三段式，爱说“值得注意的是”“发挥着至关重要的作用”，结尾常是“总而言之”。单个说法人也会写，堆在一起就很明显。</p>
-<h2>改写示例</h2>
-<p>改写前：</p><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。</p></blockquote>
-<p>改写后：</p><blockquote><p>上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中举足轻重，彰显了百年名校的深厚底蕴。</p></blockquote>
 <p>从 1.8.0 起，这个 skill 会尽量保留承载论断的词（如“彰显”“里程碑”）；要求换一种语气时，只改变表达方式。它并非每次都能做到，请对照原文检查（<a data-goatcounter-click="doc-compatibility" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/docs/validation-1.8.0.md">测试记录</a>，英文）。</p>
-
-<h2>它能识别什么？</h2>
 <p>夸大意义的套话（“发挥着至关重要的作用”“开启了新篇章”“注入了新的活力”），不具名的来源（“有专家指出”），假装有逻辑的连接词（“值得注意的是”、首先……其次……最后），模板式开头和结尾（“在当今……的时代”“总而言之”），“赋能”“底层逻辑”一类的流行词，以及非技术文章里的伪科学比喻（“量子纠缠”“熵增”）。</p>
 <p>它看重语境：单个说法只会标为“结合语境判断”，几种信号堆在一起才算问题。公文本来就该正式，“以下是”“具有重要意义”这类普通说法不会被当成 AI 文本。</p>
-<h2>中文破折号会被当成 AI 信号吗？</h2>
+<h3>中文破折号会被当成 AI 信号吗？</h3>
 <p>不会。中文的破折号是正常标点。人大新闻学院 RUC 新闻坊的测试发现，AI 作文用破折号的比例反而比学生作文低。</p>
-<h2>能保证通过 AI 检测吗？</h2>
+<h3>能保证通过 AI 检测吗？</h3>
 <p>不能，这也不是它的目标。检测工具有不小的误判率。它的目标是让文字更清楚、更像人写的。如果学校或单位要求声明使用了 AI，这个要求依然有效。</p>
-<h2>安装</h2>
-<p>当前版本：1.8.0（2026 年 12 月 26 日）。<a data-goatcounter-click="click-release" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/releases/tag/v1.8.0">版本说明</a>（英文）。</p>
-<p>任何支持 SKILL.md 的智能体：</p><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre><p>只有 Claude Code 用真实模型运行过；其他智能体只检查了安装和加载。</p>
-<p>Gemini CLI：</p><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre>
-<p>Claude Code：</p><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize
-/plugin install humanize@humanize</pre>
-<p>Claude 应用：从 GitHub 的<a data-goatcounter-click="click-release" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/releases/latest">最新版本</a>下载 humanize.zip，在技能设置里上传。</p>
-<h2>怎么用</h2>
-<p>直接用中文提要求，例如：“把这段话改得自然一点，保留所有数字和名称”，或者“这封邮件像 AI 写的吗？把可疑的句子指出来，不用改写”。</p>
-<h2>依据</h2>
+<h3>依据</h3>
 <p>规则来自维基百科的 Signs of AI writing 指南，以及 HC3 中英文语料研究、中国社会科学报 2026 年 7 月 3 日简圣宇的文章《智能写作的“AI味”问题》、RUC 新闻坊对 AI 作文的统计等。完整来源见<a data-goatcounter-click="doc-research" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/docs/RESEARCH_AND_ROADMAP.md">研究笔记</a>。中文清单针对简体中文，欢迎母语者指正。</p>
+</div>
+</div>
+</section>
+<section id="use">
+<div class="container split">
+<div class="head"><h2>怎么用</h2></div>
+<div class="prose">
+<p>直接用中文提要求，例如：“把这段话改得自然一点，保留所有数字和名称”，或者“这封邮件像 AI 写的吗？把可疑的句子指出来，不用改写”。</p>
+<p><a data-goatcounter-click="doc-readme-zh" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/README.zh-CN.md">阅读完整中文说明</a></p>
+</div>
+</div>
+</section>
 </main>
-<footer><p>Copyright © 2026 Mohammed Hadj (nudarofficial)。代码采用 MIT 许可，技能文本采用 CC BY-SA 4.0。Claude 是 Anthropic 的商标；本项目独立运作，与 Anthropic 无关联。</p><p><a data-goatcounter-click="doc-privacy" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md">隐私</a>：本站使用 GoatCounter 统计页面访问和链接点击，不使用 Cookie；如果浏览器发送 Do Not Track 或 Global Privacy Control 信号，则不做任何统计。</p></footer>
+<footer>
+<div class="container">
+<p>Copyright © 2026 Mohammed Hadj (nudarofficial)。代码采用 MIT 许可，技能文本采用 CC BY-SA 4.0。Claude 是 Anthropic 的商标；本项目独立运作，与 Anthropic 无关联。</p><p><a data-goatcounter-click="doc-privacy" data-goatcounter-title="zh" href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md">隐私</a>：本站使用 GoatCounter 统计页面访问和链接点击，不使用 Cookie；如果浏览器发送 Do Not Track 或 Global Privacy Control 信号，则不做任何统计。</p>
+</div>
+</footer>
+<script>
+// Copy buttons for the install commands. Without script the buttons stay hidden and the text can be selected.
+if (navigator.clipboard) document.querySelectorAll('.copy').forEach(function (b) {
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    var label = b.textContent;
+    navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1500);
+    });
+  });
+});
+</script>
 </body>
 </html>
