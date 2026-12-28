@@ -9,7 +9,8 @@ PAGES = {'en': ROOT / 'docs' / 'index.html', 'es': ROOT / 'docs' / 'es' / 'index
 SRI = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ'  # count.v5.js
 EVENTS = {'click-github-repo', 'click-release', 'click-zip-download', 'click-agensi', 'doc-compatibility',
           'doc-readme-zh', 'doc-research', 'doc-privacy', 'ext-wikipedia', 'ext-agentskills-spec',
-          'lang-en', 'lang-es', 'lang-zh'}
+          'lang-en', 'lang-es', 'lang-zh',
+          'click-install', 'copy-marketplace-add', 'copy-plugin-install', 'copy-skills-cli', 'copy-gemini'}
 TRACKERS = ['goatcounter', 'zgo.at', 'google-analytics', 'googletagmanager', 'gtag(', 'plausible.io',
             'umami', 'posthog', 'mixpanel', 'segment.io', 'clarity.ms', 'hotjar', 'telemetry']
 NETWORK_MODULES = {'urllib', 'http', 'socket', 'ssl', 'requests', 'httpx', 'aiohttp', 'ftplib', 'smtplib',
@@ -53,12 +54,25 @@ class SiteAnalyticsTests(unittest.TestCase):
     def test_every_link_has_a_known_event_and_language(self):
         for lang, path in PAGES.items():
             for tag in re.findall(r'<a [^>]*>', path.read_text(encoding='utf-8')):
-                if 'href="#' in tag:
-                    continue  # a jump within the same page is not a click worth counting
+                if 'href="#' in tag and 'class="btn' not in tag:
+                    continue  # menu and skip-link jumps are not counted; the Install button is
                 event = re.search(r'data-goatcounter-click="([^"]+)"', tag)
                 self.assertTrue(event, f'{path}: {tag}')
                 self.assertIn(event.group(1), EVENTS, tag)
                 self.assertIn(f'data-goatcounter-title="{lang}"', tag)
+
+    def test_every_copy_button_has_its_own_event(self):
+        for lang, path in PAGES.items():
+            tags = re.findall(r'<button [^>]*>', path.read_text(encoding='utf-8'))
+            events = [re.search(r'data-goatcounter-click="([^"]+)"', tag).group(1) for tag in tags]
+            self.assertEqual(sorted(events), sorted(e for e in EVENTS if e.startswith('copy-')), path)
+            for tag in tags:
+                self.assertIn(f'data-goatcounter-title="{lang}"', tag)
+
+    def test_pages_share_one_stylesheet(self):
+        # The styles are inline so the first paint needs one request; keep the three copies identical.
+        sheets = {re.search(r'<style>.*?</style>', p.read_text(encoding='utf-8'), re.S).group(0) for p in PAGES.values()}
+        self.assertEqual(len(sheets), 1)
 
     def test_every_page_links_the_privacy_notice(self):
         for path in PAGES.values():
