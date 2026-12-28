@@ -29,7 +29,129 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../favicon.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Humanize", "description": "Agent Skill gratuita y de código abierto para Claude Code (la misma carpeta SKILL.md se instala en Codex, GitHub Copilot y Gemini CLI): reescribe el texto generado por IA en un español natural y conserva todos los datos.", "url": "https://nudarofficial.github.io/humanize/es/", "inLanguage": "es", "codeRepository": "https://github.com/nudarofficial/humanize", "license": ["https://opensource.org/licenses/MIT", "https://creativecommons.org/licenses/by-sa/4.0/"], "author": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}, "version": "1.8.0", "keywords": "humanizar texto IA, humanizador de IA, hacer que un texto de IA suene natural, Claude, skill de Claude, Spanish AI humanizer", "dateModified": "2026-12-28", "copyrightHolder": {"@type": "Person", "name": "Mohammed Hadj", "alternateName": "nudarofficial", "url": "https://github.com/nudarofficial"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Por qué el texto en español escrito con IA suena artificial?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los chatbots repiten las mismas fórmulas. Empiezan con «en el mundo actual», dicen que todo «juega un papel fundamental», atribuyen opiniones a «los expertos» sin nombrarlos y terminan con «en conclusión» o «espero que esto te sea útil». Quien lee en español reconoce el patrón enseguida."}}, {"@type": "Question", "name": "¿Garantiza pasar los detectores de IA?", "acceptedAnswer": {"@type": "Answer", "text": "No. El objetivo es un texto más claro y más humano, no engañar a los detectores. Si tu universidad o tu empresa exige declarar el uso de IA, esa obligación sigue en pie."}}]}]</script>
-<link rel="stylesheet" href="../site.css">
+<style>
+/* Hallmark · theme: coral (system faces, no third-party requests) · genre: modern-minimal · redesign: full · hero: stage · job: install */
+/* headings reworded and the social preview image left out of the English body, 2026-12-28 */
+/* gate 30a: the one emoji opens a published Chinese example quoted word for word */
+/* critique: one signature (the before and after sheets), one accent, content visible without script */
+:root {
+  --color-paper: oklch(97% 0.006 55);
+  --color-paper-2: oklch(94.3% 0.008 64);
+  --color-sheet: oklch(98.8% 0.0045 80);
+  --color-ink: oklch(21% 0.012 38);
+  --color-ink-2: oklch(32% 0.013 40);
+  --color-muted: oklch(45% 0.013 45);
+  --color-rule: oklch(85% 0.01 55);
+  --color-accent: oklch(54% 0.165 29);
+  --color-on-ink: oklch(96.5% 0.006 70);
+  --color-shade: oklch(32% 0.03 50 / 0.16);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-zh: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --radius: 8px;
+  --shadow-sheet: 0 1px 2px var(--color-shade), 8px 12px 24px -12px var(--color-shade);
+  --container: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section: clamp(56px, 8vw, 104px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 1.0625rem/1.6 var(--font-body); }
+:lang(zh-CN) { font-family: var(--font-zh); }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; margin: 0; }
+:lang(zh-CN) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+.nw { white-space: nowrap; }
+p { margin: 0; text-wrap: pretty; max-width: 68ch; }
+a { color: inherit; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--color-accent); }
+a:active { color: var(--color-ink-2); }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+code, pre { font-family: var(--font-code); font-size: 0.875rem; }
+code { overflow-wrap: anywhere; }
+
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+[hidden] { display: none !important; }
+::selection { background: var(--color-ink); color: var(--color-on-ink); }
+.skip { position: absolute; left: 16px; top: 16px; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { clip-path: none; z-index: 2; background: var(--color-sheet); padding: 8px 16px; }
+
+/* nav */
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.nav ul a { display: inline-block; padding-block: 8px; text-decoration: none; }
+.nav ul a:hover { text-decoration: underline; }
+.nav [aria-current] { font-weight: 700; }
+
+/* buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: var(--radius); border: 1px solid var(--color-rule); background: var(--color-sheet); box-shadow: 0 1px 0 var(--color-shade); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 120ms ease-out; }
+.btn:hover { transform: translateY(-1px); color: inherit; border-color: var(--color-ink); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); }
+.btn-primary:hover, .btn-primary:active { color: var(--color-on-ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; align-content: center; min-height: min(760px, calc(100svh - 80px)); padding-block: clamp(24px, 4vw, 48px); }
+.hero-text { display: grid; gap: 24px; align-content: start; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--color-ink-2); max-width: 46ch; }
+.sheets { display: grid; gap: 16px; margin: 0; }
+.sheet { min-width: 0; margin: 0; background: var(--color-sheet); border: 1px solid var(--color-rule); border-radius: var(--radius); box-shadow: var(--shadow-sheet); padding: 24px 32px; }
+.sheet figcaption { font-size: 0.875rem; font-weight: 600; color: var(--color-muted); margin-bottom: 8px; }
+.sheet blockquote { margin: 0; }
+.sheets .sheet:first-child { margin-right: clamp(0px, 4vw, 48px); color: var(--color-muted); }
+.sheets .sheet:last-child { margin-left: clamp(0px, 4vw, 48px); font-size: 1.125rem; }
+.sheets .sheet:last-child figcaption { color: var(--color-accent); }
+
+/* sections */
+section { padding-block: var(--section); }
+.band { background: var(--color-paper-2); }
+.head { display: grid; gap: 16px; margin-bottom: 40px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.grid > div { display: grid; gap: 12px; align-content: start; border-top: 2px solid var(--color-ink); padding-top: 16px; }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.split .head { margin: 0; }
+.prose { display: grid; gap: 20px; }
+
+/* install */
+.rows { display: grid; }
+.row { display: grid; gap: 8px; border-top: 1px solid var(--color-rule); padding-block: 24px; min-width: 0; }
+.row:first-child { border-top: 0; padding-top: 0; }
+.command { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.command pre { flex: 1; min-width: 0; margin: 0; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--color-ink); color: var(--color-on-ink); border-radius: var(--radius); }
+.copy { font: 600 0.875rem var(--font-body); min-width: 76px; min-height: 44px; border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-sheet); color: var(--color-ink); cursor: pointer; }
+.copy:hover { border-color: var(--color-ink); }
+.copy:active { transform: translateY(1px); }
+.note { font-size: 0.9375rem; color: var(--color-muted); }
+
+/* questions */
+.faq details { border-top: 1px solid var(--color-rule); }
+.faq details:last-child { border-bottom: 1px solid var(--color-rule); }
+.faq summary { cursor: pointer; padding-block: 16px; }
+.faq summary h3 { display: inline; font-size: 1.125rem; }
+.faq details p { padding-bottom: 20px; }
+
+footer { border-top: 1px solid var(--color-rule); padding-block: 40px; font-size: 0.9375rem; color: var(--color-muted); }
+footer .container { display: grid; gap: 12px; }
+
+@media (max-width: 60rem) {
+  .hero, .split, .grid { grid-template-columns: minmax(0, 1fr); }
+  .sheets .sheet:first-child, .sheets .sheet:last-child { margin-inline: 0; }
+}
+@media (max-width: 30rem) {
+  .command { flex-direction: column; }
+  .copy { align-self: flex-start; }
+  .command pre { align-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
 <script>
 // Cookie-free page and click counts with GoatCounter; see PRIVACY.md. Nothing loads when the browser
 // sends Global Privacy Control or Do Not Track, or when the page is not on the real site.
@@ -52,14 +174,14 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="container nav">
 <a class="brand" href="#main"><img src="../favicon.png" alt="" width="28" height="28">Humanize</a>
-<nav aria-label="Principal"><ul><li><a href="#install">Instalación</a></li><li><a href="#catches">Qué detecta</a></li><li><a data-goatcounter-click="lang-en" data-goatcounter-title="es" href="../" hreflang="en" lang="en">English</a></li><li><a data-goatcounter-click="lang-zh" data-goatcounter-title="es" href="../zh/" hreflang="zh-CN" lang="zh-CN">中文</a></li><li><a data-goatcounter-click="click-github-repo" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize">GitHub</a></li></ul></nav>
+<nav aria-label="Principal"><ul><li><a data-goatcounter-click="click-install" data-goatcounter-title="es" href="#install">Instalación</a></li><li><a href="#catches">Qué detecta</a></li><li><a data-goatcounter-click="lang-en" data-goatcounter-title="es" href="../" hreflang="en" lang="en">English</a></li><li><a data-goatcounter-click="lang-zh" data-goatcounter-title="es" href="../zh/" hreflang="zh-CN" lang="zh-CN">中文</a></li><li><a data-goatcounter-click="click-github-repo" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize">GitHub</a></li></ul></nav>
 </header>
 <main id="main">
 <div class="container hero">
 <div class="hero-text">
 <h1>Humanize: humanizador de texto IA gratis</h1>
 <p class="lead">Reescribe el texto generado por IA para que suene natural en español.</p>
-<p class="actions"><a class="btn btn-primary" href="#install">Instalar Humanize</a> <a data-goatcounter-click="click-github-repo" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize" class="btn">Proyecto en GitHub</a></p>
+<p class="actions"><a data-goatcounter-click="click-install" data-goatcounter-title="es" class="btn btn-primary" href="#install">Instalar Humanize</a> <a data-goatcounter-click="click-github-repo" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize" class="btn">Proyecto en GitHub</a></p>
 </div>
 <div class="sheets" id="example">
 <figure class="sheet"><figcaption>Antes</figcaption><blockquote><p>¡Estoy emocionado de compartir que terminé el curso de Marketing Digital de Adobe! 🚀 Este programa no solo me enseñó herramientas, sino también una nueva forma de pensar. Cabe destacar que el módulo de analítica jugó un papel fundamental en mi aprendizaje. En conclusión, espero que esto te sea útil si estás pensando en hacer el curso.</p></blockquote></figure>
@@ -91,17 +213,17 @@
 <div class="rows">
 <div class="row">
 <h3>Cualquier agente</h3>
-<div class="command"><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre><button type="button" class="copy" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
+<div class="command"><pre tabindex="0" lang="en">npx skills add nudarofficial/humanize</pre><button type="button" class="copy" data-goatcounter-click="copy-skills-cli" data-goatcounter-title="es" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
 <p class="note">Solo Claude Code se ha probado con un modelo real; en los demás agentes solo se comprobó la instalación y la carga.</p>
 </div>
 <div class="row">
 <h3>Claude Code</h3>
-<div class="command"><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize</pre><button type="button" class="copy" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
-<div class="command"><pre tabindex="0" lang="en">/plugin install humanize@humanize</pre><button type="button" class="copy" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
+<div class="command"><pre tabindex="0" lang="en">/plugin marketplace add nudarofficial/humanize</pre><button type="button" class="copy" data-goatcounter-click="copy-marketplace-add" data-goatcounter-title="es" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
+<div class="command"><pre tabindex="0" lang="en">/plugin install humanize@humanize</pre><button type="button" class="copy" data-goatcounter-click="copy-plugin-install" data-goatcounter-title="es" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
 </div>
 <div class="row">
 <h3>Gemini CLI</h3>
-<div class="command"><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre><button type="button" class="copy" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
+<div class="command"><pre tabindex="0" lang="en">gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize</pre><button type="button" class="copy" data-goatcounter-click="copy-gemini" data-goatcounter-title="es" data-done="Copiado" aria-live="polite" hidden>Copiar</button></div>
 </div>
 <div class="row">
 <h3>Apps de Claude</h3>
@@ -141,7 +263,7 @@
 </main>
 <footer>
 <div class="container">
-<p>Copyright © 2026 Mohammed Hadj (nudarofficial). El código tiene licencia MIT y el texto de la habilidad, CC BY-SA 4.0. Claude es una marca de Anthropic; este proyecto es independiente y no está afiliado a Anthropic.</p><p><a data-goatcounter-click="doc-privacy" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md">Privacidad</a>: este sitio cuenta visitas y clics en enlaces con GoatCounter, sin cookies, y no cuenta nada si tu navegador envía Do Not Track o Global Privacy Control.</p>
+<p>Copyright © 2026 Mohammed Hadj (nudarofficial). El código tiene licencia MIT y el texto de la habilidad, CC BY-SA 4.0. Claude es una marca de Anthropic; este proyecto es independiente y no está afiliado a Anthropic.</p><p><a data-goatcounter-click="doc-privacy" data-goatcounter-title="es" href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md">Privacidad</a>: este sitio cuenta visitas y clics en enlaces y en los botones de copiar con GoatCounter, sin cookies, y no cuenta nada si tu navegador envía Do Not Track o Global Privacy Control.</p>
 </div>
 </footer>
 <script>
