@@ -54,8 +54,8 @@ class SiteAnalyticsTests(unittest.TestCase):
     def test_every_link_has_a_known_event_and_language(self):
         for lang, path in PAGES.items():
             for tag in re.findall(r'<a [^>]*>', path.read_text(encoding='utf-8')):
-                if 'href="#' in tag and 'class="btn' not in tag:
-                    continue  # menu and skip-link jumps are not counted; the Install button is
+                if 'href="#' in tag and 'href="#install"' not in tag:
+                    continue  # other in-page jumps are not counted; both Install links are
                 event = re.search(r'data-goatcounter-click="([^"]+)"', tag)
                 self.assertTrue(event, f'{path}: {tag}')
                 self.assertIn(event.group(1), EVENTS, tag)
