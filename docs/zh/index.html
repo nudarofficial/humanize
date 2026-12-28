@@ -111,8 +111,6 @@ code { overflow-wrap: anywhere; }
 
 /* sections */
 section { padding-block: var(--section); }
-/* skip layout for what is below the first screen until it is scrolled near; the text stays in the page */
-main > section ~ section, footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 .band { background: var(--color-paper-2); }
 .head { display: grid; gap: 16px; margin-bottom: 40px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
