@@ -11,10 +11,41 @@ Whatever you paste for rewriting is handled by the AI product you use it with (f
 The website at https://nudarofficial.github.io/humanize/ counts page views and clicks on its links and copy buttons with [GoatCounter](https://www.goatcounter.com/), a hosted analytics service. This applies only to the website, never to the skill.
 
 - Counting uses no cookies and stores nothing in your browser.
-- For each page view, link click or copy-button click, your browser sends GoatCounter the page address and title (or the link's or button's name and the page language), the referring page, the screen size, the full query string of the page address (everything after the `?`, including campaign tags such as `utm_source` and any other parameters) and whether the browser looks automated.
-- With the settings this site uses, GoatCounter keeps totals per page, link or button of: the referring page and campaign tags, the browser and its version, the operating system, the screen size, and the country and region worked out from your IP address. It keeps no record of individual page views, does not collect browser languages for this site, and the site's GoatCounter dashboard is private. It does not store your IP address, your full browser identification (User-Agent) or any tracking ID. To avoid counting the same visit twice, it keeps a link between the site, your IP address and your browser identification in memory only, for up to eight hours. See [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy) and [its notes on sessions](https://www.goatcounter.com/help/sessions).
 - Nothing is loaded or counted if your browser sends Global Privacy Control or Do Not Track. To stop counting in one browser without either setting, open the site with `#toggle-goatcounter` at the end of the address. That stores one setting in your browser; open the address the same way again to undo it.
 - The counts are used to see which pages, links and commands are useful. This project does not sell any data.
+
+### What your browser sends
+
+Checked by testing this site. For each page view, link click or copy-button click, your browser sends GoatCounter the page address and title (or the link's or button's name and the page language), the referring page, the screen size, the full query string of the page address (everything after the `?`) and whether the browser looks automated.
+
+As with any web request, GoatCounter also receives your IP address and browser identification (User-Agent).
+
+### Settings on this site
+
+Checked in the site's GoatCounter dashboard on 28 December 2026.
+
+- Data retention is set to 0, so counts are not deleted automatically.
+- On: referrer and campaign values, browser and operating system, screen size, country, region (for the United States, Russia and China only) and sessions, which count a repeat visit once.
+- Off: keeping a record of each individual page view, and browser languages.
+- The dashboard is visible only to signed-in users.
+
+### What GoatCounter's source code shows
+
+Read in [GoatCounter's public source code](https://github.com/arp242/goatcounter) on 28 December 2026. The hosted service may run different code.
+
+- The query string is not saved as a whole. On page views, the value of `utm_source`, `ref`, `src` or `source` can be kept as the referrer, and the value of `utm_campaign` or `campaign` as the campaign name, as written in the address. These values are not taken from click events.
+- Ordinary counts have no field for your IP address or full User-Agent. Country and region are worked out from the IP address, and browser and operating system from the User-Agent.
+- To count a repeat visit once, the server keeps your IP address and User-Agent together in a session, until about eight hours after your last visit. It holds them in memory, but writes them to its database when it shuts down and removes them when it starts again.
+- A request flagged as automated is recorded separately, with its full User-Agent and page path, and deleted after 30 days.
+- If processing a request fails, its details can be written to an error log.
+
+### What has not been verified
+
+- Whether the hosted service runs the code described above.
+- What the hosted service's server and error logs record, and for how long. The query string is part of the address your browser requests, so it could appear in them.
+- What its backups contain.
+
+GoatCounter's own [privacy policy](https://www.goatcounter.com/help/privacy) and [notes on sessions](https://www.goatcounter.com/help/sessions) say that it does not store IP addresses or the full User-Agent, and that the session link is kept in memory only. The source code shows the exceptions listed above. The privacy policy also says that backups may keep data for up to 30 days.
 
 ## The GitHub repository
 
