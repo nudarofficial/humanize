@@ -15,7 +15,8 @@ def read(p):
 
 
 PUBLIC = ['README.md', 'README.es.md', 'README.zh-CN.md', 'skills/humanize/README.md', 'docs/index.html', 'docs/es/index.html',
-          'docs/zh/index.html', 'docs/llms.txt']
+          'docs/zh/index.html', 'docs/llms.txt',
+          'docs/add-humanizer-skill-to-claude/index.html', 'docs/signs-of-ai-writing/index.html']
 
 
 def section(text, start, stop):

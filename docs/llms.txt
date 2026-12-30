@@ -21,6 +21,8 @@ Install: `npx skills add nudarofficial/humanize` (Codex, GitHub Copilot, OpenCod
 
 ## Project pages
 
+- [How to add a humanizer skill to Claude](https://nudarofficial.github.io/humanize/add-humanizer-skill-to-claude/): install steps for Claude Code and the Claude apps
+- [Signs of AI writing](https://nudarofficial.github.io/humanize/signs-of-ai-writing/): strong, medium and unreliable signs with before and after examples
 - [English](https://nudarofficial.github.io/humanize/), [Spanish](https://nudarofficial.github.io/humanize/es/), [Chinese](https://nudarofficial.github.io/humanize/zh/)
 
 ## Optional
