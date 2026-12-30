@@ -6,17 +6,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {'en': ROOT / 'docs' / 'index.html', 'es': ROOT / 'docs' / 'es' / 'index.html',
          'zh': ROOT / 'docs' / 'zh' / 'index.html'}
+GUIDES = [ROOT / 'docs' / n / 'index.html' for n in ('add-humanizer-skill-to-claude', 'signs-of-ai-writing')]
 SRI = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ'  # count.v5.js
 EVENTS = {'click-github-repo', 'click-release', 'click-zip-download', 'click-agensi', 'doc-compatibility',
           'doc-readme-zh', 'doc-research', 'doc-privacy', 'ext-wikipedia', 'ext-agentskills-spec',
           'lang-en', 'lang-es', 'lang-zh',
+          'guide-install', 'guide-signs', 'ext-ccbysa', 'ext-claude-help', 'doc-patterns',
           'click-install', 'copy-marketplace-add', 'copy-plugin-install', 'copy-skills-cli', 'copy-gemini'}
 TRACKERS = ['goatcounter', 'zgo.at', 'google-analytics', 'googletagmanager', 'gtag(', 'plausible.io',
             'umami', 'posthog', 'mixpanel', 'segment.io', 'clarity.ms', 'hotjar', 'telemetry']
 NETWORK_MODULES = {'urllib', 'http', 'socket', 'ssl', 'requests', 'httpx', 'aiohttp', 'ftplib', 'smtplib',
                    'webbrowser', 'subprocess'}
 # The only places analytics may be mentioned or loaded.
-ALLOWED = {'docs/index.html', 'docs/es/index.html', 'docs/zh/index.html', 'PRIVACY.md', 'CHANGELOG.md',
+ALLOWED = {'docs/index.html', 'docs/es/index.html', 'docs/zh/index.html', 'PRIVACY.md',
+           'docs/add-humanizer-skill-to-claude/index.html', 'docs/signs-of-ai-writing/index.html', 'CHANGELOG.md',
            'tests/test_site.py', 'tests/test_readme_links.py'}
 
 
@@ -73,6 +76,21 @@ class SiteAnalyticsTests(unittest.TestCase):
         # The styles are inline so the first paint needs one request; keep the three copies identical.
         sheets = {re.search(r'<style>.*?</style>', p.read_text(encoding='utf-8'), re.S).group(0) for p in PAGES.values()}
         self.assertEqual(len(sheets), 1)
+
+    def test_guide_pages_follow_the_same_rules(self):
+        home = PAGES['en'].read_text(encoding='utf-8')
+        sheet = re.search(r'<style>.*?</style>', home, re.S).group(0)
+        for path in GUIDES:
+            text = path.read_text(encoding='utf-8')
+            self.assertEqual(loader(text), loader(home), path)
+            self.assertIn(sheet, text, path)
+            self.assertIn('href="https://github.com/nudarofficial/humanize/blob/main/PRIVACY.md"', text)
+            for tag in re.findall(r'<(?:a|button) [^>]*>', text):
+                if 'class="skip"' in tag or 'class="brand"' in tag:
+                    continue
+                event = re.search(r'data-goatcounter-click="([^"]+)"', tag)
+                self.assertTrue(event, f'{path}: {tag}')
+                self.assertIn(event.group(1), EVENTS, tag)
 
     def test_every_page_links_the_privacy_notice(self):
         for path in PAGES.values():
