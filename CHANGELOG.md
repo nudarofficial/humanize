@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: shows an email example first, links the two guides on the project website, and answers how Humanize differs from blader/humanizer. The skill is unchanged.
 - Languages: English is now the primary language; Spanish and Simplified Chinese are secondary. Nothing is removed and the skill behaves as before. New work lands in English first. The policy is in CONTRIBUTING.md and the READMEs state each language's status.
 
 ## 1.8.0 (26 December 2026)
