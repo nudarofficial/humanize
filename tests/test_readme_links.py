@@ -11,7 +11,8 @@ class ReadmeSiteLinkTests(unittest.TestCase):
     def test_site_links_are_tagged(self):
         for name, campaign in CAMPAIGNS.items():
             links = re.findall(r'https://nudarofficial\.github\.io/humanize/[^)\s]*', (ROOT / name).read_text(encoding='utf-8'))
-            self.assertEqual(len(links), 3, name)
+            # The English README also links the two English guides.
+            self.assertEqual(len(links), 5 if name == 'README.md' else 3, name)
             for link in links:
                 # GoatCounter reads utm_campaign (required) and utm_source; utm_medium is kept for consistency.
                 self.assertTrue(link.endswith(f'?utm_source=github&utm_medium=readme&utm_campaign={campaign}'), link)

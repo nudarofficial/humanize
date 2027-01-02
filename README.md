@@ -50,7 +50,16 @@ What sets it apart:
 ## Before and after
 
 <details open>
-<summary>English</summary>
+<summary>English: an email</summary>
+
+> I hope this email finds you well. I wanted to reach out to delve into the possibility of collaborating on the Ramadan campaign. Please let me know if you'd like a more detailed breakdown. Certainly, I'm happy to help with any questions.
+
+> I hope this email finds you well. I'd like to talk about the possibility of working together on the Ramadan campaign. Let me know if you'd like a fuller breakdown. I'm glad to answer any questions.
+
+</details>
+
+<details>
+<summary>English: a formal paragraph</summary>
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
@@ -77,6 +86,8 @@ What sets it apart:
 </details>
 
 These pairs come from the tested examples in [`tests/cases.json`](tests/cases.json) and the [examples file](skills/humanize/examples/examples.md).
+
+More on the project website: [signs of AI writing, with before and after examples](https://nudarofficial.github.io/humanize/signs-of-ai-writing/?utm_source=github&utm_medium=readme&utm_campaign=readme-en), and [how to add a humanizer skill to Claude](https://nudarofficial.github.io/humanize/add-humanizer-skill-to-claude/?utm_source=github&utm_medium=readme&utm_campaign=readme-en).
 
 ## Languages
 
@@ -300,6 +311,15 @@ It is written for any agent that reads `SKILL.md`. Only Claude Code has been run
 <summary>How is this different from an AI humanizer website?</summary>
 
 Those sites usually paraphrase with their own model. Humanize runs inside the agent you already use, follows a public, sourced list of AI writing patterns, and treats keeping your facts as a hard rule.
+
+</details>
+
+<details>
+<summary>How is Humanize different from blader/humanizer?</summary>
+
+[blader/humanizer](https://github.com/blader/humanizer) is an older and much more widely used skill. Both draw on Wikipedia's Signs of AI writing, and both tell the agent to keep your claims. As of 2 January 2027 its README describes it as editing English prose, and it can match your voice from a writing sample.
+
+Two differences: Humanize is told never to add facts you didn't give it, while Humanizer's README says it can add specific facts, so check them, or ask it to use only yours. Humanizer is also told to replace empty praise and sales language with plainer detail, while Humanize is told to keep each claim's strength unless you ask it to soften one, so promotional wording may stay. Humanize also has Spanish and Simplified Chinese pattern lists (secondary languages) and a local Python checker. If you write only in English and want a skill many more people have used, try Humanizer.
 
 </details>
 
