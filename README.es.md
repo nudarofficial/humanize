@@ -86,7 +86,7 @@ Estos pares salen de los ejemplos que comprueban las pruebas, en [`tests/cases.j
 | Español | Secundario | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicismos de moda, conectores en cadena; para España y América Latina | La raya en los diálogos, los signos ¿ ¡ y las «comillas» se quedan | [patterns-es.md](skills/humanize/references/patterns-es.md) |
 | Chino (simplificado) | Secundario | El "AI味": "发挥着至关重要的作用", "值得注意的是", la plantilla 首先…其次…最后, palabras de moda como 赋能, 对偶 en serie, metáforas pseudocientíficas | Puntuación de ancho completo y la raya china, que no es señal de IA | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
 
-El inglés es el idioma principal: los patrones y funciones nuevos llegan primero a él. El español y el chino se mantienen, pero pueden ir por detrás y sus listas no han tenido revisión de un hablante nativo ([política de idiomas](CONTRIBUTING.md#languages), en inglés).
+El inglés es el idioma principal: los patrones y las funciones nuevas se publican primero en inglés. El español y el chino se mantienen, pero pueden ir por detrás y ningún hablante nativo ha revisado aún sus listas ([política de idiomas](CONTRIBUTING.md#languages), en inglés).
 
 El chino se añadió en la versión 1.4.0. Los demás idiomas reciben solo las reglas generales: conservar los datos, quitar la importancia inflada y las atribuciones vagas, y eliminar restos de chatbot y formato decorativo.
 

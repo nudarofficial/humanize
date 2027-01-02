@@ -15,11 +15,11 @@ Questions, ideas and before/after examples go in [Discussions](https://github.co
 
 English is the primary language. Spanish and Simplified Chinese are secondary.
 
-- New patterns, examples and features land in English first. A change doesn't need a Spanish or Chinese counterpart to be merged or released.
+- New patterns, examples and features land in English first. They don't need a Spanish or Chinese counterpart. Version numbers, install steps and statements about safety or limits are still updated in all three languages.
 - Fixes to the Spanish and Chinese lists and READMEs are welcome. The fact rule and the guardrails apply the same way in every language.
 - Neither secondary list has had a native-speaker review yet ([Spanish](https://github.com/nudarofficial/humanize/issues/3), [Chinese](https://github.com/nudarofficial/humanize/issues/4)). If you used an AI tool to prepare a review, say so and check each point against the file.
 - A secondary language counts as reviewed once a native speaker has covered every section of its list.
-- We revisit this around 27 January 2027 and every six months after that. A secondary language may be retired if its known errors can't be fixed for lack of a native speaker, or keeping it holds up releases, and it brings no issues, pull requests or search visits.
+- We revisit this around 27 January 2027 and every six months after that. A secondary language may be retired if it brings no issues, pull requests or search visits, and either its known errors can't be fixed for lack of a native speaker or keeping it holds up releases.
 - No other languages are planned. Proposing one needs a native speaker who will maintain it.
 
 ## Before you open a pull request
