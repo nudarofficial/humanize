@@ -319,7 +319,7 @@ Those sites usually paraphrase with their own model. Humanize runs inside the ag
 
 [blader/humanizer](https://github.com/blader/humanizer) is an older and much more widely used skill. Both draw on Wikipedia's Signs of AI writing. As of 2 January 2027 its README describes it as editing English prose, with a focus on matching your voice from a writing sample.
 
-Humanize also has pattern lists for Spanish and Simplified Chinese (secondary languages), includes a local Python checker, and keeps every claim unless you allow it to soften one, so it may change less. It follows a writing sample too. If you write only in English and want a skill many more people have used, try Humanizer.
+Humanize also has pattern lists for Spanish and Simplified Chinese (secondary languages), includes a local Python checker, and is built to keep every claim unless you allow it to soften one, so it may change less. It follows a writing sample too. If you write only in English and want a skill many more people have used, try Humanizer.
 
 </details>
 
