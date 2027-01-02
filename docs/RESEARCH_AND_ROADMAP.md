@@ -118,7 +118,7 @@ The current status of every listing is kept in docs/COMPATIBILITY.md and in each
 
 English is primary; Spanish and Simplified Chinese are secondary (policy in CONTRIBUTING.md).
 
-- Not English only: the most starred skill found (blader/humanizer, about 86,000 stars) describes itself as editing English prose. Spanish had little competition in GitHub searches (the Spanish-language skills found had about a dozen stars at most). Chinese has proven demand but strong dedicated skills, so it is not a differentiator by itself. From 30 September to 30 December 2026 the Spanish and Chinese pages had 5 of the site's 9 Google clicks. The sample is very small. Removing them was also not shown to bring contributors.
+- Not English only: the most starred skill found (blader/humanizer, about 86,000 stars) describes itself as editing English prose. Spanish had little competition in GitHub searches (the Spanish-language skills found had about a dozen stars at most). Chinese has proven demand but strong dedicated skills, so it is not a differentiator by itself. Removing them was also not shown to bring contributors.
 - Not equal support: neither secondary list has had a valid native-speaker review, and one maintainer can't promise parity.
 - Review around 27 January 2027: clicks and impressions per language page, native reviews received, and outside issues or pull requests per language.
 
