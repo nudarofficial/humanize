@@ -42,7 +42,7 @@ Después, pídeselo a tu agente con tus palabras, por ejemplo `Humaniza este pos
 
 Lo que lo distingue:
 
-- Tres idiomas, cada uno con su propia lista de patrones y sus normas de puntuación, no reglas del inglés traducidas.
+- El inglés primero, con el español y el chino simplificado como idiomas secundarios. Los tres tienen su propia lista de patrones y sus normas de puntuación, no reglas del inglés traducidas.
 - Primero el contexto. Una palabra de la lista nunca es prueba por sí sola; el verificador separa lo que hay que corregir de lo que hay que juzgar en contexto.
 - Los datos no se tocan. Las pruebas comprueban que cada dato y cada cifra sobrevive en las reescrituras de ejemplo y que no aparece ningún número inventado.
 - Un verificador en Python sin dependencias ni acceso a la red, que el agente ejecuta sobre su propio borrador.
@@ -80,11 +80,13 @@ Estos pares salen de los ejemplos que comprueban las pruebas, en [`tests/cases.j
 
 ## Idiomas
 
-| Idioma | Qué detecta | Puntuación que respeta | Lista de patrones |
-| --- | --- | --- | --- |
-| Inglés | El catálogo completo de Wikipedia: importancia inflada, atribuciones vagas, vocabulario de IA acumulado, paralelismos negativos, restos de chatbot, código de citas filtrado, hábitos de formato | Evita la raya larga por estilo propio y mantiene una puntuación variada | [patterns.md](skills/humanize/references/patterns.md) |
-| Español | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicismos de moda, conectores en cadena; para España y América Latina | La raya en los diálogos, los signos ¿ ¡ y las «comillas» se quedan | [patterns-es.md](skills/humanize/references/patterns-es.md) |
-| Chino (simplificado) | El "AI味": "发挥着至关重要的作用", "值得注意的是", la plantilla 首先…其次…最后, palabras de moda como 赋能, 对偶 en serie, metáforas pseudocientíficas | Puntuación de ancho completo y la raya china, que no es señal de IA | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+| Idioma | Estado | Qué detecta | Puntuación que respeta | Lista de patrones |
+| --- | --- | --- | --- | --- |
+| Inglés | Principal | El catálogo completo de Wikipedia: importancia inflada, atribuciones vagas, vocabulario de IA acumulado, paralelismos negativos, restos de chatbot, código de citas filtrado, hábitos de formato | Evita la raya larga por estilo propio y mantiene una puntuación variada | [patterns.md](skills/humanize/references/patterns.md) |
+| Español | Secundario | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicismos de moda, conectores en cadena; para España y América Latina | La raya en los diálogos, los signos ¿ ¡ y las «comillas» se quedan | [patterns-es.md](skills/humanize/references/patterns-es.md) |
+| Chino (simplificado) | Secundario | El "AI味": "发挥着至关重要的作用", "值得注意的是", la plantilla 首先…其次…最后, palabras de moda como 赋能, 对偶 en serie, metáforas pseudocientíficas | Puntuación de ancho completo y la raya china, que no es señal de IA | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+
+El inglés es el idioma principal: los patrones y funciones nuevos llegan primero a él. El español y el chino se mantienen, pero pueden ir por detrás y sus listas no han tenido revisión de un hablante nativo ([política de idiomas](CONTRIBUTING.md#languages), en inglés).
 
 El chino se añadió en la versión 1.4.0. Los demás idiomas reciben solo las reglas generales: conservar los datos, quitar la importancia inflada y las atribuciones vagas, y eliminar restos de chatbot y formato decorativo.
 

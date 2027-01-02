@@ -114,6 +114,14 @@ The current status of every listing is kept in docs/COMPATIBILITY.md and in each
 4. Move GitHub Actions to their current majors (checkout v6, setup-python v6) in a separate tested change.
 5. After the Claude directory appeal is decided, restore the directory workflow's push trigger.
 
+### Language strategy (decided 2 January 2027)
+
+English is primary; Spanish and Simplified Chinese are secondary (policy in CONTRIBUTING.md).
+
+- Not English only: the most starred skill found (blader/humanizer, about 86,000 stars) describes itself as editing English prose, so the other two languages set this project apart. From 30 September to 30 December 2026 the Spanish and Chinese pages had 5 of the site's 9 Google clicks. The sample is very small. Removing them was also not shown to bring contributors.
+- Not equal support: neither secondary list has had a valid native-speaker review, and one maintainer can't promise parity.
+- Review around 27 January 2027: clicks and impressions per language page, native reviews received, and outside issues or pull requests per language.
+
 ## 7. Non-goals, alternatives and risks
 
 As of 1.7.0.
