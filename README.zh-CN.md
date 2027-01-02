@@ -42,7 +42,7 @@ npx skills add nudarofficial/humanize
 
 它的不同之处：
 
-- 三种语言各有自己的模式清单和标点规则，而不是把英语规则翻译过来。
+- 以英语为主，西班牙语和简体中文为次要语言。三种语言各有自己的模式清单和标点规则，而不是把英语规则翻译过来。
 - 先看语境。清单里的单个词从来不算证据；检查脚本会把“需要改的”和“需要结合语境判断的”分开。
 - 事实不能动。测试会检查每个示例改写后事实和数字都还在，也没有凭空多出数字。
 - 一个不依赖任何第三方库、也不联网的 Python 检查脚本，智能体会先用它检查自己的草稿。
@@ -80,11 +80,13 @@ npx skills add nudarofficial/humanize
 
 ## 支持的语言
 
-| 语言 | 能识别什么 | 尊重哪些标点习惯 | 模式清单 |
-| --- | --- | --- | --- |
-| 英语 | 维基百科的完整清单：夸大意义、含糊归因、成堆出现的 AI 词汇、“不是……而是”式对比、聊天机器人残留、泄露的引用代码、格式习惯 | 按本项目风格不用英文长破折号，同时保留多样的标点 | [patterns.md](skills/humanize/references/patterns.md) |
-| 西班牙语 | "juega un papel fundamental"、"cabe destacar"、"en conclusión"、时髦的英语外来词、成串的连接词；兼顾西班牙和拉丁美洲 | 对话中的长破折号、¿ ¡ 和 «» 引号保持不变 | [patterns-es.md](skills/humanize/references/patterns-es.md) |
-| 简体中文 | “AI味”：“发挥着至关重要的作用”“值得注意的是”、首先……其次……最后的模板、“赋能”一类的流行词、连串的对偶、伪科学比喻 | 全角标点和中文破折号——中文破折号不算 AI 信号 | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+| 语言 | 定位 | 能识别什么 | 尊重哪些标点习惯 | 模式清单 |
+| --- | --- | --- | --- | --- |
+| 英语 | 主要 | 维基百科的完整清单：夸大意义、含糊归因、成堆出现的 AI 词汇、“不是……而是”式对比、聊天机器人残留、泄露的引用代码、格式习惯 | 按本项目风格不用英文长破折号，同时保留多样的标点 | [patterns.md](skills/humanize/references/patterns.md) |
+| 西班牙语 | 次要 | "juega un papel fundamental"、"cabe destacar"、"en conclusión"、时髦的英语外来词、成串的连接词；兼顾西班牙和拉丁美洲 | 对话中的长破折号、¿ ¡ 和 «» 引号保持不变 | [patterns-es.md](skills/humanize/references/patterns-es.md) |
+| 简体中文 | 次要 | “AI味”：“发挥着至关重要的作用”“值得注意的是”、首先……其次……最后的模板、“赋能”一类的流行词、连串的对偶、伪科学比喻 | 全角标点和中文破折号——中文破折号不算 AI 信号 | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+
+英语是主要语言：新的模式和功能先在英语中推出。西班牙语和中文会继续维护，但进度可能滞后，而且这两份清单还没有经过母语者审阅（[语言政策](CONTRIBUTING.md#languages)，英文）。
 
 中文支持是 1.4.0 版加入的。其他语言只适用通用规则：保留事实，删掉夸大的意义和含糊的归因，去掉聊天机器人残留和装饰性格式。
 

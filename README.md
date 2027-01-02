@@ -42,7 +42,7 @@ Then ask your agent in your own words, for example `Humanize this LinkedIn post.
 
 What sets it apart:
 
-- Three languages with their own pattern lists and punctuation rules, not English rules translated.
+- English first, with Spanish and Simplified Chinese as secondary languages. All three have their own pattern lists and punctuation rules, not English rules translated.
 - Context first. One listed word is never treated as proof; the checker separates hits to fix from hits to judge in context.
 - Facts are a hard rule. The test suite checks that every fact and number survives each example rewrite and that no number is invented.
 - A Python checker with no dependencies and no network access, which the agent runs on its own draft.
@@ -80,11 +80,13 @@ These pairs come from the tested examples in [`tests/cases.json`](tests/cases.js
 
 ## Languages
 
-| Language | What it catches | Punctuation it respects | Pattern list |
-| --- | --- | --- | --- |
-| English | The full Wikipedia catalog: inflated significance, vague attribution, AI vocabulary in clusters, negative parallelisms, chatbot leftovers, leaked citation code, formatting habits | Em dashes avoided as house style, varied punctuation kept | [patterns.md](skills/humanize/references/patterns.md) |
-| Spanish | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicism hype, connector stacking; Spain and Latin America | The raya in dialogue, ¿ ¡ and «comillas» stay | [patterns-es.md](skills/humanize/references/patterns-es.md) |
-| Chinese (Simplified) | "AI味": "发挥着至关重要的作用", "值得注意的是", 首先…其次…最后 templates, 赋能-style buzzwords, stacked 对偶, pseudo-scientific metaphors | Full-width punctuation and the Chinese dash, which is not an AI sign | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+| Language | Status | What it catches | Punctuation it respects | Pattern list |
+| --- | --- | --- | --- | --- |
+| English | Primary | The full Wikipedia catalog: inflated significance, vague attribution, AI vocabulary in clusters, negative parallelisms, chatbot leftovers, leaked citation code, formatting habits | Em dashes avoided as house style, varied punctuation kept | [patterns.md](skills/humanize/references/patterns.md) |
+| Spanish | Secondary | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicism hype, connector stacking; Spain and Latin America | The raya in dialogue, ¿ ¡ and «comillas» stay | [patterns-es.md](skills/humanize/references/patterns-es.md) |
+| Chinese (Simplified) | Secondary | "AI味": "发挥着至关重要的作用", "值得注意的是", 首先…其次…最后 templates, 赋能-style buzzwords, stacked 对偶, pseudo-scientific metaphors | Full-width punctuation and the Chinese dash, which is not an AI sign | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+
+English is the primary language: new patterns and features land there first. Spanish and Chinese are maintained, but they can lag behind and their lists have not had a native-speaker review ([language policy](CONTRIBUTING.md#languages)).
 
 Chinese (Simplified) support was added in 1.4.0. Other languages get the language-independent rules only: keep the facts, cut inflated claims and vague attribution, remove chatbot leftovers and decorative formatting.
 

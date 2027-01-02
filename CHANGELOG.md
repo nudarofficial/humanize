@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Languages: English is now the primary language; Spanish and Simplified Chinese are secondary. Nothing is removed and the skill behaves as before. New work lands in English first. The policy is in CONTRIBUTING.md and the READMEs state each language's status.
+
 ## 1.8.0 (26 December 2026)
 
 Changes since 1.7.0. Test counts and what still fails are in docs/validation-1.8.0.md.
