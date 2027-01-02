@@ -59,7 +59,7 @@ What sets it apart:
 </details>
 
 <details>
-<summary>English</summary>
+<summary>English: a formal paragraph</summary>
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
@@ -317,9 +317,9 @@ Those sites usually paraphrase with their own model. Humanize runs inside the ag
 <details>
 <summary>How is Humanize different from blader/humanizer?</summary>
 
-[blader/humanizer](https://github.com/blader/humanizer) is an older and much more widely used skill. Both draw on Wikipedia's Signs of AI writing. As of 2 January 2027 its README describes it as editing English prose, with a focus on matching your voice from a writing sample.
+[blader/humanizer](https://github.com/blader/humanizer) is an older and much more widely used skill. Both draw on Wikipedia's Signs of AI writing, and both tell the agent to keep your claims. As of 2 January 2027 its README describes it as editing English prose, and it can match your voice from a writing sample.
 
-Humanize also has pattern lists for Spanish and Simplified Chinese (secondary languages), includes a local Python checker, and is built to keep every claim unless you allow it to soften one, so it may change less. It follows a writing sample too. If you write only in English and want a skill many more people have used, try Humanizer.
+Two differences: Humanize is told never to add facts you didn't give it, while Humanizer's README says it can add specific facts, so check them, or ask it to use only yours. Humanizer is also told to replace empty praise and sales language with plainer detail, while Humanize is told to keep each claim's strength unless you ask it to soften one, so promotional wording may stay. Humanize also has Spanish and Simplified Chinese pattern lists (secondary languages) and a local Python checker. If you write only in English and want a skill many more people have used, try Humanizer.
 
 </details>
 
